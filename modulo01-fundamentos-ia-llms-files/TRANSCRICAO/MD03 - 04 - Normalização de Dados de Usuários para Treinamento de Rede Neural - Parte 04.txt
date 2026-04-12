@@ -1,0 +1,575 @@
+1
+00:00:08,770 --> 00:00:12,870
+Na aula anterior, você transforma os dados de produtos em tensores,
+
+2
+00:00:12,950 --> 00:00:15,970
+normalizando os valores e tentando deixar o mais mastigado possível para a região.
+
+3
+00:00:16,000 --> 00:00:18,620
+de neural poder trabalhar. Agora chegou a hora de a gente normalizar também os
+
+4
+00:00:18,621 --> 00:00:21,960
+usuários que já estão na nossa base de dados, assim como os seus produtos.
+
+5
+00:00:22,140 --> 00:00:24,500
+Então, voltando lá para o nosso projeto,
+
+6
+00:00:24,620 --> 00:00:28,020
+né cara? Eu vou criar aqui uma função chamada createTrainingData,
+
+7
+00:00:28,460 --> 00:00:30,480
+e ele vai receber o nosso context, coloca como function,
+
+8
+00:00:30,800 --> 00:00:33,400
+e a gente vai usar ele para gerar aí os dados aí de treinamento
+
+9
+00:00:33,401 --> 00:00:35,700
+dos nossos usuários ativos na nossa base de dados.
+
+10
+00:00:35,800 --> 00:00:38,280
+Então, logo depois de criar o nosso context, pode remover o debugger daí,
+
+11
+00:00:38,480 --> 00:00:41,500
+a gente vai falar o que? Vamos falar que a gente vai treinar os
+
+12
+00:00:41,501 --> 00:00:43,660
+dados, então vai ser o create training data,
+
+13
+00:00:43,860 --> 00:00:46,240
+passando o nosso context que a gente acabou de criar. Lembrando que eu tô
+
+14
+00:00:46,241 --> 00:00:48,660
+colocando uma variável global pra gente poder usar depois. Mas esses dados,
+
+15
+00:00:48,700 --> 00:00:50,460
+o ideal é que eles estivessem em um banco de dados de vetores e
+
+16
+00:00:50,461 --> 00:00:52,560
+a gente pudesse trabalhar de uma forma um pouco mais inteligente e, claro,
+
+17
+00:00:52,680 --> 00:00:54,760
+segura. Perfeito! Então, nesse objeto aqui,
+
+18
+00:00:54,900 --> 00:00:57,680
+a gente simplesmente vai ter que caminhar em cada um dos usuários que a
+
+19
+00:00:57,681 --> 00:00:59,960
+gente tem. Então vai ser content, users, forEach,
+
+20
+00:01:00,320 --> 00:01:03,020
+user. E agora a gente vai precisar do userVector,
+
+21
+00:01:03,100 --> 00:01:04,800
+né? Então, como que a gente vai criar o vetor? do usuário. Cara, a
+
+22
+00:01:04,801 --> 00:01:06,360
+mesma ideia que a gente fez para o produto. Então, vai ser o encode,
+
+23
+00:01:06,480 --> 00:01:08,540
+user, que a gente ainda não criou, já vamos criar também. Então, vai ser
+
+24
+00:01:08,541 --> 00:01:11,280
+o user e o context. E a gente já cria essa funçãozinha aí.
+
+25
+00:01:11,300 --> 00:01:14,120
+Então, function, encode, user. Então, vai ser o user e o context.
+
+26
+00:01:14,340 --> 00:01:17,640
+Então, essa função vai ser usada para a gente retornar o perfil de compra
+
+27
+00:01:17,641 --> 00:01:19,980
+deste usuário específico. Então, baseado em todas as compras.
+
+28
+00:01:20,000 --> 00:01:22,560
+a gente vai gerar um novo tensor, aí com os pesos e medidas a
+
+29
+00:01:22,561 --> 00:01:24,660
+partir de suas compras. Então, a primeira coisa que a gente vai fazer,
+
+30
+00:01:24,820 --> 00:01:28,300
+se esse usuário tem compras, então é o purchases.length,
+
+31
+00:01:28,460 --> 00:01:30,260
+então o que que a gente vai fazer? A gente vai dar um return
+
+32
+00:01:30,261 --> 00:01:34,420
+tf.stack, a gente vai basicamente empilhar todas as vendas dele em um único vetor,
+
+33
+00:01:34,720 --> 00:01:37,020
+então pra cada linha que a gente vai validar, vai ser uma compra desse
+
+34
+00:01:37,021 --> 00:01:41,620
+usuário, então a gente navega no user purchases.map a
+
+35
+00:01:41,621 --> 00:01:44,100
+gente já tem a função do produto, né, então vamos fazer o encoding desse
+
+36
+00:01:44,101 --> 00:01:46,380
+produto, né, então encode product,
+
+37
+00:01:46,760 --> 00:01:49,160
+aí a gente passa o product, passa o context e aí a gente vai
+
+38
+00:01:49,161 --> 00:01:51,620
+calcular a média desses vetores pra retornar um único valor,
+
+39
+00:01:51,720 --> 00:01:54,860
+então a gente vai usar Vamos usar o min0 do próprio TensorFlow.js E a
+
+40
+00:01:54,861 --> 00:01:57,600
+gente vai garantir que esse cara aqui tem exatamente o formato que a gente
+
+41
+00:01:57,601 --> 00:01:59,980
+precisa Então eu vou colocar um downreshape e eu vou falar que ele vai
+
+42
+00:01:59,981 --> 00:02:03,260
+ser um array Que vai ter uma linha e vai ter a quantidade de
+
+43
+00:02:03,261 --> 00:02:06,760
+colunas que a gente tem No nosso dimensions do nosso contexto Aqui a gente
+
+44
+00:02:06,761 --> 00:02:09,780
+entrou bem a fundo no TensorFlow.js Não é o objetivo mostrar tão a fundo
+
+45
+00:02:09,781 --> 00:02:12,680
+o tensorflow.js, mas isso aqui a gente vai precisar pra retornar os dados aí,
+
+46
+00:02:12,720 --> 00:02:15,160
+como a gente precisa. Então, vou salvar esse encode user,
+
+47
+00:02:15,800 --> 00:02:18,500
+vou lá no vetor, vou colocar um nosso debugger aqui e vou salvar.
+
+48
+00:02:18,620 --> 00:02:21,260
+Vamos voltar lá pro nosso navegador, pra ver se não tem nenhum erro. Ó,
+
+49
+00:02:21,320 --> 00:02:23,560
+ele falou que, Ah, provavelmente nossa variável global aqui,
+
+50
+00:02:23,680 --> 00:02:26,200
+ó. ela está como concha, que tem que ser let,
+
+51
+00:02:26,300 --> 00:02:28,760
+né, que a gente está reassinando esse valor do contexto. Então,
+
+52
+00:02:28,820 --> 00:02:31,320
+lá em cima, onde estava o global, coloca let. Então,
+
+53
+00:02:31,460 --> 00:02:34,560
+salva e atualiza. E agora ele caiu no nosso debugger, retornou undefined,
+
+54
+00:02:34,660 --> 00:02:36,860
+mano. Acho que faltou dar um return lá, né, mano. Então, vamos ver o
+
+55
+00:02:36,861 --> 00:02:39,460
+que ele está retornando, ó. Se a gente passar, ele estourou um erro aí,
+
+56
+00:02:39,580 --> 00:02:42,020
+mano. Se a gente voltar pro nosso código, eu percebi que tem uns errinhos,
+
+57
+00:02:42,100 --> 00:02:44,880
+cara. Então, ó, vamos lá no nosso maxPrice. Ó, em alguns lugares eu coloquei
+
+58
+00:02:44,881 --> 00:02:47,040
+minPrice, meu Deus do céu. Então,
+
+59
+00:02:47,080 --> 00:02:51,700
+ó, aonde tiver minPrice, a gente coloca minPrice e dá um replaceAll
+
+60
+00:02:51,701 --> 00:02:55,240
+aqui. E eu vou colocar aqui esse max e aqui pelo max também.
+
+61
+00:02:56,430 --> 00:02:58,650
+Então faz aí, atualiza ele,
+
+62
+00:02:58,750 --> 00:03:03,310
+e eu percebi também que aonde a gente usou o nosso Hot Weighted aqui,
+
+63
+00:03:03,550 --> 00:03:06,210
+eu usei para a categoria certa, só que para as cores eu acabei usando
+
+64
+00:03:06,211 --> 00:03:09,230
+o número de categorias errado, então aqui tem que ser Num Colors,
+
+65
+00:03:09,450 --> 00:03:11,890
+aí vamos ver se ele vai cair lá então. Então primeiro, estava a minha
+
+66
+00:03:11,891 --> 00:03:16,600
+intenção, e aqui que eu repliquei e esqueci de trocar aqui a parte das
+
+67
+00:03:16,601 --> 00:03:19,100
+cores, e o weights aqui também tá categoria né, tem que ser color vamos
+
+68
+00:03:19,101 --> 00:03:22,380
+ver agora se passa, vamos ver, ó agora sim,
+
+69
+00:03:22,560 --> 00:03:25,660
+agora não estourou nenhum erro, aparentemente podemos seguir perfeito então,
+
+70
+00:03:25,740 --> 00:03:28,680
+então esse código aqui vai funcionar pra todo mundo que tiver o compras,
+
+71
+00:03:28,760 --> 00:03:30,860
+se não tiver compras, a gente ainda não está lidando com isso,
+
+72
+00:03:30,920 --> 00:03:34,540
+quem tiver compras, a gente está definindo o padrão aí dessa pessoa a partir
+
+73
+00:03:34,541 --> 00:03:37,760
+do nosso tf stack, que é o nosso encode user.
+
+74
+00:03:37,980 --> 00:03:40,160
+Perfeito, então no nosso debugger aqui, o que a gente vai fazer? Vamos fazer
+
+75
+00:03:40,161 --> 00:03:42,640
+o data sync de novo, pra gente ver esses valores aí,
+
+76
+00:03:42,740 --> 00:03:44,500
+conforme eles são, e a gente vai colocar aqui. Vou colocar um esquema aqui
+
+77
+00:03:44,501 --> 00:03:47,740
+também para a gente saber se a pessoa comprou ou não este produto.
+
+78
+00:03:47,960 --> 00:03:50,100
+Então, salva aí, vê se vai vir com esse user vector.
+
+79
+00:03:50,360 --> 00:03:52,540
+Então, vou tirar o debugger que a gente tinha daqui. Aparentemente,
+
+80
+00:03:52,640 --> 00:03:54,860
+trouxe os dados aí no formato que a gente queria aí do TensorFlow.
+
+81
+00:03:55,180 --> 00:03:56,840
+E o que a gente quer fazer agora, a gente quer validar se essa
+
+82
+00:03:56,841 --> 00:03:59,120
+pessoa comprou ou não um produto. Então, como a gente faz?
+
+83
+00:03:59,180 --> 00:04:01,400
+A gente vai lá no context, Products,
+
+84
+00:04:01,401 --> 00:04:03,460
+acho que está como Catalog, vamos ver se está como Catalog,
+
+85
+00:04:03,680 --> 00:04:05,760
+vamos ver lá no nosso Make Context,
+
+86
+00:04:05,900 --> 00:04:08,120
+a gente retornou, a gente retornou como Catalog.
+
+87
+00:04:08,540 --> 00:04:11,440
+Vamos trocar isso aqui para Products, acho que fica melhor, ou deixa Catalog.
+
+88
+00:04:12,040 --> 00:04:14,280
+Vamos trocar para Products, vamos ver se não vai quebrar nada.
+
+89
+00:04:14,560 --> 00:04:17,800
+Então, o Catalog virou Products. Só pra gente normalizar pra não se perder,
+
+90
+00:04:17,920 --> 00:04:19,560
+né cara? A gente tá chamando de dois nomes, pode ser que dê errado,
+
+91
+00:04:19,620 --> 00:04:22,260
+vamos ver agora. Ó, o vetor continuou, não tem erro no console,
+
+92
+00:04:22,400 --> 00:04:25,360
+podemos continuar. Então, os produtos estão aqui, agora tá certinho,
+
+93
+00:04:25,500 --> 00:04:27,660
+perfeito. Então, em cima desse produto que a gente começou a fazer,
+
+94
+00:04:28,100 --> 00:04:31,300
+a gente vai olhar aí se esse usuário teve uma compra pra ele.
+
+95
+00:04:31,360 --> 00:04:34,100
+Então, product. Vai ser, então, countProductVector,
+
+96
+00:04:34,360 --> 00:04:37,160
+vai ser o quê? O nosso encodeProduct, passando o product,
+
+97
+00:04:37,300 --> 00:04:39,880
+o context, a gente usa o dataSync também,
+
+98
+00:04:40,020 --> 00:04:42,360
+pra ele retornar os dados do vetor, e a gente vai criar uma label.
+
+99
+00:04:42,680 --> 00:04:45,680
+Então, a label vai ser o quê? Se os purchases,
+
+100
+00:04:46,240 --> 00:04:48,460
+se ele tiver alguma compra desse item, Então,
+
+101
+00:04:50,240 --> 00:04:54,180
+se ele tiver uma compra, a gente vai pegar o purchase.name exatamente igual a
+
+102
+00:04:54,181 --> 00:04:56,620
+quem há o product.name. Então, se sim,
+
+103
+00:04:57,080 --> 00:04:59,920
+a gente retorna 1. Se não, a gente retorna 0.
+
+104
+00:05:00,300 --> 00:05:03,060
+Perfeito! Agora a gente faz o que? A gente combina esses resultados.
+
+105
+00:05:03,200 --> 00:05:06,060
+Então vai ser, Vamos colocar aqui num array pra gente só reutilizar,
+
+106
+00:05:06,180 --> 00:05:08,320
+então const input e const labels,
+
+107
+00:05:08,800 --> 00:05:11,860
+que é o nosso output, né? Colocar ele como output,
+
+108
+00:05:11,861 --> 00:05:14,220
+deixa como labels e a gente vai alterando depois. Então agora,
+
+109
+00:05:14,600 --> 00:05:16,780
+combinar o usuário mais o product,
+
+110
+00:05:17,120 --> 00:05:20,560
+então a gente vai fazer o quê? Dar um inputs.push Em quem?
+
+111
+00:05:20,800 --> 00:05:24,800
+No nosso user vector e o product vector.
+
+112
+00:05:25,640 --> 00:05:28,080
+Inputs, tem que ser no plural, beleza.
+
+113
+00:05:28,280 --> 00:05:30,900
+E a gente passa o labels.push e o label.
+
+114
+00:05:31,000 --> 00:05:32,900
+Então, o que a gente está fazendo? Combinando aí, para a gente falar, ó
+
+115
+00:05:32,901 --> 00:05:35,980
+cara, esse cliente aqui comprou esses produtos e a gente vai adicionando para esse
+
+116
+00:05:36,000 --> 00:05:38,600
+facilitar ainda mais o trabalho da rede neural. Feito isso,
+
+117
+00:05:39,260 --> 00:05:42,060
+a gente pode colocar o debugger depois, depois do for it,
+
+118
+00:05:42,140 --> 00:05:44,240
+né? E vamos ver como é que tá esse input e esses labels aí.
+
+119
+00:05:44,400 --> 00:05:46,740
+Então, ó, se não deu nenhum erro, os inputs tem 50 itens,
+
+120
+00:05:46,800 --> 00:05:50,860
+ó. Tudo com números muito doidos, preparados aí pra gente mandar pra etapa de
+
+121
+00:05:50,861 --> 00:05:53,620
+treinamento do TensorFlow. a gente vai colocando os labels aqui também.
+
+122
+00:05:54,000 --> 00:05:56,340
+E agora a gente faz aquele nosso return,
+
+123
+00:05:56,540 --> 00:05:58,980
+então vai ser o xs, que é o nosso input, então vai ser o
+
+124
+00:05:58,981 --> 00:06:01,580
+tf tensor 2d em cima do inputs.
+
+125
+00:06:01,880 --> 00:06:04,140
+O ys é como a gente quer aquele return, o output,
+
+126
+00:06:04,400 --> 00:06:07,120
+então vai ser o tf 2d também, vai ser o nosso labels.
+
+127
+00:06:07,460 --> 00:06:10,160
+E o tamanho aí das dimensões vai ser o labels.length e aí eu vou
+
+128
+00:06:10,161 --> 00:06:15,460
+colocar o input dimension vai ser o nosso context.dimensions vezes 2,
+
+129
+00:06:15,760 --> 00:06:19,520
+por que 2? vamos colocar aqui ó, o tamanho vai ser igual a user
+
+130
+00:06:19,521 --> 00:06:22,660
+vector mais o product vector,
+
+131
+00:06:22,860 --> 00:06:24,940
+então beleza mano, prepara! mudado para a rede neural,
+
+132
+00:06:25,200 --> 00:06:27,540
+vamos ver se está funcionando, vou colocar um debugger aqui,
+
+133
+00:06:27,980 --> 00:06:30,160
+eu sei que é bastante coisa, mas confia em mim que vai funcionar, vamos
+
+134
+00:06:30,161 --> 00:06:32,420
+ver. Então, trouxe lá o nosso XS,
+
+135
+00:06:32,780 --> 00:06:36,260
+trouxe também o YS e a gente vai validando a parada.
+
+136
+00:06:36,520 --> 00:06:39,600
+Então a parte mais difícil já foi feita, você já processou todos os produtos
+
+137
+00:06:39,601 --> 00:06:43,480
+relacionados à E você também processou todos os clientes relacionando produtos,
+
+138
+00:06:43,560 --> 00:06:46,860
+dizendo aí pra rede neural quem comprou o que e montando um formato mais
+
+139
+00:06:46,861 --> 00:06:49,420
+fácil pra essa rede treinar. E aí cara, você pode estar com várias dúvidas,
+
+140
+00:06:49,520 --> 00:06:51,620
+mas por que você usou esse e esse valor nesse objeto aqui? Cara,
+
+141
+00:06:51,680 --> 00:06:54,760
+foi bastante tentativas e erros, mas esse pré-processamento é o que geralmente dá mais
+
+142
+00:06:54,761 --> 00:06:57,680
+trabalho pra gente fazer. Mais pontos! Agora a parte mais difícil já foi,
+
+143
+00:06:57,840 --> 00:07:00,700
+na próxima aula a gente vai finalmente iniciar o treinamento e depois fazer a
+
+144
+00:07:00,701 --> 00:07:01,580
+predição dos usuários.

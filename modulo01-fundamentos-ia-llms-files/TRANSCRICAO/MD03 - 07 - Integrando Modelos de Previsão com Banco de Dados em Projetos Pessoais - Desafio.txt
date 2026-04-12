@@ -1,0 +1,95 @@
+1
+00:00:09,360 --> 00:00:11,460
+Ah, agora eu quero que você vá aqui nos comentários e me diga, pra
+
+2
+00:00:11,461 --> 00:00:14,100
+que você usaria um sistema como esse na empresa que trabalha ou algum projeto
+
+3
+00:00:14,101 --> 00:00:16,260
+pessoal. E eu já te recomendo criar um projeto pessoal. para,
+
+4
+00:00:16,300 --> 00:00:19,760
+por exemplo, recomendar filmes, usar a mesma estratégia e até adaptar o código da
+
+5
+00:00:19,761 --> 00:00:22,420
+nossa aula para isso. Depois que você fizer, envia no nosso canal do Discord
+
+6
+00:00:22,421 --> 00:00:25,180
+e publica nas redes sociais. Eu quero que você tente ir mais longe.
+
+7
+00:00:25,280 --> 00:00:27,000
+Ou, por exemplo, usar o banco de dados de vetor, como eu sugeri no
+
+8
+00:00:27,001 --> 00:00:29,740
+vídeo, e fazer como se fosse uma aplicação de produção. Você pode usar qualquer
+
+9
+00:00:29,741 --> 00:00:31,580
+banco de dados de vetor de sua escolha. Você pode usar, por exemplo, o
+
+10
+00:00:31,581 --> 00:00:33,700
+ChromaDB. ou até mesmo a extensão do Postgres pra isso.
+
+11
+00:00:33,820 --> 00:00:36,980
+É treinar o modelo e salvar os vetores de produtos e clientes direto no
+
+12
+00:00:36,981 --> 00:00:39,000
+banco. Aí, na hora que você for usar o método pra fazer a predição,
+
+13
+00:00:39,100 --> 00:00:41,180
+você pode bater no banco de dados, pedir pelos 100 clientes que estão mais
+
+14
+00:00:41,181 --> 00:00:44,520
+próximos do vetor do cliente em contexto e rodar o método predict do TensorFlow.js
+
+15
+00:00:44,521 --> 00:00:47,160
+outra vez e colher os resultados como se fosse em produção.
+
+16
+00:00:47,340 --> 00:00:50,100
+Se você não quiser, criar base de dados na mão, eu recomendo você buscar
+
+17
+00:00:50,101 --> 00:00:52,820
+por base de dados no Kegon, lá tem uma pancada de bases com milhares
+
+18
+00:00:52,821 --> 00:00:55,680
+e milhares de linhas para você realmente treinar o modelo do zero e reutilizar
+
+19
+00:00:55,681 --> 00:00:58,420
+em suas aplicações. Já vou deixar aqui o compromisso hein, quem conseguir fazer essa
+
+20
+00:00:58,421 --> 00:01:01,100
+integração com o Banco de Dados e publicar nas redes sociais e me marcar,
+
+21
+00:01:01,180 --> 00:01:03,300
+eu vou compartilhar para que alcance mais pessoas.
+
+22
+00:01:03,480 --> 00:01:05,600
+Isso vai trazer um ótimo Outro nível de autoridade pro seu perfil, então, mano,
+
+23
+00:01:05,720 --> 00:01:08,700
+aproveite. Espero que esse módulo tenha superado as suas expectativas.
+
+24
+00:01:08,900 --> 00:01:10,440
+Eu sou o Elikon Henning e, ó, te vejo no próximo módulo.

@@ -1,0 +1,2015 @@
+1
+00:00:07,050 --> 00:00:09,070
+Quando a gente fala de AI hoje em dia, muita gente só pensa em
+
+2
+00:00:09,071 --> 00:00:12,270
+chat, né? Mas por baixo do capô, o que faz essas soluções ficarem realmente
+
+3
+00:00:12,271 --> 00:00:14,410
+úteis é uma peça bem menos glamourosa. Embeddings,
+
+4
+00:00:14,510 --> 00:00:16,620
+mas busca por similaridade. Nessa aula prática,
+
+5
+00:00:16,740 --> 00:00:19,900
+eu vou te mostrar isso funcionando do jeito mais simples possível Sem truque e
+
+6
+00:00:19,901 --> 00:00:22,980
+sem argue alguma respondendo bonito A ideia é entender a mecânica por baixo de
+
+7
+00:00:22,981 --> 00:00:26,740
+tudo isso Você vai usar o Neo4j como banco de vetores Eu vou usar
+
+8
+00:00:26,741 --> 00:00:30,040
+a transcrição de uma aula aqui desse módulo Pra que possamos fazer perguntas e
+
+9
+00:00:30,041 --> 00:00:33,540
+entender como funciona a busca por similaridades O plano é ler a descrição da
+
+10
+00:00:33,541 --> 00:00:35,600
+aula, quebrar o texto em pedaços ou chunks,
+
+11
+00:00:35,780 --> 00:00:38,740
+gerar os embeddings desses pedaços, armazenar tudo no Neo4j,
+
+12
+00:00:38,920 --> 00:00:41,940
+fazer perguntas e ver o Neo4j retornando os trechos mais parecidos.
+
+13
+00:00:42,140 --> 00:00:44,340
+Ah, e nessa primeira parte eu vou fazer sem LLM mesmo,
+
+14
+00:00:44,540 --> 00:00:46,580
+só pra você enxergar a similaridade pura funcionando.
+
+15
+00:00:46,660 --> 00:00:49,840
+Ou seja, você vai entender como o reggae, Acha contexto antes da parte de
+
+16
+00:00:49,841 --> 00:00:52,840
+geração entrar na história. Busca por similaridade é o oposto de Ctrl F dentro
+
+17
+00:00:52,841 --> 00:00:54,980
+de arquivo PDF. Tentar pesquisar algum termo específico,
+
+18
+00:00:55,000 --> 00:00:57,520
+por exemplo. No Ctrl F, você precisa acertar a palavra exata,
+
+19
+00:00:57,640 --> 00:01:00,240
+o que limita demais as nossas respostas. Na busca por similaridade,
+
+20
+00:01:00,340 --> 00:01:03,740
+você faz assim, ó. Você transforma cada pedaço do seu texto em vetor.
+
+21
+00:01:03,760 --> 00:01:07,220
+ou embelling. Os textos com significados parecidos ficam em vetores próximos.
+
+22
+00:01:07,360 --> 00:01:09,820
+E aí você pergunta algo e o banco te devolve os top k trechos
+
+23
+00:01:09,821 --> 00:01:12,680
+mais próximos. Na prática funciona assim, você pode perguntar o que é backpropagation?
+
+24
+00:01:12,800 --> 00:01:15,520
+Como a rede ajusta os pesos? Como funciona gradiente decente?
+
+25
+00:01:15,900 --> 00:01:18,080
+Por que que precisa de função de ativação dos LLMs?
+
+26
+00:01:18,280 --> 00:01:21,300
+E mesmo que a transcrição não use, exatamente essas palavras difíceis,
+
+27
+00:01:21,440 --> 00:01:24,040
+o Neo4j vai trazer os trechos onde isso foi explicado.
+
+28
+00:01:24,160 --> 00:01:26,400
+Porque ele busca por sentido e não por palavra igual.
+
+29
+00:01:26,560 --> 00:01:29,020
+Embedding é resultado numérico do significado do texto.
+
+30
+00:01:29,160 --> 00:01:32,500
+Pensa como mapa onde as ideias parecidas ficam perto. O embedding captura essas relações,
+
+31
+00:01:32,580 --> 00:01:34,820
+a semântica, e o banco só precisa fazer a matemática e responder.
+
+32
+00:01:35,320 --> 00:01:38,100
+Esses pedaços aqui são os mais próximos do que você perguntou. E por que
+
+33
+00:01:38,101 --> 00:01:40,560
+Neo4j, né, mano? Muita gente conhece o Neo4j como banco de gráficos.
+
+34
+00:01:40,680 --> 00:01:43,100
+Ele também funciona muito bem como vector database. Você guarda seus chunks,
+
+35
+00:01:43,360 --> 00:01:45,420
+como os nós, armazena em embeddings, como propriedades,
+
+36
+00:01:45,560 --> 00:01:49,180
+cria índice vetorial, consulta por similaridade, trazendo o score e os top resultados.
+
+37
+00:01:49,280 --> 00:01:52,040
+Isso é poderosíssimo, porque depois você pode, Cada chunk,
+
+38
+00:01:52,100 --> 00:01:54,300
+ou pedaço, tem meta dado, então tem o título,
+
+39
+00:01:54,400 --> 00:01:57,180
+o minuto da aula, a sessão, o capítulo, e até pode relacionar os pedaços
+
+40
+00:01:57,181 --> 00:02:00,540
+vazios pra recuperar o contexto contínuo. Isso deixa a busca mais estável e útil.
+
+41
+00:02:00,700 --> 00:02:02,720
+Ah, e uma parte que já vai fazer ganhar o seu coração. Você vai
+
+42
+00:02:02,721 --> 00:02:05,080
+gerar embeddings localmente com o TransformerJS,
+
+43
+00:02:05,140 --> 00:02:07,760
+uma biblioteca pra JavaScript que consegue processar modelos. G.A.I.
+
+44
+00:02:08,100 --> 00:02:10,860
+localmente, sem sequer precisar o Ollama e não torrar a sua máquina.
+
+45
+00:02:10,980 --> 00:02:13,080
+Isso significa que roda em Node.js, não precisa de chave,
+
+46
+00:02:13,140 --> 00:02:15,180
+não precisa de Docker, não precisa de Cloud.
+
+47
+00:02:15,280 --> 00:02:18,200
+Você consegue reproduzir tudo do zero localmente na sua máquina.
+
+48
+00:02:18,320 --> 00:02:20,660
+Ah, e a ideia é você sair daqui entendendo por que os embeddings são
+
+49
+00:02:20,661 --> 00:02:22,960
+tão importantes e não são somente palavra-chave bonita.
+
+50
+00:02:22,980 --> 00:02:25,220
+porque ktop existe, que eu venho falando há bastante tempo,
+
+51
+00:02:25,380 --> 00:02:27,920
+como que o banco vetorial pensa e porque isso vira a fundação do reg.
+
+52
+00:02:28,000 --> 00:02:30,040
+Chega de teoria, né? Bora ver como isso funciona na prática.
+
+53
+00:02:30,440 --> 00:02:33,140
+Bom, como de costume, eu já tô aqui no nosso código bonitão,
+
+54
+00:02:33,200 --> 00:02:35,840
+nosso VSCode, e eu vou colocar aqui mais exemplo. Eu vou colocar aqui,
+
+55
+00:02:35,841 --> 00:02:38,240
+ó, esse embedded Neo4j. Eu tô chamando ele de template,
+
+56
+00:02:38,360 --> 00:02:40,960
+mas você pode corrigir. porque eu vou deixar na descrição aqui como template para
+
+57
+00:02:40,961 --> 00:02:43,000
+diferenciar o que que é e o que que é outro então vou colocar
+
+58
+00:02:43,001 --> 00:02:46,840
+aqui só como exemplo, em bettings então perfeito,
+
+59
+00:02:46,940 --> 00:02:49,840
+o que que eu já tenho nesse template inicial? eu tenho aqui a minha
+
+60
+00:02:49,841 --> 00:02:51,960
+mesma chave que a gente já tinha usado lá do open router, certo? que
+
+61
+00:02:51,961 --> 00:02:54,040
+a gente vai usar ele depois, nessa aula a gente não vai usar nada
+
+62
+00:02:54,041 --> 00:02:56,300
+de AI, mas eu já deixei aqui para a gente poder reusar e reaproveitar.
+
+63
+00:02:56,380 --> 00:02:59,960
+Então, repara que eu reaproveitei o modelo lá do próprio Gema que a gente
+
+64
+00:02:59,961 --> 00:03:01,940
+já tinha usado e coloquei algumas informações aqui do que a gente já vai
+
+65
+00:03:01,941 --> 00:03:04,020
+poder usar. Então, eu tô colocando o usuário e senha do Neo4j,
+
+66
+00:03:04,240 --> 00:03:06,000
+que a gente já mostrou como que a gente vai subir ele, e o
+
+67
+00:03:06,001 --> 00:03:07,460
+que eu falei que a gente não precisa de nada, né? Não vai precisar
+
+68
+00:03:07,461 --> 00:03:10,140
+de Docker, não vai precisar instalar nada para poder usar aí o TransformerJS,
+
+69
+00:03:10,320 --> 00:03:13,380
+para a gente gerar os dados. Então, o que a gente tem nesse projeto?
+
+70
+00:03:13,860 --> 00:03:16,100
+Primeiro de tudo, a gente tem o Docker Então, tem o Docker Compose,
+
+71
+00:03:16,160 --> 00:03:19,120
+somente para o Neo4j Que é o nosso banco de dados por vetores Então,
+
+72
+00:03:19,180 --> 00:03:21,780
+tem algumas informações aí, ele vai salvar os dados Dentro de uma pastinha pra
+
+73
+00:03:21,781 --> 00:03:24,200
+gente, chamado Neo4j O que mais que ele vai fazer?
+
+74
+00:03:24,520 --> 00:03:27,580
+Vai gerar as portinhas Pra gente, poder usar e vai colocar algumas outras configurações
+
+75
+00:03:27,581 --> 00:03:31,140
+na configuração aqui que nem precisava é que fazer alguns importos que tinham mas
+
+76
+00:03:31,141 --> 00:03:34,460
+não se preocupa tanto com isso perfeito que mais no package jason eu deixei
+
+77
+00:03:34,461 --> 00:03:37,560
+aqui alguns scripts então pra você subir a infraestrutura só rodar a infraestrutura up
+
+78
+00:03:37,561 --> 00:03:41,080
+ou infraestrutura down para encerrar tudo como eu falei eu peguei uma aula daqui
+
+79
+00:03:41,081 --> 00:03:44,040
+peguei uma transcrição transformei em pdf e estou aqui com o texto,
+
+80
+00:03:44,160 --> 00:03:46,380
+então é sobre como tensores funcionam,
+
+81
+00:03:46,460 --> 00:03:48,420
+então peguei toda a aula, a descrição da aula e a gente vai fazer
+
+82
+00:03:48,421 --> 00:03:51,000
+perguntas a partir dessa aula para a gente poder entender como tudo isso está
+
+83
+00:03:51,001 --> 00:03:53,420
+funcionando, beleza? Ah, e para poder visualizar o pdf,
+
+84
+00:03:53,520 --> 00:03:57,220
+por padrão, não dá para ver no VSToday, eu tive que instalar essa biblioteca
+
+85
+00:03:57,221 --> 00:03:59,620
+aqui. VSCode PDF, que tem mais de, nossa,
+
+86
+00:03:59,700 --> 00:04:01,800
+10 milhões de instalações, né cara,
+
+87
+00:04:01,860 --> 00:04:04,780
+porque que o VSCode não coloca isso por padrão, né cara? Beleza,
+
+88
+00:04:05,120 --> 00:04:07,380
+o que mais? A gente tem o Package.json, que eu já tomei a liberdade
+
+89
+00:04:07,381 --> 00:04:09,460
+de colocar as dependências que a gente vai usar tanto pra essa aula quanto
+
+90
+00:04:09,461 --> 00:04:11,680
+pra próxima aula. Então eu tenho o HugInFace,
+
+91
+00:04:11,840 --> 00:04:13,920
+que é simplesmente rodar o NPM com cada uma dessas bibliotecas. Então eu não
+
+92
+00:04:13,921 --> 00:04:15,960
+achei relevante a gente ter que fazer tudo do zero. Tem o linkchain,
+
+93
+00:04:16,020 --> 00:04:17,480
+que eu vou te mostrar na próxima aula o que que é, cada deles
+
+94
+00:04:17,481 --> 00:04:20,920
+também. Mas o que mais importa pra gente agora é esse Zenova Transformers e
+
+95
+00:04:20,921 --> 00:04:23,020
+o Neo4j Driver e o PDF Parser.
+
+96
+00:04:23,160 --> 00:04:25,540
+Perfeito? Então, por enquanto, é isso. O que que a gente pode fazer?
+
+97
+00:04:25,780 --> 00:04:28,480
+A gente vem pra essa pasta. Então, exemplo. Embeddings,
+
+98
+00:04:28,660 --> 00:04:31,620
+certo? Embeddings. Então, eu estou na pastinha aqui, e eu já criei uma índice,
+
+99
+00:04:31,680 --> 00:04:34,580
+repara, a índice é arquivo TypeScript, mas o que que ele tem aqui,
+
+100
+00:04:34,680 --> 00:04:37,680
+cara? Eu estou usando aqui, sem nenhum transpilador, né? Estou usando aí o Node.js
+
+101
+00:04:37,681 --> 00:04:40,200
+puro, porque ele já reconhece aí TypeScript nas versões mais novas.
+
+102
+00:04:40,240 --> 00:04:43,180
+Eu coloquei a flag, mas porque se você estiver usando o Node.js antes da
+
+103
+00:04:43,181 --> 00:04:46,440
+versão 22, vai precisar dessa flag. Mas aqui, Eu já estou usando o Node24
+
+104
+00:04:46,441 --> 00:04:50,140
+na minha máquina. Beleza! Então, primeiro de tudo, se a gente vê package.loc.json lá,
+
+105
+00:04:50,240 --> 00:04:52,780
+a gente dá o npm ci para ele restaurar as dependências.
+
+106
+00:04:52,960 --> 00:04:56,240
+Restaurou as dependências, a gente dá npm run infra up.
+
+107
+00:04:56,400 --> 00:04:58,640
+Certo? Por quê? Porque está dentro do package.json, né? Então,
+
+108
+00:04:58,680 --> 00:05:01,160
+vai rodar o arquivo dentro do package.json, já subiu o npm Neo4j,
+
+109
+00:05:01,440 --> 00:05:03,520
+se você tiver curiosidade de ver o que tá rolando com o Neo4j né
+
+110
+00:05:03,521 --> 00:05:05,860
+cara, a gente pode ver ó, ele tá rodando na 7474,
+
+111
+00:05:06,160 --> 00:05:08,840
+e a gente já pode ver que ele está bonitão aí né cara,
+
+112
+00:05:08,960 --> 00:05:11,040
+então por enquanto não tem nada nesse servidor né, a gente pode ver que
+
+113
+00:05:11,041 --> 00:05:13,540
+não tem nenhum relacionamento, propriedades etc. Vamos continuar assim né,
+
+114
+00:05:13,640 --> 00:05:16,420
+simplesmente subir ele, daqui a pouco a gente vai subir todos os dados deste
+
+115
+00:05:16,421 --> 00:05:18,800
+pdf. para dentro dele também. Então, beleza, como eu falei pra você,
+
+116
+00:05:18,920 --> 00:05:21,460
+a gente vai pegar esses tensores aqui, vamos pegar esse documento em PDF,
+
+117
+00:05:21,580 --> 00:05:24,580
+né, poderia ser qualquer coisa, né, poderia ser banco SQL, poderia ser arquivo CSV,
+
+118
+00:05:24,800 --> 00:05:27,640
+poderia ser arquivo JSON, tanto faz. Eu peguei PDF, mas porque no dia-a-dia,
+
+119
+00:05:27,680 --> 00:05:29,420
+às vezes, a gente quer acumular vários e vários documentos e salvar num banco
+
+120
+00:05:29,421 --> 00:05:32,200
+de dados e tentar buscar informação. Então, a gente poderia pensar aqui,
+
+121
+00:05:32,220 --> 00:05:34,340
+Eu dei uma aula lá dentro desse módulo,
+
+122
+00:05:34,540 --> 00:05:36,700
+e você lembra da explicação, mas você fala, cara,
+
+123
+00:05:37,080 --> 00:05:39,420
+como que o Eric explicou o que é, por exemplo, o one hot take,
+
+124
+00:05:39,620 --> 00:05:41,420
+que é o que eu expliquei nessa aula, de como que a gente faz
+
+125
+00:05:41,421 --> 00:05:44,800
+as categorizações, as tabelinhas, poderia perguntar pra AI e ela se virar a partir
+
+126
+00:05:44,801 --> 00:05:46,800
+da legenda ou a partir do conteúdo. Então, isso que é legal da gente
+
+127
+00:05:46,801 --> 00:05:48,840
+fazer, a gente poderia pegar toda a informação da internet. e a gente fizer
+
+128
+00:05:48,841 --> 00:05:50,860
+esses vídeos que a gente mais gosta, pegar a legenda de todos eles,
+
+129
+00:05:51,120 --> 00:05:53,260
+alimentar a AI e começar a fazer perguntas sobre ela,
+
+130
+00:05:53,360 --> 00:05:56,120
+porque ela vai colocar os textos próximos desse mesmo cluster e a gente consegue
+
+131
+00:05:56,121 --> 00:05:58,680
+essas respostas. Perfeito! Então,
+
+132
+00:05:58,780 --> 00:06:01,300
+já sabemos que vamos ter que usar o PDFzão. E agora eu vou criar
+
+133
+00:06:01,301 --> 00:06:04,140
+a primeira etapa. Eu vou criar arquivinho aqui, chamado .docs.
+
+134
+00:06:04,160 --> 00:06:07,400
+document processor e a gente vai basicamente ler o nosso arquivo PDF,
+
+135
+00:06:07,560 --> 00:06:09,840
+né cara? Então, pra poder trabalhar, né cara, eu tô usando uma biblioteca bem
+
+136
+00:06:09,841 --> 00:06:12,020
+legal chamada LangChain. LangChain,
+
+137
+00:06:12,200 --> 00:06:14,780
+hoje, é a maior referência que a gente tem pra processamento de AI com
+
+138
+00:06:14,781 --> 00:06:17,700
+JavaScript, né? Então, hoje, a gente vai processar PDF, vamos alimentar banco de dados.
+
+139
+00:06:17,920 --> 00:06:19,940
+Na próxima aula, a gente vai alimentar a AI com esse banco de dados.
+
+140
+00:06:20,300 --> 00:06:22,720
+Então é bem bacana da gente poder trabalhar e já vem com uma pancada
+
+141
+00:06:22,721 --> 00:06:25,560
+de integrações internamente. Então elas já estão instaladas aqui as bibliotecas.
+
+142
+00:06:25,980 --> 00:06:27,980
+OpenAI a gente não vai usar nessa aula, vai ser só o LengChain Community
+
+143
+00:06:27,981 --> 00:06:30,980
+e o nosso PDFParsing e outros drivers que a gente tem aqui.
+
+144
+00:06:31,200 --> 00:06:35,120
+Então, eu vou dar import. Eu gosto sempre de colocar qual que é a
+
+145
+00:06:35,121 --> 00:06:37,460
+lib primeiro, então vou Vai ser o link ai, community,
+
+146
+00:06:37,800 --> 00:06:40,560
+documents, document loaders, que ele carregou,
+
+147
+00:06:40,640 --> 00:06:43,420
+barra fs, barra pdf, de dentro dele eu vou pegar,
+
+148
+00:06:43,500 --> 00:06:46,000
+deixa eu minimizar isso aqui para você conseguir ver melhor, se você for seguir
+
+149
+00:06:46,001 --> 00:06:48,340
+é claro né, se for fazer junto comigo ou se for só assistir, então
+
+150
+00:06:48,341 --> 00:06:50,740
+pdf loader, pô poderia ter sido o pdf do próprio nojs cara,
+
+151
+00:06:50,800 --> 00:06:52,860
+poderia também, não tem problema. Vou criar aqui uma classe,
+
+152
+00:06:53,120 --> 00:06:57,200
+vai ser o DocumentProcessor, eu vou guardar em privado o nosso PDFPath,
+
+153
+00:06:57,720 --> 00:07:01,360
+que vai ser do tipo String, e também o TextSplitterConfig.
+
+154
+00:07:01,620 --> 00:07:04,120
+Inclusive, antes de eu te mostrar isso, por que a gente precisa dessa configuração?
+
+155
+00:07:04,180 --> 00:07:06,300
+Porque aqui eu já deixei esse arquivo de configuração também. Então,
+
+156
+00:07:06,580 --> 00:07:08,180
+tanto pra essa aula quanto a próxima eu já deixei. e o que a
+
+157
+00:07:08,181 --> 00:07:10,460
+gente vai precisar de configuração. Então aqui, a gente já tá lendo as variáveis
+
+158
+00:07:10,461 --> 00:07:13,200
+de ambiente do próprio que tá no .env lá, então o que que tem
+
+159
+00:07:13,201 --> 00:07:15,480
+de URL do Neo4j, usar e senha, qual que é o índice que a
+
+160
+00:07:15,481 --> 00:07:17,700
+gente vai usar, tudo isso aqui, eu falei, mano, não precisa a gente fazer
+
+161
+00:07:17,701 --> 00:07:20,520
+do zero, né. O OpenRouter também, então eu coloquei o nlpModule,
+
+162
+00:07:20,640 --> 00:07:22,880
+vai vir de variável de ambiente, por quê? Porque, pô, como eu falei,
+
+163
+00:07:22,960 --> 00:07:24,840
+hoje a gente tá usando o gem, se a Amanhã surge modelo melhor, mais
+
+164
+00:07:24,841 --> 00:07:27,100
+barato, a gente só troca o nome do modelo e vai funcionar bacana,
+
+165
+00:07:27,200 --> 00:07:29,420
+não vai ter problema. Então, esses caras a gente vai deixar dinâmico,
+
+166
+00:07:29,520 --> 00:07:31,700
+via variável de ambiente, mas a URL nunca muda,
+
+167
+00:07:31,740 --> 00:07:34,220
+né? Então, vai ser o OpenRouter, vou deixar a API Key lá também.
+
+168
+00:07:34,620 --> 00:07:36,680
+Repara, eu tenho a Temperature, que é o que a gente já sabe,
+
+169
+00:07:36,780 --> 00:07:39,140
+né, cara? Pra o máximo, o menos de aleatoriedade aí pra ele.
+
+170
+00:07:39,540 --> 00:07:42,340
+Quantas, tentativas ele pode ter. Então, cara, se der algum problema de conexão,
+
+171
+00:07:42,440 --> 00:07:44,180
+alguma coisa, ele vai tentar fazer uma reitentativa. E o que a gente já
+
+172
+00:07:44,181 --> 00:07:47,020
+tinha usado dentro do cURL, que é a informação do site e qual que
+
+173
+00:07:47,021 --> 00:07:49,300
+é a URL que a gente está usando. Coloquei também aonde que está o
+
+174
+00:07:49,301 --> 00:07:51,480
+PDF, então ele está dentro dessa pasta, pronto o PDF.
+
+175
+00:07:51,880 --> 00:07:53,900
+E aqui a gente vai colocando aí algumas informações.
+
+176
+00:07:54,040 --> 00:07:56,200
+Então, repara, o TextSplitter, a gente fala o tamanho do do Chunky,
+
+177
+00:07:56,280 --> 00:08:00,100
+então vai ser mil palavras, então vai ser realmente parágrafo mais ou menos grande,
+
+178
+00:08:00,180 --> 00:08:03,660
+vai ter overlap e eu tenho algumas informações aí do próprio embedding que é
+
+179
+00:08:03,661 --> 00:08:05,900
+do Transformers.js que eu vou mostrar pra você. Então, aqui a gente já tem
+
+180
+00:08:05,901 --> 00:08:08,260
+o modelo que ele vai usar localmente, a gente vai colocar aqui.
+
+181
+00:08:08,520 --> 00:08:10,700
+Qual que é a precisão que ele vai usar, então vai ser o 32-bits,
+
+182
+00:08:10,760 --> 00:08:13,000
+que a gente já tinha visto pouco na aula. também e algumas configurações de
+
+183
+00:08:13,001 --> 00:08:15,220
+similaridade né, então quantos que a gente quer trazer,
+
+184
+00:08:15,320 --> 00:08:17,920
+quantos token similares a gente quer trazer eu configurei 3 aqui, mas você pode
+
+185
+00:08:17,921 --> 00:08:20,060
+mudar isso também. Só pra essa aula não ficar tão grande né cara,
+
+186
+00:08:20,120 --> 00:08:22,400
+a gente tem que codificar tudo isso aqui na mão. Beleza, vamos tentar usar
+
+187
+00:08:22,401 --> 00:08:25,700
+isso aí pra gente não se perder. Então primeiro de tudo, eu quero importar
+
+188
+00:08:25,701 --> 00:08:28,280
+este type aqui ó, essa interface. Então eu vou falar o seguinte,
+
+189
+00:08:28,680 --> 00:08:31,420
+import type, e ele está no config,
+
+190
+00:08:31,540 --> 00:08:34,300
+né, config.ts Não precisa colocar o .ts aí,
+
+191
+00:08:34,360 --> 00:08:37,480
+porque é o NodeSpeechTypes E eu vou criar constructor,
+
+192
+00:08:37,560 --> 00:08:40,480
+então o constructor vai receber o pdf path como string E vai receber o
+
+193
+00:08:40,481 --> 00:08:45,240
+text, eu vou até colocar o meu nome, text string config.ts Então
+
+194
+00:08:45,241 --> 00:08:47,300
+é só fazer o que a gente está acostumado a fazer, aí já é
+
+195
+00:08:47,301 --> 00:08:49,780
+Javascript, aí Typescript a gente já está acostumado,
+
+196
+00:08:49,920 --> 00:08:52,560
+a gente só faz o repasse das variáveis aí. Pô Eric,
+
+197
+00:08:52,600 --> 00:08:54,440
+tinha jeito melhor de fazer isso? Tinha também, mas eu estou querendo simplificar o
+
+198
+00:08:54,441 --> 00:08:56,800
+máximo, porque eu sei que nem todo mundo é programador de Javascript também, e
+
+199
+00:08:56,801 --> 00:08:59,100
+não quero dar dor de cabeça. Beleza, o que mais? A gente vai dar
+
+200
+00:08:59,101 --> 00:09:03,580
+uma segunda passada. sing load and split e eu vou dar return em vazio
+
+201
+00:09:03,581 --> 00:09:06,820
+aqui, porque eu quero chamar ele na index.js para a gente ver ele funcionando
+
+202
+00:09:06,821 --> 00:09:10,180
+né, então vamos para a nossa index, eu vou colocar tricatch aqui como exemplo
+
+203
+00:09:10,181 --> 00:09:12,580
+né cara, a gente sempre inicia aí com tricatchzão, e eu vou chamar ele
+
+204
+00:09:12,581 --> 00:09:14,900
+de const documentProcessor.
+
+205
+00:09:15,120 --> 00:09:17,900
+vai ser new, vamos ver se ele vai fazer o auto-import document para o
+
+206
+00:09:17,901 --> 00:09:21,000
+processor ae, isso ai o que ele recebe? ele vai receber o pfd,
+
+207
+00:09:21,120 --> 00:09:25,380
+então a gente quer o config vai pegar do nosso arquivo .pdf .pf e
+
+208
+00:09:25,381 --> 00:09:29,620
+o que mais ele pedia era o nosso config text splitter pegou certo?
+
+209
+00:09:30,200 --> 00:09:32,360
+a variável foi usada aqui antes da sua declaração. Ah, porque foi nomeada com
+
+210
+00:09:32,361 --> 00:09:34,540
+o mesmo nome, né? Aqui é com d minúsculo. Então, perfeito,
+
+211
+00:09:34,620 --> 00:09:37,860
+tá recebendo os dois, tá certinho. E eu já vou chegar aqui com o
+
+212
+00:09:37,861 --> 00:09:40,300
+documents, é igual ao await, document processor,
+
+213
+00:09:40,680 --> 00:09:43,060
+pronto, load and split.
+
+214
+00:09:43,420 --> 00:09:45,420
+Quebrar a linha aqui para ficar mais fácil da gente ver. E vou dar
+
+215
+00:09:45,421 --> 00:09:47,840
+com soli.log no nosso arquivo. o nosso Documents.
+
+216
+00:09:48,180 --> 00:09:51,800
+Então salva aí, salvei o Documents e vou colocar console log bonitão aqui em
+
+217
+00:09:51,801 --> 00:09:54,940
+cima. Inicializando o sistema de Embeddings com Neo4j.
+
+218
+00:09:55,260 --> 00:09:57,600
+Bom, se a gente for ver, eu acredito que eu já deixei pack de
+
+219
+00:09:57,601 --> 00:10:00,920
+JSON aqui para executar isso aí como deve. Então qualquer alteração ele vai reiniciar
+
+220
+00:10:00,921 --> 00:10:03,600
+o serviço. Então npm rundev. Módulo não encontrado,
+
+221
+00:10:03,720 --> 00:10:07,860
+provavelmente faltou o .ts Como a gente está usando o TypeScript nativo do Node.js
+
+222
+00:10:07,861 --> 00:10:11,900
+Não tem transpilação, então ele vai executar e precisa passar a extensão Passei,
+
+223
+00:10:11,980 --> 00:10:13,980
+retornou vazio, é isso que a gente quer Porque a gente só está criando
+
+224
+00:10:13,981 --> 00:10:16,880
+aí a estrutura e o esqueleto Então beleza, vamos para o load em speech
+
+225
+00:10:16,881 --> 00:10:19,980
+Então agora a gente vai importar aí o pdf loader já está aí,
+
+226
+00:10:20,120 --> 00:10:24,280
+então vou falar o seguinte, cont loader vai ser igual a new pdf loader
+
+227
+00:10:24,281 --> 00:10:26,400
+e a gente vai passar o dist pdf path,
+
+228
+00:10:26,600 --> 00:10:28,160
+que é o que foi passado aqui, né cara? Então a gente vai passar
+
+229
+00:10:28,161 --> 00:10:32,680
+ele aí, vou falar cont raw documents vai ser o await
+
+230
+00:10:32,681 --> 00:10:36,440
+loader.load e aí a a gente pode usar realmente o splitter né pra quebrar
+
+231
+00:10:36,441 --> 00:10:40,460
+ele em pedacinhos então const splitter vai ser igual a new vamos ver se
+
+232
+00:10:40,461 --> 00:10:44,540
+ele vai recarregar recursive character acho que não vai carregar não mas a gente
+
+233
+00:10:44,541 --> 00:10:47,840
+vai importar ele lá peraí então vai ser o import também vai ser do
+
+234
+00:10:47,841 --> 00:10:50,960
+lanchain vai ser vai ser de quem?
+
+235
+00:10:51,340 --> 00:10:54,220
+vai ser na verdade, sem o arroba, o text splitter não tá aqui,
+
+236
+00:10:54,460 --> 00:10:59,000
+vai ser o text splitter e vai ser aqui o nosso recursive character text
+
+237
+00:10:59,001 --> 00:11:01,500
+splitter, nossa que nome grande e é aqui que a gente passa pra ele,
+
+238
+00:11:01,840 --> 00:11:05,740
+a gente passa o nosso text splitter config, esse text splitter config vou deixar
+
+239
+00:11:05,741 --> 00:11:08,260
+já uns console logs aqui então coloco o load aí,
+
+240
+00:11:08,540 --> 00:11:12,460
+o loggizão, então ele vai mostrar quantas páginas ele já leu e como que
+
+241
+00:11:12,461 --> 00:11:14,520
+foi o split que ele já fez. Então a gente vai pegar aqui,
+
+242
+00:11:14,720 --> 00:11:19,280
+const documents vai ser igual ao hsplitter.split documents
+
+243
+00:11:19,281 --> 00:11:21,680
+e a gente passa o nosso raw documents.
+
+244
+00:11:22,020 --> 00:11:23,860
+Só isso, só isso. tudo isso, mano. Vamos ver como é que ele vai
+
+245
+00:11:23,861 --> 00:11:27,420
+funcionar. Então, ó, ele falou que leu 7 páginas e ele quebrou em 15
+
+246
+00:11:27,421 --> 00:11:29,500
+chunks, né, cara? Então, acho que ele pegou uns parágrafos grandão,
+
+247
+00:11:29,501 --> 00:11:31,580
+né, pra poder pegar os dados. Às vezes é isso,
+
+248
+00:11:31,640 --> 00:11:33,540
+mano. Às vezes você quer mandar parágrafo inteiro, porque às vezes o parágrafo inteiro
+
+249
+00:11:33,541 --> 00:11:36,640
+representa a explicação inteira de algum assunto, você pode mandar também e ele vai
+
+250
+00:11:36,641 --> 00:11:39,420
+retornar, mas, claro, vai gastar mais tempo. Não tô mostrando boa prática,
+
+251
+00:11:39,520 --> 00:11:41,900
+esse é o primeiro modo, esse é o modo de fundação,
+
+252
+00:11:41,980 --> 00:11:44,200
+depois a gente vai ter modo inteiro sobre reggae também. Mas eu quero já
+
+253
+00:11:44,201 --> 00:11:46,520
+te introduzir pra que você fique animado cada vez mais.
+
+254
+00:11:46,940 --> 00:11:49,040
+Beleza, fizemos o split, 15 chunks,
+
+255
+00:11:49,340 --> 00:11:53,820
+já temos os documentos, aí agora a gente vai falar em algumas informações.
+
+256
+00:11:54,120 --> 00:11:57,360
+Então a gente vai retornar o Documents, vai ser .map,
+
+257
+00:11:57,620 --> 00:11:59,820
+eu vou pegar o doc e eu vou fazer esquema bonitinho aqui,
+
+258
+00:11:59,920 --> 00:12:03,440
+assim. E eu vou retornar o doc e eu vou também já criar metadata,
+
+259
+00:12:03,760 --> 00:12:06,500
+metadata. Então o metadata vai ter o que?
+
+260
+00:12:06,580 --> 00:12:09,900
+Vai ter o source, então vai ser o doc.metadata.source.
+
+261
+00:12:09,920 --> 00:12:14,500
+e o page number doc metadata pdf page number então
+
+262
+00:12:14,501 --> 00:12:16,720
+no metadado aqui geralmente a gente cria o documento a gente já tem texto
+
+263
+00:12:16,721 --> 00:12:18,800
+a gente tem pedaço do texto só que a gente fala também da onde
+
+264
+00:12:18,801 --> 00:12:21,240
+ele veio né cara e aí a gente consegue fazer o mapeamento do documento
+
+265
+00:12:21,241 --> 00:12:24,000
+original se a gente quisesse também para poder trazer a informação salvei,
+
+266
+00:12:24,380 --> 00:12:26,780
+olha que bacana ó O id veio undefined,
+
+267
+00:12:26,860 --> 00:12:30,240
+a gente não definiu id nenhum, mas o page number veio undefined,
+
+268
+00:12:30,420 --> 00:12:33,560
+deixa eu ver se eu escrevi certo, metadata, será que tem no pdf?
+
+269
+00:12:33,900 --> 00:12:36,560
+Deixa eu fazer uma esquema aqui, json, string file, version,
+
+270
+00:12:37,560 --> 00:12:40,440
+titulo, não tem título, total pages,
+
+271
+00:12:40,880 --> 00:12:42,820
+mas ele não traz o tamanho que Manda página, né? Qual página é essa,
+
+272
+00:12:42,900 --> 00:12:45,040
+inclusive? Info, PDF, Format,
+
+273
+00:12:45,200 --> 00:12:48,100
+Page, Title, Produtor, Metadata Null e Total Pages.
+
+274
+00:12:48,240 --> 00:12:50,700
+É, então não manda Page Number, então, se não tem,
+
+275
+00:12:50,701 --> 00:12:53,020
+Isso aqui é mais pra controle nosso, né? Se a gente quiser alguma informação.
+
+276
+00:12:53,140 --> 00:12:55,600
+Então, ó, só o Source, que é o Tensores PDF. Isso aqui é mais
+
+277
+00:12:55,601 --> 00:12:58,280
+se a gente quisesse trabalhar com mais PDFs também. a gente pode ver aí
+
+278
+00:12:58,281 --> 00:13:00,480
+o que tem. Então, cada deles, olha o tamanho do texto que ele pegou
+
+279
+00:13:00,481 --> 00:13:02,700
+cada né? Cada parágrafo mais ou menos, né? Então,
+
+280
+00:13:02,780 --> 00:13:05,560
+pegou cada a explicação e cada vai ser uma entrada no banco de dados
+
+281
+00:13:05,561 --> 00:13:08,800
+pra gente, ó. Então, o pdf foi quebrado em vários pedacinhos aí pra gente.
+
+282
+00:13:09,360 --> 00:13:11,540
+Perfeito! Então, já temos o nosso processador de documentos.
+
+283
+00:13:11,760 --> 00:13:15,080
+Agora começa a brincadeira mais séria, né? Agora a gente gera os embeddings a
+
+284
+00:13:15,081 --> 00:13:17,540
+partir desses documentos e a gente manda pra frente. Então,
+
+285
+00:13:17,700 --> 00:13:20,080
+pra pegar ele, vamos importar o Hugging Face. Vamos ver se ele vai trazer
+
+286
+00:13:20,081 --> 00:13:22,860
+aqui. Hugging Face, Transformers, Embeddings.
+
+287
+00:13:23,240 --> 00:13:25,620
+Importou certinho. Acho que não sei se vai precisar de TS no final,
+
+288
+00:13:25,900 --> 00:13:29,060
+acho que nesse caso não. Beleza, const Embeddings vai ser igual a nil.
+
+289
+00:13:29,080 --> 00:13:31,120
+New, deixa eu dar uma formatadinha pra ficar bonito,
+
+290
+00:13:31,500 --> 00:13:33,520
+e a gente passa o model, então qual que é o modelo?
+
+291
+00:13:33,560 --> 00:13:36,180
+O modelo tá no config, né? Então config, embedding,
+
+292
+00:13:36,480 --> 00:13:39,400
+model name, e a gente precisa passar algumas pré-configurações pra ele ir de processamento,
+
+293
+00:13:39,500 --> 00:13:41,880
+né? Então pre-training options tá lá também,
+
+294
+00:13:42,020 --> 00:13:44,900
+né? Config, embedding, pre-training options.
+
+295
+00:13:45,220 --> 00:13:47,580
+E aí, por algum motivo, ele me obriga a colocar tipo,
+
+296
+00:13:47,640 --> 00:13:52,580
+né, cara? Então, eu vou colocar aqui, as pre-trained options.
+
+297
+00:13:53,580 --> 00:13:55,960
+Aí, perfeito. Então, já carregou lá em cima os pre-trained options também,
+
+298
+00:13:56,080 --> 00:13:58,620
+dos 6 tips. Eu só preciso colocar aqui que ele é type, né? Type.
+
+299
+00:13:59,300 --> 00:14:01,560
+Vamos ver se não quebrou nada. Bom, beleza, não quebrou nada,
+
+300
+00:14:01,680 --> 00:14:03,840
+parou de mostrar logo que eu não coloquei nada ainda. É,
+
+301
+00:14:03,880 --> 00:14:06,320
+e pode colocar console.log aqui, né? Console.log,
+
+302
+00:14:06,540 --> 00:14:09,140
+erro, erro, tem que ser erro, né? Porque se der erro aqui,
+
+303
+00:14:09,220 --> 00:14:11,560
+a gente está simplesmente ignorando, né? Então, uma coisa legal que a gente poderia
+
+304
+00:14:11,561 --> 00:14:13,840
+ver, né, cara? Eu posso pegar aqui, por exemplo, ó, sei lá,
+
+305
+00:14:13,920 --> 00:14:17,800
+const response, await. embeddings.image,
+
+306
+00:14:18,220 --> 00:14:20,940
+tem image documents e tem image query também, pra gente ver como que ele
+
+307
+00:14:20,941 --> 00:14:23,180
+faria o embedding então sei lá, o embedding pra palavra javascript,
+
+308
+00:14:23,280 --> 00:14:26,000
+como que seria? vamos dar console.log, response,
+
+309
+00:14:26,560 --> 00:14:29,000
+response, vamos ver como que seria então ele vai bater,
+
+310
+00:14:29,080 --> 00:14:31,140
+nesse momento ele tá batendo na AI né cara, vai usar a AI local
+
+311
+00:14:31,141 --> 00:14:33,480
+pra gerar E olha mano, só para o arquivo javascript ele gerou tudo isso,
+
+312
+00:14:33,580 --> 00:14:35,840
+né cara? Não sei dizer se foi para cada letra que ele gerou,
+
+313
+00:14:35,880 --> 00:14:39,180
+né? Mas ele gerou monte de coisa aí pra fazer os nossos vetores e
+
+314
+00:14:39,181 --> 00:14:41,500
+gerar os embeddings só para a palavra javascript,
+
+315
+00:14:41,540 --> 00:14:43,220
+né? Não sei se ele está gerando só para a palavra javascript ou se
+
+316
+00:14:43,221 --> 00:14:45,380
+ele está gerando para as palavras que ele já conhece também, né? Tem que
+
+317
+00:14:45,381 --> 00:14:48,040
+ler a documentação pra gente entender o que é tudo isso. Ele tem esse
+
+318
+00:14:48,041 --> 00:14:53,060
+cara, vou comentar aqui, e tem outro também que é o image documents,
+
+319
+00:14:53,580 --> 00:14:55,400
+que ele vai receber array, e eu acho que o resultado vai ser bem
+
+320
+00:14:55,401 --> 00:14:57,600
+similar, então do documents, vamos ver se é similar,
+
+321
+00:14:57,780 --> 00:15:01,200
+é que tá reiniciando, mas pra mim é bem similar, 284 itens e assim
+
+322
+00:15:01,201 --> 00:15:03,600
+por diante. Bom, agora vamos Tá tranquilo,
+
+323
+00:15:03,740 --> 00:15:06,280
+cara. Vou até comentar isso aqui, que a gente não precisa desse response.
+
+324
+00:15:06,720 --> 00:15:08,220
+E aí, qual que é a ideia agora? A gente já tem os documentos
+
+325
+00:15:08,221 --> 00:15:10,940
+preparados, a gente já gerou os embeddings, agora é só salvar no banco de
+
+326
+00:15:10,941 --> 00:15:13,920
+dados pra gente poder visualizar esses itens. Então eu vou criar uma variável aqui,
+
+327
+00:15:14,280 --> 00:15:17,280
+vai chamar de Neo4jVectorStore,
+
+328
+00:15:17,780 --> 00:15:19,940
+então vai ser igual a NULL. Eu vou colocar ele como let,
+
+329
+00:15:20,120 --> 00:15:22,860
+porque a gente possa usar ele no final depois, né? Então vai estar no,
+
+330
+00:15:22,861 --> 00:15:24,640
+depois do catch aqui a gente tem final e eu vou usar ele aí
+
+331
+00:15:24,641 --> 00:15:26,700
+depois. Beleza, então já tem os embeddings,
+
+332
+00:15:26,820 --> 00:15:30,380
+já tem os documentos quebrados certinhos. Eu vou usar o nosso Neo4j VectorStore,
+
+333
+00:15:30,600 --> 00:15:34,380
+vai ser igual. Aí a gente importa o Neo4j VectorStore.
+
+334
+00:15:34,540 --> 00:15:37,000
+E eu vou colocar .fromExistingGraph Certo?
+
+335
+00:15:37,160 --> 00:15:38,840
+E a gente vai passar as mesmas configurações Então olha o que ele pede
+
+336
+00:15:38,841 --> 00:15:41,340
+Ele pede os embeddings Então eu vou passar o embedding Nesse caso,
+
+337
+00:15:41,880 --> 00:15:44,040
+a gente não tá gerando os embeddings, tá? A gente tá passando pra ele
+
+338
+00:15:44,041 --> 00:15:46,200
+modelo que ele vai usar Pra poder gerar os embeddings e salvar no banco
+
+339
+00:15:46,201 --> 00:15:50,140
+de dados Então ele vai gerar os embeddings em cima dos nossos documentos passar
+
+340
+00:15:50,141 --> 00:15:52,200
+aqui também nosso config.neo4j.
+
+341
+00:15:52,380 --> 00:15:55,800
+Então, fizemos o setup bonitão, verifique que não deu nenhum problema aí por enquanto.
+
+342
+00:15:55,980 --> 00:15:58,260
+Então, repara que ele demora pouco mais, né, porque ele está processando localmente.
+
+343
+00:15:58,340 --> 00:15:59,780
+Ah, na verdade a gente não colocou nem log nenhum, né, ele vai ficar
+
+344
+00:15:59,781 --> 00:16:02,940
+ali pra sempre. Bom, como a gente não está fazendo,
+
+345
+00:16:02,941 --> 00:16:04,860
+a gente vai ficar inserindo esses documentos sempre, eu vou criar aqui pra gente
+
+346
+00:16:04,861 --> 00:16:07,560
+deletar ele do Neo4j. para não ter nenhum problema,
+
+347
+00:16:07,740 --> 00:16:11,700
+então vou dar uma sync function clear all vai ser o vector store,
+
+348
+00:16:11,980 --> 00:16:14,760
+que vai ser uma vector store, opa que vector? vector,
+
+349
+00:16:15,160 --> 00:16:18,060
+vai ser o Neo4j na verdade né, Neo4j vector store,
+
+350
+00:16:18,460 --> 00:16:21,720
+node label que vai ser o nome do nó que vai ser cadastrado no
+
+351
+00:16:21,721 --> 00:16:24,940
+Neo4j que vai ser uma string, acho que eu já dei o function errado,
+
+352
+00:16:25,400 --> 00:16:27,840
+então está bem antes dele eu vou simplesmente colocar uma query, então vou colocar
+
+353
+00:16:27,841 --> 00:16:29,960
+log removendo todos os documentos,
+
+354
+00:16:30,060 --> 00:16:34,160
+então vou dar await vectorStore.query que a gente vai rodar na verdade uma transação
+
+355
+00:16:34,161 --> 00:16:37,400
+aí nele então como que a gente faz? a gente vai dar match n
+
+356
+00:16:37,500 --> 00:16:40,020
+Então vai ser no que? Que deleta todos os documentos.
+
+357
+00:16:40,080 --> 00:16:43,400
+Daí ele vai colocar aí documentos removidos com sucesso.
+
+358
+00:16:43,900 --> 00:16:47,260
+Beleza? E a gente pode até colocar trycat, cara. Pra gente verificar se ele
+
+359
+00:16:47,261 --> 00:16:49,780
+vai dar algum problema aí também. Na verdade, não vou nem dar trycat não.
+
+360
+00:16:49,900 --> 00:16:52,020
+Vou deixar aí. Só vou colocar removidos com sucesso e a gente faz esse
+
+361
+00:16:52,021 --> 00:16:54,900
+clear all logo. depois que a gente inicializou a VectorStore.
+
+362
+00:16:55,440 --> 00:16:58,100
+Então, eu vou passar ele aí e a gente passa o nosso VectorStore,
+
+363
+00:16:58,240 --> 00:17:00,700
+então o Neo4j VectorStore, e o nosso NodeLabel,
+
+364
+00:17:00,780 --> 00:17:03,560
+né? O nosso NodeLabel, ele está configurado também lá no config,
+
+365
+00:17:03,640 --> 00:17:06,080
+né? Se a gente olhar aqui, o nosso NodeLabel é chunk,
+
+366
+00:17:06,180 --> 00:17:07,820
+né? Então, é a palavra que a gente definiu lá, que a gente pode
+
+367
+00:17:07,821 --> 00:17:09,920
+usar, mas eu vou mostrar pra você como você faz as queries também. Perfeito,
+
+368
+00:17:10,000 --> 00:17:15,780
+então vai ser o nosso config.neo4j.nodeLabel
+
+369
+00:17:15,781 --> 00:17:19,900
+Deixa eu ver se eu coloquei certo Neo4jVectorStore.nodeLabel O que ele está reclamando?
+
+370
+00:17:20,320 --> 00:17:23,260
+Acho que ele está reclamando do tipo do retorno, será? Vamos colocar o tipo
+
+371
+00:17:23,261 --> 00:17:28,240
+do retorno Aqui vai ser promise, void,
+
+372
+00:17:28,980 --> 00:17:31,320
+vamos ver se ele para de encher o saco do tipo, é aqui ele
+
+373
+00:17:31,321 --> 00:17:34,540
+está falando que é uma promise, tem que passar awaitzão, aí sim,
+
+374
+00:17:35,500 --> 00:17:37,700
+aí nem precisava colocar tipo de retorno nenhum. Beleza,
+
+375
+00:17:37,701 --> 00:17:39,840
+salvei, ele sempre vai aparecer que os documentos foram removidos.
+
+376
+00:17:39,960 --> 00:17:42,140
+Beleza. E agora que a gente começa a brincadeira.
+
+377
+00:17:42,220 --> 00:17:44,480
+Agora a gente começa a popular os nossos itens. Então a gente já tem
+
+378
+00:17:44,481 --> 00:17:48,640
+os documentos aqui, certo? Os documentos aqui, ele é do tipo que a gente
+
+379
+00:17:48,641 --> 00:17:50,960
+pode entrar em cada deles, né? Então cada uma das chaves que a gente
+
+380
+00:17:50,961 --> 00:17:53,260
+tiver. Então vamos entrar nele aí pra gente ver.
+
+381
+00:17:53,380 --> 00:17:55,960
+Eu vou dar console log nesses documentos de novo. Só que Só pra gente
+
+382
+00:17:55,961 --> 00:17:58,500
+ver o que tem neles. Eu vou fazer o seguinte,
+
+383
+00:17:58,640 --> 00:18:03,160
+vou dar object.entries pra gente ver pouco melhor
+
+384
+00:18:03,161 --> 00:18:05,240
+como eles retornam. Então,
+
+385
+00:18:05,460 --> 00:18:08,680
+quando a gente vai no object.entries, ele retorna pra mim o índice do array,
+
+386
+00:18:09,040 --> 00:18:12,820
+mais o objeto, mais o documento dele. inserir e aí a gente logar ele
+
+387
+00:18:12,821 --> 00:18:15,340
+também. Então o que eu vou fazer? Vou fazer algo parecido para a gente
+
+388
+00:18:15,341 --> 00:18:19,540
+ficar bonitinho no log, né? for const, então vai ser o índex e o
+
+389
+00:18:19,541 --> 00:18:22,460
+item, né? of documents.empress.
+
+390
+00:18:22,920 --> 00:18:24,940
+Aí eu vou colocar logzão aí, bonitinho,
+
+391
+00:18:25,040 --> 00:18:27,140
+para adicionar os documentos. E aí, simplesmente,
+
+392
+00:18:27,240 --> 00:18:29,900
+a gente A gente usa o Neo4j VectorStore, EdgeDocuments,
+
+393
+00:18:30,700 --> 00:18:33,160
+passa o documento, a gente poderia até enviar mais de mas,
+
+394
+00:18:33,700 --> 00:18:35,900
+E a gente coloca aí. Base de dados,
+
+395
+00:18:36,400 --> 00:18:39,020
+populada com sucesso. Vamos ver se ele vai cadastrar. Então cadastrou cada deles.
+
+396
+00:18:39,320 --> 00:18:41,300
+O que a gente pode fazer agora? Agora a gente já sabe mais ou
+
+397
+00:18:41,301 --> 00:18:43,740
+menos como fazer essa query no banco de dados. Então ó, eu vou copiar
+
+398
+00:18:43,741 --> 00:18:47,400
+esse match, colocar esse match aqui, só que no lugar desse string malucona,
+
+399
+00:18:47,500 --> 00:18:49,900
+eu vou colocar o Chunky, né? Vamos ver se ele, na verdade assim,
+
+400
+00:18:49,960 --> 00:18:52,580
+eu não vou fazer nada, vou dar start aqui, vamos ver se ele atualiza
+
+401
+00:18:52,581 --> 00:18:54,720
+aqui, ele traz alguma informação pra gente do lado, ó. Coloquei do lado,
+
+402
+00:18:54,780 --> 00:18:57,260
+aqui ó, o Chunky já tá lá, então a gente já consegue ver como
+
+403
+00:18:57,261 --> 00:18:59,420
+esses embeddings foram salvos, né? Então,
+
+404
+00:18:59,480 --> 00:19:01,800
+a gente tem cada deles aqui, a gente tem a posição que eles foram
+
+405
+00:19:01,801 --> 00:19:04,440
+registrados, o id, o source, repara os metadados que a gente tinha adicionado,
+
+406
+00:19:04,460 --> 00:19:06,500
+né? E repara que eu não coloquei o id, né? Ele gerou o id
+
+407
+00:19:06,501 --> 00:19:08,680
+automaticamente aí pra cada dos documentos.
+
+408
+00:19:08,740 --> 00:19:11,820
+Então, ó, esse é o texto que ele guardou, e essa é a representação
+
+409
+00:19:11,821 --> 00:19:14,600
+vetorial, né? É a representação do Emberyn pra todo aquele documento.
+
+410
+00:19:14,620 --> 00:19:18,760
+aquele texto, então tudo isso aqui vai representar aí esta frase inteira,
+
+411
+00:19:18,860 --> 00:19:21,340
+que a gente pode olhar palavras por palavras. Se a gente quiser clicar em
+
+412
+00:19:21,341 --> 00:19:23,880
+volta, eu acho que dá pra gente fazer, é que aqui acho que ele
+
+413
+00:19:23,881 --> 00:19:26,160
+não tem link com o outro né, mas aqui quando tem link,
+
+414
+00:19:26,380 --> 00:19:28,600
+fica do ladinho do outro, fica bem bonitinho. Perfeito então,
+
+415
+00:19:28,660 --> 00:19:31,380
+então a gente tem aí as lembrings, então dá pra clicar pra ver cada
+
+416
+00:19:31,381 --> 00:19:34,780
+uma das chaves individual, a gente consegue ver os textos individuais que foram salvos
+
+417
+00:19:34,781 --> 00:19:37,180
+também, e assim por diante. Perfeito,
+
+418
+00:19:37,260 --> 00:19:39,600
+então já sabemos como ver, já viu que tá salvo no banco de dados,
+
+419
+00:19:39,880 --> 00:19:43,540
+agora vem uma etapa mais legal, né? Agora a gente verificar aí como esse
+
+420
+00:19:43,541 --> 00:19:45,940
+dado vai retornar aí do nosso banco de dados. Então vou colocar aqui,
+
+421
+00:19:46,060 --> 00:19:49,000
+depois de, estão buscando a similaridade,
+
+422
+00:19:49,120 --> 00:19:52,160
+então vou colocar aqui, Questions, vai ser igual,
+
+423
+00:19:52,460 --> 00:19:54,900
+então sei lá, eu vou falar assim, o que é, que o documento está
+
+424
+00:19:54,901 --> 00:19:58,620
+em português, o que é Hot Encoding e quando usar,
+
+425
+00:19:59,180 --> 00:20:01,460
+o que eu quero fazer com isso? Eu quero verificar esta frase,
+
+426
+00:20:01,780 --> 00:20:04,020
+para ele bater no nosso computador. documento, ver o que ele traz de similaridade
+
+427
+00:20:04,021 --> 00:20:07,820
+e tentar trazer aí as informações o mais similar ou possível pra gente.
+
+428
+00:20:07,920 --> 00:20:10,100
+Então eu vou dar CONT, dá FOR na verdade, CONT,
+
+429
+00:20:10,160 --> 00:20:12,600
+QUESTION, OF QUESTIONS, que você pode mandar mais de homem ver,
+
+430
+00:20:12,720 --> 00:20:15,120
+outras perguntas também. Vou colocar uns console.log aqui bonitão,
+
+431
+00:20:15,220 --> 00:20:17,400
+só pra gente não perder tempo. Vou dar uma formatadinha.
+
+432
+00:20:17,620 --> 00:20:21,420
+E eu vou dar CONT vai ser await Neo4j VectorStore,
+
+433
+00:20:21,860 --> 00:20:26,080
+SimilaritySearch, e ai no SimilaritySearch a gente manda a question e a gente manda
+
+434
+00:20:26,081 --> 00:20:28,980
+o TopK, lembra do TopK para trazer a quantidade de resultados?
+
+435
+00:20:29,300 --> 00:20:31,740
+Então vai ser o SimilarityTopK,
+
+436
+00:20:32,180 --> 00:20:35,320
+e depois disso eu vou colocar só comando eu console.log depois do fork e
+
+437
+00:20:35,321 --> 00:20:38,020
+posso dar console.log nesses results para a gente ver o que ele retorna então
+
+438
+00:20:38,021 --> 00:20:42,620
+console.log results então salvei então ele vai sempre adicionar os
+
+439
+00:20:42,621 --> 00:20:45,320
+documentos, vai matar cada deles e ele vai perguntar,
+
+440
+00:20:45,400 --> 00:20:48,160
+então qual que era a pergunta? o que que é hot encoding quando usar?
+
+441
+00:20:48,580 --> 00:20:51,240
+então vamos ver se tem alguma coisa nisso É assim que a rede decide
+
+442
+00:20:51,241 --> 00:20:53,440
+qual categoria, resultado mais provável,
+
+443
+00:20:53,500 --> 00:20:55,560
+mostrando a quantidade, ele acredita na categoria,
+
+444
+00:20:55,640 --> 00:20:58,960
+treinar a rede. Eu não sei se tem a palavra exatamente hot encode aqui.
+
+445
+00:21:00,280 --> 00:21:03,460
+Não tem a palavra hot encoding, mas tem a ver com o contexto.
+
+446
+00:21:03,940 --> 00:21:06,140
+Vamos ver. É sobre as categorias. categorias,
+
+447
+00:21:06,980 --> 00:21:11,640
+ele acredita em cada categoria, variação de risco,
+
+448
+00:21:12,160 --> 00:21:14,280
+bom, não sei se ficou tão boa essa pergunta, vamos mandar uma outra então,
+
+449
+00:21:14,680 --> 00:21:17,480
+vou colocar aqui algo como o que significa treinar uma rede neural,
+
+450
+00:21:18,040 --> 00:21:20,800
+eu vou comentar essa de baixo, então ele vai subir de novo e ele
+
+451
+00:21:20,801 --> 00:21:23,020
+vai tentando pegar os textos lá, que ele acha mais similar, né cara? Então,
+
+452
+00:21:23,100 --> 00:21:25,100
+lembrando, ele não tá pegando uma frase, ele vai pegando palavras e vai tentando
+
+453
+00:21:25,101 --> 00:21:27,160
+ver o que que tem a ver com o nosso projeto,
+
+454
+00:21:27,180 --> 00:21:29,460
+né? Então, ó, consegue aprender padrões, esse aqui já tá pouco melhor,
+
+455
+00:21:29,540 --> 00:21:32,260
+né? Rede, rede neural, pode até palavra bem exata,
+
+456
+00:21:32,280 --> 00:21:34,680
+né? Porque você diz rede neural, e eu vou continuar esse exemplo, ele achou
+
+457
+00:21:34,681 --> 00:21:36,700
+outro documento que você já aprendeu como trabalhar,
+
+458
+00:21:37,020 --> 00:21:38,760
+então o que que vai acontecer? O vai acontecer? A gente vai pegar cada
+
+459
+00:21:38,761 --> 00:21:40,940
+desses documentos e a gente vai enviar para a AI,
+
+460
+00:21:41,140 --> 00:21:43,800
+para ela tomar isso como contexto da aula. Então ela vai pegar cada dos
+
+461
+00:21:43,801 --> 00:21:45,900
+trechos que eu citei sobre essa pergunta, vai falar,
+
+462
+00:21:45,980 --> 00:21:49,160
+olha cara, toma aqui ó, todas essas perguntas aqui, o Eric explicou na aula
+
+463
+00:21:49,161 --> 00:21:51,580
+dele, tenta me explicar aí o que ele quis dizer com isso,
+
+464
+00:21:51,640 --> 00:21:53,780
+eu tento usar isso como contexto, eu tento explicar o que é Ele falou
+
+465
+00:21:53,781 --> 00:21:57,100
+com palavras diferentes, então tudo isso aqui é o que ele retornaria.
+
+466
+00:21:57,340 --> 00:21:59,660
+Inclusive, dentro de útil, eu tenho método aqui que eu não sei nem se
+
+467
+00:21:59,661 --> 00:22:02,560
+precisa usar, né? Mas eu criei esse método displayResults pra ficar pouquinho mais bonitinho
+
+468
+00:22:02,561 --> 00:22:05,380
+quando a gente for mostrar o dado ali também. Então, ao invés de simplesmente
+
+469
+00:22:05,381 --> 00:22:07,660
+usar results, a gente pode usar importar esse displayResults.
+
+470
+00:22:07,900 --> 00:22:10,580
+Então, results. ou pode usar só o console.content.log também,
+
+471
+00:22:10,620 --> 00:22:13,140
+que vai dar na mesma. Assim fica pouquinho mais bonitinho, ó. Então, ele trouxe
+
+472
+00:22:13,141 --> 00:22:15,940
+só os trechos relevantes e eu cortei pedaço do texto,
+
+473
+00:22:15,960 --> 00:22:18,580
+né. Se você for ver aqui, ó, eu tô mostrando uma quantidade de caracteres
+
+474
+00:22:18,581 --> 00:22:20,600
+que é, acho que 200 caracteres, ó.
+
+475
+00:22:20,940 --> 00:22:23,580
+No máximo 200 caracteres. Então fica por sua conta se você quer mostrar com
+
+476
+00:22:23,581 --> 00:22:25,620
+só os 200 caracteres ou o texto. inteiro.
+
+477
+00:22:26,000 --> 00:22:28,260
+Então tá lá, rede neural geralmente é usada. E como eu falei,
+
+478
+00:22:28,340 --> 00:22:30,780
+como é array, você pode pôr várias perguntas. Então eu, Eric, já criei monte
+
+479
+00:22:30,781 --> 00:22:33,500
+de perguntas para deixar aqui, para você de repente testar e validar,
+
+480
+00:22:33,560 --> 00:22:36,000
+entender como isso funciona também. Só que eu acho que quebrou aqui.
+
+481
+00:22:36,460 --> 00:22:39,940
+O que aconteceu? Não formatar. E aí você pode executar várias delas,
+
+482
+00:22:40,000 --> 00:22:42,040
+mano. Se quiser executar cada uma, você Aí ele vai fazendo cada uma das
+
+483
+00:22:42,041 --> 00:22:44,500
+perguntas e vai retornando os resultados diferentes.
+
+484
+00:22:44,580 --> 00:22:47,340
+Então eu vou deixar aí pra você, pra você ver também como isso funciona.
+
+485
+00:22:47,460 --> 00:22:50,360
+Perfeito? Então, quer deixar com display total? Deixa e mostra só,
+
+486
+00:22:50,361 --> 00:22:52,480
+Quer dizer, quer mostrar só 200 caracteres? Se quiser mostrar tudo,
+
+487
+00:22:52,520 --> 00:22:54,960
+mano, vai mostrar tudo. Só que aí fica difícil de ler. Mas é isso.
+
+488
+00:22:55,680 --> 00:22:58,560
+Aqui faltou só uma última coisa, né? faltou a gente encerrar esta conexão,
+
+489
+00:22:59,140 --> 00:23:01,980
+então a gente só precisa lembrar de chamar o vectorstore.close no final se der
+
+490
+00:23:01,981 --> 00:23:04,600
+algum erro aí de conexão e etc. Então o que a gente fez nessa
+
+491
+00:23:04,601 --> 00:23:06,920
+aula, precisa não esquecer cara, dado documento em pdf,
+
+492
+00:23:07,340 --> 00:23:10,040
+a gente quebrou ele por número de chunks né, por número de pedacinhos que
+
+493
+00:23:10,041 --> 00:23:12,160
+a gente tem aí, então foi mil caracteres nesse caso.
+
+494
+00:23:12,380 --> 00:23:16,380
+a gente quebrou ele e a gente salvou ele como Emberens dentro do Neo4j.
+
+495
+00:23:16,500 --> 00:23:18,740
+Então a gente foi lá, pegou esse texto grandão, jogou lá, e de acordo
+
+496
+00:23:18,741 --> 00:23:22,320
+com a pergunta que a pessoa fez, o Neo4j vai trazer aí trechos pra
+
+497
+00:23:22,321 --> 00:23:25,540
+gente, então ele vai trazer o parágrafo inteiro, da onde ele entende que tem
+
+498
+00:23:25,541 --> 00:23:27,600
+mais similaridade com as palavras,
+
+499
+00:23:27,820 --> 00:23:30,300
+beleza? dessa forma que ele funciona. Na próxima aula,
+
+500
+00:23:30,560 --> 00:23:34,040
+a gente vai integrar essa parte de Emmering com a parte final de AI.
+
+501
+00:23:34,380 --> 00:23:36,620
+E aí, mais fácil do que você pensou? Muito mais,
+
+502
+00:23:36,680 --> 00:23:39,480
+né mano? Na próxima aula, nós vamos integrar esse mesmo exemplo em modelo de
+
+503
+00:23:39,481 --> 00:23:42,580
+AI no Open Router e aprimorar para fazer a parada funcionar na prática.
+
+504
+00:23:42,800 --> 00:23:44,160
+Eu sou o Eric Wenger, te vejo na próxima aula.

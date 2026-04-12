@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:03,880
+A pós-graduação em engenharia de software com AI aplicada.
+
+2
+00:00:04,000 --> 00:00:07,480
+Nesse vídeo eu vou te contar coisas importantes pra que você tenha a melhor
+
+3
+00:00:07,481 --> 00:00:09,640
+experiência nessa especialização.
+
+4
+00:00:09,920 --> 00:00:12,580
+Então fica até o fim que eu prometo que vai ser rapidinho.
+
+5
+00:00:12,840 --> 00:00:15,940
+Se você tá aqui pela primeira vez, eu sou o Eric Wendel e eu
+
+6
+00:00:15,941 --> 00:00:20,480
+falo, Faço parte do time oficial do projeto no UJS e venho sendo reconhecido
+
+7
+00:00:20,481 --> 00:00:22,760
+pela Google, Microsoft, GitHub,
+
+8
+00:00:23,280 --> 00:00:28,300
+OpenJS Foundation como especialista em desenvolvimento web e trabalhando
+
+9
+00:00:28,301 --> 00:00:30,840
+com desenvolvimento de software há mais de 10 anos.
+
+10
+00:00:31,320 --> 00:00:35,860
+Sou entusiasta. Eu um entusiasta em desenvolvimento web e tento sempre ir na contramão
+
+11
+00:00:35,861 --> 00:00:40,060
+do hype e mostrar que você realmente pode fazer com os movimentos do software.
+
+12
+00:00:40,340 --> 00:00:43,360
+E apesar do meu foco nos últimos anos ser JavaScript,
+
+13
+00:00:43,800 --> 00:00:46,660
+eu já trabalhei com várias linguagens de programação.
+
+14
+00:00:47,120 --> 00:00:48,120
+Tecnologias e tecnologia. e
+
+15
+00:01:04,000 --> 00:01:06,540
+gente que se matricula em vários cursos,
+
+16
+00:01:06,840 --> 00:01:11,660
+assiste as primeiras aulas e acaba despriorizando o curso e no fim não aprendem
+
+17
+00:01:11,661 --> 00:01:15,920
+nada e saem com aquela sensação que só gastaram tempo e dinheiro.
+
+18
+00:01:15,980 --> 00:01:18,300
+Eu não quero que você seja essa pessoa,
+
+19
+00:01:18,440 --> 00:01:21,560
+eu quero que você aprenda com os comigo. Aplique e,
+
+20
+00:01:21,800 --> 00:01:24,260
+claro, compartilhe seus aprendizados e projetos.
+
+21
+00:01:24,400 --> 00:01:27,320
+Assim você contribui com o meu trabalho e eu com o seu.
+
+22
+00:01:27,520 --> 00:01:30,780
+Eu quero que você tenha em mente que cada módulo foi pensado para que
+
+23
+00:01:30,781 --> 00:01:34,880
+você estenda os exemplos. Não é o tipo de conteúdo que você precisa consumir
+
+24
+00:01:34,881 --> 00:01:37,260
+como um todo para sua só depois da picanha.
+
+25
+00:01:37,420 --> 00:01:42,360
+Eu gasto muitas e muitas horas rabiscando uma forma que você aprenda
+
+26
+00:01:42,361 --> 00:01:47,040
+desde a primeira aula e essa palavra aprender é algo meio mitológico por aí.
+
+27
+00:01:47,300 --> 00:01:51,980
+Eu, Eric, consideraria que você realmente aprendeu algo quando você pega
+
+28
+00:01:51,981 --> 00:01:55,720
+o No exemplo da aula, crie um projeto no seu GitHub usando os mesmos
+
+29
+00:01:55,721 --> 00:01:59,360
+conceitos, mas em um contexto completamente diferente.
+
+30
+00:01:59,600 --> 00:02:03,960
+Se eu te ensinar como processar imagens, crie um projeto que processa áudios,
+
+31
+00:02:04,200 --> 00:02:06,920
+vídeos e mais. Se eu te ensinar uma boa prática,
+
+32
+00:02:07,160 --> 00:02:11,420
+por exemplo, com internet. inteligência artificial para processar bases de dados em pdf,
+
+33
+00:02:11,620 --> 00:02:13,900
+faça o teu processamento também com planilhas,
+
+34
+00:02:14,080 --> 00:02:18,080
+csv e por aí vai. Se deixar leituras adicionais na descrição da aula,
+
+35
+00:02:18,440 --> 00:02:21,660
+leia, aplique e traga discussões no nosso canal do discord.
+
+36
+00:02:21,920 --> 00:02:23,980
+Só quando você sai do ambiente da aula,
+
+37
+00:02:23,981 --> 00:02:26,540
+você Abre o seu editor de código e pensa, tá? E agora,
+
+38
+00:02:26,860 --> 00:02:31,000
+é que o seu cérebro realmente absorve o que você escutou e traz dúvidas
+
+39
+00:02:31,001 --> 00:02:33,300
+e ideias de o que fazer de diferente,
+
+40
+00:02:33,620 --> 00:02:38,260
+por isso, aplique ao máximo. Pense e inicie um projeto pessoal e publique na
+
+41
+00:02:38,261 --> 00:02:42,040
+comunidade o andamento. Nossa comunidade Essa comunidade no Discord é bem ativa,
+
+42
+00:02:42,220 --> 00:02:46,300
+e o que mais motiva todas as pessoas é ver outras criando projetos,
+
+43
+00:02:46,580 --> 00:02:50,980
+praticando e se desenvolvendo. É o que inclusive faz rolar indicações de trabalhos,
+
+44
+00:02:51,080 --> 00:02:53,140
+sociedades em projetos e mais.
+
+45
+00:02:53,420 --> 00:02:56,500
+Por mais que você tenha o seu trabalho e a sua vida rotina,
+
+46
+00:02:56,640 --> 00:02:59,940
+eu aconselho você tirar um tempo para pensar em um projeto pessoal,
+
+47
+00:03:00,180 --> 00:03:02,320
+usando os conhecimentos aqui do curso.
+
+48
+00:03:02,500 --> 00:03:04,900
+Assim, você gera portfólio e, principalmente,
+
+49
+00:03:05,200 --> 00:03:07,960
+gera base de conhecimento própria, para no futuro,
+
+50
+00:03:08,080 --> 00:03:11,980
+quando precisar revisitar algum conceito, poder copiar e colar e lembrar.
+
+51
+00:03:13,960 --> 00:03:16,840
+E se você ainda não entrou pra comunidade do Discord,
+
+52
+00:03:16,960 --> 00:03:19,480
+na descrição do vídeo aqui tem o seu acesso,
+
+53
+00:03:19,660 --> 00:03:22,460
+uma vez dentro dela você já pode trocar toda a ideia com a galera
+
+54
+00:03:22,461 --> 00:03:25,980
+e sempre deixe o app aberto ou uma aba da comunidade aí no seu
+
+55
+00:03:25,981 --> 00:03:30,720
+navegador pra compartilhar os seus estudos e práticas com os outros alunos.
+
+56
+00:03:30,840 --> 00:03:35,300
+Essa formação foca em inteligência artificial para desenvolvedores,
+
+57
+00:03:35,420 --> 00:03:39,140
+não para cientistas de dados. Quando o assunto é inteligência artificial,
+
+58
+00:03:39,420 --> 00:03:43,600
+existe um mar de informações por aí, por isso eu resolvi focar em uma
+
+59
+00:03:43,601 --> 00:03:45,860
+área. desenvolvimento web.
+
+60
+00:03:46,080 --> 00:03:50,080
+Isso significa que eu não vou te ensinar a matemática por debaixo de algoritmos
+
+61
+00:03:50,081 --> 00:03:54,240
+de AI, ou fazer infraestrutura para rodar modelos de AI em produção.
+
+62
+00:03:54,520 --> 00:03:58,180
+Nosso foco aqui é te mostrar como usar as AI prontas,
+
+63
+00:03:58,320 --> 00:04:02,860
+localmente, em números, às vezes. gratuitas ou pagas e rodar I.I.s em
+
+64
+00:04:02,861 --> 00:04:07,580
+navegadores, entender os principais conceitos e práticas necessárias para criar um projeto
+
+65
+00:04:07,581 --> 00:04:09,900
+completo que tenha I.I. aplicado.
+
+66
+00:04:10,080 --> 00:04:12,320
+Eu fiz isso pensando que você que tá aí do outro lado,
+
+67
+00:04:12,480 --> 00:04:15,140
+tá mais preocupado em usar em seus projetos,
+
+68
+00:04:15,380 --> 00:04:19,220
+entender as suas de letrinhas, sabe o que o mercado realmente precisa e as
+
+69
+00:04:19,221 --> 00:04:23,840
+técnicas avançadas que você pode aplicar no seu dia-a-dia do que virar um cientista
+
+70
+00:04:23,841 --> 00:04:27,920
+de dados. Avalie as aulas e deixe o seu comentário e reflexões.
+
+71
+00:04:28,400 --> 00:04:31,980
+A única forma de eu saber se eu tô atendendo as suas expectativas.
+
+72
+00:04:32,000 --> 00:04:34,800
+com o conteúdo aqui, é que você avalie cada aula,
+
+73
+00:04:35,060 --> 00:04:37,240
+e pra sentir o quanto você vem evoluindo.
+
+74
+00:04:37,420 --> 00:04:40,160
+Deixe sempre uma reflexão do que você aprendeu no conteúdo,
+
+75
+00:04:40,400 --> 00:04:43,460
+isso gera discussão entre os outros alunos e resolve dúvidas,
+
+76
+00:04:43,560 --> 00:04:46,520
+então use o máximo essa área de comentários pra fazer perguntas,
+
+77
+00:04:46,700 --> 00:04:50,300
+deixar ideias e participar. a participar ao máximo de tudo que tá saindo aqui.
+
+78
+00:04:50,520 --> 00:04:53,840
+Espero que aproveite o máximo, conte comigo nessa jornada,
+
+79
+00:04:54,140 --> 00:04:56,660
+aplique e aplique. Bora que bora!

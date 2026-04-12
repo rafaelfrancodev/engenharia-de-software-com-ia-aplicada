@@ -1,0 +1,319 @@
+1
+00:00:01,230 --> 00:00:05,890
+E você pode usar APIs nativas de navegadores para rodar inteligências
+
+2
+00:00:05,891 --> 00:00:06,250
+artificiais.
+
+3
+00:00:11,530 --> 00:00:15,070
+E esse módulo é a sua iniciação no mundo de inteligência artificial aplicada.
+
+4
+00:00:15,130 --> 00:00:17,600
+Com foco total em resultados. o resultado prático. Você vai entender os conceitos que
+
+5
+00:00:17,601 --> 00:00:19,680
+realmente importam, sem enrolação e na prática,
+
+6
+00:00:19,780 --> 00:00:22,180
+e já começar a construir coisas úteis, como JavaScript, Web AI,
+
+7
+00:00:22,340 --> 00:00:24,940
+LLMs, Reggae, Embeddings, Vector Databases,
+
+8
+00:00:25,140 --> 00:00:27,820
+Agentes MCP e ferramentas modernas, como Teachable Machine,
+
+9
+00:00:28,000 --> 00:00:31,380
+Polyama, Open Router e VS Code. Se você quer sair do AI é Mágico
+
+10
+00:00:31,381 --> 00:00:34,040
+e entrar no, Eu sei como isso funciona e sei aplicar no meu trabalho,
+
+11
+00:00:34,280 --> 00:00:37,040
+aqui é onde você começa. Você vai aprender a diferenciar Machine Learning,
+
+12
+00:00:37,180 --> 00:00:40,700
+Deep Learning e Inteligência Artificial. Entender como redes neurais aprendem,
+
+13
+00:00:40,800 --> 00:00:44,600
+como sistemas de recomendação realmente funcionam e como LLMs usam Transformers,
+
+14
+00:00:44,720 --> 00:00:47,980
+Attention e Embeddings para gerar respostas. Além de colocar tudo isso pra rodar.
+
+15
+00:00:48,000 --> 00:00:51,480
+no mundo real, especialmente na web. Você vai explorar estratégias e modelos que ensinam
+
+16
+00:00:51,481 --> 00:00:53,660
+muito sobre a tomada de decisão e a otimização.
+
+17
+00:00:53,820 --> 00:00:55,940
+Aprende sobre técnicas para vencer qualquer jogo,
+
+18
+00:00:56,040 --> 00:00:59,520
+os dando AI, passa por algoritmos genéticos e então entra com força nos temas
+
+19
+00:00:59,521 --> 00:01:03,840
+mais atuais do mercado. LLMs prontos que funcionam de verdade e padrões como o
+
+20
+00:01:03,841 --> 00:01:06,720
+Tune, e JSON para transformar prompt em algo reproduzível,
+
+21
+00:01:06,900 --> 00:01:09,540
+testável e escalável. Na parte de ferramentas e fluxo de trabalho,
+
+22
+00:01:09,740 --> 00:01:13,060
+você vai entender a evolução do ecossistema com uma visão clara e comparativa entre
+
+23
+00:01:13,061 --> 00:01:16,760
+VS Code, Cursor e Windsurf e porque isso muda a sua produtividade.
+
+24
+00:01:16,880 --> 00:01:19,860
+Em seguida, você entra no universo de agentes de inteligência artificial.
+
+25
+00:01:20,000 --> 00:01:22,700
+Como eles executam decisões em etapas e como o MCP,
+
+26
+00:01:22,740 --> 00:01:26,240
+o Model Context Protocol, conecta modelos de AI a APIs e serviços,
+
+27
+00:01:26,360 --> 00:01:28,720
+abrindo portas para automações muito mais robustas do que só o chat.
+
+28
+00:01:28,840 --> 00:01:31,540
+A partir daí, o módulo vira uma caixa de ferramentas aplicadas no dia a
+
+29
+00:01:31,541 --> 00:01:34,700
+dia. Você vai usar o AI para gerar testes automatizados, navegar em sites e
+
+30
+00:01:34,701 --> 00:01:37,340
+extrair informações, consultar dados, documentações atualizadas e,
+
+31
+00:01:37,360 --> 00:01:40,720
+olha só, até coletar e interpretar telemetria de aplicações.
+
+32
+00:01:40,840 --> 00:01:44,480
+Também vai entender as vantagens e desvantagens de modelos de LLMs abertos e fechados,
+
+33
+00:01:44,640 --> 00:01:48,740
+aprender a rodar modelos localmente com o Llama e orquestrar diferentes modelos com o
+
+34
+00:01:48,741 --> 00:01:51,240
+OpenRouter, do jeito que times modernos estão fazendo para equilibrar custo,
+
+35
+00:01:51,340 --> 00:01:54,540
+desempenho e perfil. E o grande virar de chave do modo é que você
+
+36
+00:01:54,541 --> 00:01:57,900
+vai aprender o que é o Reg, o Retrieval Mentor Generation e porque ele
+
+37
+00:01:57,901 --> 00:02:02,000
+é essencial para a AI em produção. Entendendo Embeddings e Vector Databases e colocando
+
+38
+00:02:02,001 --> 00:02:05,940
+em prática no projeto final, criando seu primeiro Reg com Javascript e Neo4j.
+
+39
+00:02:06,000 --> 00:02:09,380
+Fechando com o entendimento claro de como construir um e assistentes que respondem com
+
+40
+00:02:09,381 --> 00:02:11,600
+base de dados reais do seu negócio. Ah,
+
+41
+00:02:11,700 --> 00:02:13,720
+deixa eu te contar um negócio. Esse é só o primeiro módulo do nosso
+
+42
+00:02:13,721 --> 00:02:17,380
+curso, feito pra te colocar em movimento, criar repertório e construir base técnica de
+
+43
+00:02:17,381 --> 00:02:20,040
+verdade. Mas, ó, não se engane, hein? Mesmo sendo introdução,
+
+44
+00:02:20,220 --> 00:02:22,820
+você já começa a aplicar desde a primeira aula. Ao longo desse módulo,
+
+45
+00:02:22,920 --> 00:02:25,860
+você terá mais de 12 projetos. projetos mão na massa, pensados pra você sair
+
+46
+00:02:25,861 --> 00:02:28,960
+não só entendendo o AI, mas como soluções e padrões prontos pra aplicar no
+
+47
+00:02:28,961 --> 00:02:31,460
+trabalho, na sua empresa, no seu produto ou até nos seus clientes.
+
+48
+00:02:31,680 --> 00:02:33,940
+No fim desse módulo, você não vai só saber o que é AI,
+
+49
+00:02:34,120 --> 00:02:36,320
+você vai saber como funciona, como escolher suas ferramentas,
+
+50
+00:02:36,520 --> 00:02:39,860
+como usar modelos com segurança e como construir os primeiros sistemas reais.
+
+51
+00:02:40,000 --> 00:02:42,960
+com visão moderna e prática pra continuar evoluindo nos próximos modos.
+
+52
+00:02:43,120 --> 00:02:45,880
+Olha, é muita coisa legal que eu preparei pra você. E porque é JavaScript
+
+53
+00:02:45,881 --> 00:02:49,060
+com AI? Esse tema de inteligência artificial é um tema muito visto em Python,
+
+54
+00:02:49,220 --> 00:02:52,720
+que hoje é o ecossistema mais quente do momento pra você treinar inteligências artificiais
+
+55
+00:02:52,721 --> 00:02:56,000
+do zero e até usar as existentes. Mas existe algo que talvez você E
+
+56
+00:02:56,001 --> 00:02:58,300
+se você não saiba o que JavaScript tem, o que Python não tem.
+
+57
+00:02:58,840 --> 00:03:02,000
+JavaScript é a única linguagem de programação reconhecida por navegadores.
+
+58
+00:03:02,240 --> 00:03:04,620
+E isso quer dizer que mesmo se desenvolvedor de outra linguagem,
+
+59
+00:03:04,740 --> 00:03:07,420
+essa pessoa teria que aprender JavaScript em algum momento da sua carreira.
+
+60
+00:03:07,600 --> 00:03:10,640
+E se você é desenvolvedor web, você tem poderes nas mãos que nenhum desenvolvedor
+
+61
+00:03:10,641 --> 00:03:12,860
+de outras linguagens tem no momento. E aí, você chutaria?
+
+62
+00:03:13,280 --> 00:03:17,620
+Que poderes são esses? Hohoho Existe um movimento chamado de Web 4.0 Ou simplesmente,
+
+63
+00:03:17,780 --> 00:03:21,400
+a nova ideia de internet feita para agentes de inteligências artificiais Onde sites estão
+
+64
+00:03:21,401 --> 00:03:23,900
+sendo adaptados para que inteligências artificiais como Gemini,
+
+65
+00:03:24,080 --> 00:03:27,980
+ChatGPT ou os similares Possam buscar por respostas direto na ponte de forma semelhante
+
+66
+00:03:28,000 --> 00:03:31,460
+Mas não é só preparar os sites para que esses robôs inteligentes possam buscar
+
+67
+00:03:31,461 --> 00:03:35,040
+informações que você usaria JavaScript e sim para usar o que chamamos de Web
+
+68
+00:03:35,041 --> 00:03:38,120
+AI. Você vai ver nesse curso que você pode usar APIs nativas de navegadores
+
+69
+00:03:38,121 --> 00:03:42,640
+para rodar inteligências artificiais direto do navegador dos clientes ou até modelos adaptados
+
+70
+00:03:42,641 --> 00:03:44,980
+para rodar em qualquer navegador. sem chat apt,
+
+71
+00:03:45,220 --> 00:03:47,620
+sem custo e sem fritar o computador dos usuários.
+
+72
+00:03:47,840 --> 00:03:52,060
+Você consegue processar áudio, vídeo, criar chars inteligentes e muito mais direto da web.
+
+73
+00:03:52,160 --> 00:03:54,740
+Por isso que esse curso aqui é tão necessário pra você que quer sair
+
+74
+00:03:54,741 --> 00:03:58,560
+na frente da concorrência de quem só integra APIs da OpenAI com custo absurdo
+
+75
+00:03:58,561 --> 00:04:01,120
+pra fazer tarefas simples. Pode até me parecer algo futurista,
+
+76
+00:04:01,380 --> 00:04:03,720
+mas eu vou te mostrar na prática como você pode tirar o melhor proveito
+
+77
+00:04:03,721 --> 00:04:06,020
+disso e economizar uma grana no dia a dia geral de trabalho. Espero que
+
+78
+00:04:06,021 --> 00:04:08,480
+você esteja tão animado quanto eu para o curso desse treinamento, eu tenho muita
+
+79
+00:04:08,481 --> 00:04:11,620
+coisa legal para te apresentar e pode mudar a forma com que você desenvolve
+
+80
+00:04:11,621 --> 00:04:13,380
+software. Então bora para a próxima aula!

@@ -1,0 +1,759 @@
+1
+00:00:05,550 --> 00:00:08,770
+Que é bastante popular pra facilitar a vida de desenvolvedores Quando o assunto é
+
+2
+00:00:08,771 --> 00:00:10,910
+usar Machine Learning, Deep Learning e AI em navegadores E acredito que você já
+
+3
+00:00:10,911 --> 00:00:12,730
+deve ter ouvido falar sobre, mas talvez nunca tenha criado algo usando ele A
+
+4
+00:00:12,731 --> 00:00:16,800
+demonstração mais popular de- 🔊 🔊 🔊 🔊 🔊 Eu já senti aquela sensação
+
+5
+00:00:16,801 --> 00:00:19,080
+de estar atrasado por ver publicações do LinkedIn ou até anúncios de termos técnicos
+
+6
+00:00:19,081 --> 00:00:21,380
+de alguma tecnologia e pensar que raios essa pessoa tá falando. Por isso,
+
+7
+00:00:21,480 --> 00:00:24,200
+nessa aula, eu quero começar desmistificando os termos mais usados no mundo de inteligência
+
+8
+00:00:24,201 --> 00:00:26,620
+artificial e te mostrar que são bem mais simples do que parecem. Eu acho
+
+9
+00:00:26,621 --> 00:00:30,880
+que a coisa mais difícil em engenharia de software é nomear coisas.
+
+10
+00:00:31,140 --> 00:00:34,180
+Um grande exemplo, O exemplo é o termo inteligência artificial,
+
+11
+00:00:34,460 --> 00:00:36,480
+que como eu já te falei, não tem nada a ver com a inteligência
+
+12
+00:00:36,481 --> 00:00:38,660
+humana. O rápido momento é falar sobre inteligência artificial,
+
+13
+00:00:38,780 --> 00:00:41,440
+chat, gpt e mais. Mas inteligência artificial é o nome que usamos para a
+
+14
+00:00:41,441 --> 00:00:43,880
+forma que se usa para ensinar uma máquina a executar uma tarefa,
+
+15
+00:00:43,920 --> 00:00:46,180
+que possui nomes análogos a como nosso cérebro funciona.
+
+16
+00:00:46,460 --> 00:00:50,700
+Como redes neurais, por exemplo. Mas que não chegam nem perto de conseguir copiar
+
+17
+00:00:50,701 --> 00:00:53,540
+como o nosso cérebro funciona. Então, regra de bolso pra você.
+
+18
+00:00:54,360 --> 00:00:57,540
+Inteligências Artificiais são algoritmos que aprendem com dados.
+
+19
+00:00:58,020 --> 00:01:01,000
+Esses algoritmos que aprendem com dados também tem nome,
+
+20
+00:01:01,100 --> 00:01:03,900
+e você já deve ter escutado por aí, chamado de Machine Learning.
+
+21
+00:01:04,000 --> 00:01:06,480
+ou aprendizado de máquina para esse processo.
+
+22
+00:01:06,760 --> 00:01:10,220
+Machine Learning é uma sub-área de AI que usa uma pancada de algoritmos para
+
+23
+00:01:10,221 --> 00:01:12,700
+entender padrões em dados e prever resultados.
+
+24
+00:01:12,820 --> 00:01:14,920
+Aqui no Mundo Moderno, usamos a especialização de Machine Learning,
+
+25
+00:01:15,020 --> 00:01:17,680
+chamada de Deep Learning, e que é a base de todas as demonstrações que
+
+26
+00:01:17,681 --> 00:01:19,980
+eu vou apresentar nesse móvel. Deep Learning trabalha de uma forma muito simples.
+
+27
+00:01:20,000 --> 00:01:24,420
+mais especializada, usando camadas de processamento para analisar dados e tomar decisões mais inteligentes.
+
+28
+00:01:24,520 --> 00:01:27,020
+É uma camada mais profunda na análise dos dados. É nessa área que você
+
+29
+00:01:27,021 --> 00:01:29,400
+vai escutar muitos termos relacionados ao corpo humano, como neurônios,
+
+30
+00:01:29,540 --> 00:01:32,560
+redes neurais, processos de aprendizado e mais. A base da inteligência artificial.
+
+31
+00:01:33,260 --> 00:01:35,040
+Para te dar ainda mais contexto, eu vou te apresentar um projeto que eu
+
+32
+00:01:35,041 --> 00:01:37,900
+tentei desenvolver há 10 anos. para me ajudar nas minhas apresentações e palestras.
+
+33
+00:01:38,040 --> 00:01:41,160
+Lá por 2015, 2016, eu resolvi comprar esse smartwatch aqui,
+
+34
+00:01:41,220 --> 00:01:43,300
+um relógio Samsung Moto 360. Na época,
+
+35
+00:01:43,460 --> 00:01:45,060
+eu vi esses relógios no mar e tive um monte de ideias para poder
+
+36
+00:01:45,061 --> 00:01:48,040
+usar nas minhas palestras. Imagina o quão legal seria fazer uma apresentação e estar
+
+37
+00:01:48,041 --> 00:01:50,080
+de costa para os slides e poder olhar para o meu relógio e ter
+
+38
+00:01:50,081 --> 00:01:52,300
+uma prévia do slide e poder fazer, por exemplo, um movimento com com o
+
+39
+00:01:52,301 --> 00:01:54,400
+braço para mudá-los e poder fazer zoom e muito mais.
+
+40
+00:01:54,560 --> 00:01:56,700
+Hoje já existem mil e uma aplicações que já fazem isso, mas há dez
+
+41
+00:01:56,701 --> 00:01:58,920
+anos atrás era bastante complicado desenvolver esse tipo de aplicação.
+
+42
+00:01:59,060 --> 00:02:01,240
+E esse aí foi um projeto que eu desenvolvi em Android puro, na base
+
+43
+00:02:01,241 --> 00:02:04,140
+do Java, porque o kit de desenvolvimento da época necessariamente precisava ser Android,
+
+44
+00:02:04,380 --> 00:02:06,900
+e mesmo sem saber muito sobre, eu meti as caras e consegui chegar nesse
+
+45
+00:02:06,901 --> 00:02:09,460
+resultado. Dá uma olhada aí. Repara uma coisa. A minha mão, ela fica estática,
+
+46
+00:02:09,580 --> 00:02:12,220
+eu consigo mover ela pra direita e pra esquerda e o movimento é capturado,
+
+47
+00:02:12,300 --> 00:02:14,600
+mas eu, de propósito, tento não rotacionar o meu pulso,
+
+48
+00:02:14,780 --> 00:02:17,240
+senão o software quebrava tudo, mano. Pra detectar o movimento,
+
+49
+00:02:17,460 --> 00:02:19,900
+eu monitorava as coordenadas de eixo X e Y e Z do acelerômetro do
+
+50
+00:02:19,901 --> 00:02:22,160
+meu relógio. Como você pode ver na imagem, o eixo X me retornava os
+
+51
+00:02:22,161 --> 00:02:24,900
+dados de movimento do braço da esquerda pra direita, Enche o X de baixo
+
+52
+00:02:24,901 --> 00:02:27,220
+pra cima e o Z a rotação no meu braço. Eu lembro de ficar
+
+53
+00:02:27,221 --> 00:02:29,760
+mexendo o braço que nem um louco manualmente tentando entender quais eram os números
+
+54
+00:02:29,761 --> 00:02:31,940
+aproximados que eu deveria usar pra disparar a detecção do movimento.
+
+55
+00:02:32,140 --> 00:02:34,920
+Dez anos depois, olhando o GitHub desse projeto, me bateu uma super nostalgia,
+
+56
+00:02:35,100 --> 00:02:37,240
+mano. E claro, né? Já deu pra entender o motivo de não ter dado
+
+57
+00:02:37,241 --> 00:02:39,980
+certo, né? Normalmente usamos cálculos matemáticos pra entender a coisa.
+
+58
+00:02:40,000 --> 00:02:43,500
+velocidade, a rotação e mais de um sensor. Você precisa adivinhar as regras que
+
+59
+00:02:43,501 --> 00:02:47,220
+funcionem em qualquer situação, por exemplo, combinar os eixos XYZ e aplicar diferentes cálculos
+
+60
+00:02:47,221 --> 00:02:49,300
+para evitar falsos positivos. Decidir janelas de tempo,
+
+61
+00:02:49,400 --> 00:02:51,620
+ou seja, qual que é o tempo mínimo entre um movimento e outro e
+
+62
+00:02:51,621 --> 00:02:54,520
+a orientação do relógio em relação a você, a força do movimento e,
+
+63
+00:02:54,540 --> 00:02:57,200
+claro, a velocidade. Na prática, o gesto é Varia muito de pessoa por pessoa,
+
+64
+00:02:57,320 --> 00:02:59,740
+e até na mesma pessoa, dependendo do contexto. Por exemplo, pode estar andando,
+
+65
+00:02:59,900 --> 00:03:01,940
+pode estar sentado, com o braço relaxado, com o relógio mais solto,
+
+66
+00:03:01,980 --> 00:03:04,440
+o relógio mais apertado. Conclusão desse projeto, eu fiquei muito tempo tentando calibrar e
+
+67
+00:03:04,441 --> 00:03:06,840
+adivinhar os números, e mesmo assim ficou com vários falsos positivos.
+
+68
+00:03:06,940 --> 00:03:09,620
+Ele disparava sem querer, e não reconhecia os movimentos quando eu gostaria.
+
+69
+00:03:09,720 --> 00:03:11,980
+Então, na época, sem inteligência artificial pra me ajudar, sem saber direito,
+
+70
+00:03:12,000 --> 00:03:15,180
+que pesquisar sobre, eu acabei abandonando o projeto. Hoje eu tenho certeza de que
+
+71
+00:03:15,181 --> 00:03:18,180
+resolverei esse problema em menos de 20 minutos com o algoritmo de Machine Learning.
+
+72
+00:03:18,260 --> 00:03:20,780
+Não só tenho certeza que resolveria, como eu criei um projeto pra te mostrar
+
+73
+00:03:20,781 --> 00:03:23,580
+na prática. Com Deep Learning, em vez de tentar escrever as regras na mão,
+
+74
+00:03:23,760 --> 00:03:26,160
+você grava exemplos reais de direita pra esquerda,
+
+75
+00:03:26,340 --> 00:03:28,840
+o idealmente neutro, como a mãozinha tá parada, E o, O modelo atende padrois
+
+76
+00:03:28,841 --> 00:03:32,300
+mais ricos na sequência temporal, inclusive combina as suas sutis entre os eixos e
+
+77
+00:03:32,301 --> 00:03:35,420
+a assinatura do gesto ao longo do tempo. Em resumo capturar os dados e
+
+78
+00:03:35,421 --> 00:03:38,780
+rotular de movimento que você está fazendo, tem de ageneralizar melhor pra variações e
+
+79
+00:03:38,781 --> 00:03:41,340
+reduz o ajuste fino a interminar o que eu vou fazer. Que você melhora
+
+80
+00:03:41,341 --> 00:03:43,980
+o sistema do jeito, mas direto, coletando mais exaípos e trein,
+
+81
+00:03:44,000 --> 00:03:47,100
+de novo, em vez de ficar mexendo em números mágicos e ifs frases por
+
+82
+00:03:47,101 --> 00:03:49,800
+todo projeto. Você inclusive poderia pensar nos aplicativos por exemplo de corrida,
+
+83
+00:03:49,960 --> 00:03:52,860
+que automaticamente eles entendem se você está caminhando ou correndo. Para nós seria o
+
+84
+00:03:52,861 --> 00:03:55,380
+mesmo processo, você vai lá em forma qual é o movimento que você está
+
+85
+00:03:55,381 --> 00:03:58,900
+fazendo, aperta gravar, grava mais 10 amostras e o agorite já entende aquele padrão.
+
+86
+00:03:59,020 --> 00:04:01,120
+Depois você pode, só começar, a caminhar, fazer o mesmo processo,
+
+87
+00:04:01,300 --> 00:04:03,900
+e ele entende os padrões a partir dos dados. Claro que eu estou simplificando
+
+88
+00:04:03,901 --> 00:04:06,140
+ao máximo, porque a gente está apenas começando.
+
+89
+00:04:06,380 --> 00:04:09,380
+Mas, ao longo desse mesmo modo, eu vou entrar mais do detalhe da teoria,
+
+90
+00:04:09,600 --> 00:04:13,000
+de comessa mágica que é o funcionamento principal, o coração de treditificiaficiais que funcionam
+
+91
+00:04:13,001 --> 00:04:15,980
+na prática. Hoje, muita gente pensa que esse tipo de tecnologia tá anos e,
+
+92
+00:04:16,000 --> 00:04:18,960
+de distância de nós que desenvolvemos para Web, que você precisa de um doutorado
+
+93
+00:04:18,961 --> 00:04:21,640
+para alcançar resultados com eles, mas não, hoje tá mais acessível que nunca,
+
+94
+00:04:21,920 --> 00:04:24,100
+e funciona na Web sem qualquer background por detrás,
+
+95
+00:04:24,420 --> 00:04:27,200
+como eu mostrei nesse exemplo. Essa aplicação usa uma biblioteca do Google,
+
+96
+00:04:27,240 --> 00:04:30,600
+chamada TensorFlow.js, que é bastante popular para facilitar a vida de desenvolvedores,
+
+97
+00:04:30,700 --> 00:04:33,200
+quando assuntar usar Machine Learning, de p- e ai em navegadores.
+
+98
+00:04:33,420 --> 00:04:35,720
+E acredito que seria deve ter ouvido falar sobre mas talvez nunca tinha criado
+
+99
+00:04:35,721 --> 00:04:38,480
+algo usando ele. A demonstração mais popular deles é essa jogando pekmei com o
+
+100
+00:04:38,481 --> 00:04:41,400
+movimento da cabeça. Você define qual é o movimento que está fazendo e toma
+
+101
+00:04:41,401 --> 00:04:43,660
+uma série de amostros. Faz pra cima, faz pra baixo e muito mais.
+
+102
+00:04:43,840 --> 00:04:47,360
+Então pra começar, onde você encontra as demonstrações do TensorFlow O próprio site não
+
+103
+00:04:47,361 --> 00:04:50,420
+tem surflow, né? Bom, dizemos incríveis aqui, mas uma das que mais me chamar
+
+104
+00:04:50,421 --> 00:04:52,720
+a atenção foi a do Peckman, cara. Vamos clicar ela aqui,
+
+105
+00:04:52,900 --> 00:04:55,180
+vou dar uma explodema. Altisha, vou machini tem mais também, exemplo,
+
+106
+00:04:55,260 --> 00:04:57,180
+você pode dar uma olhada, mas eu vou clicar aqui nesse explodema. E o
+
+107
+00:04:57,181 --> 00:04:59,180
+meu caso, como eu já testei esse site uma vez, ele nem perguntou sobre
+
+108
+00:04:59,181 --> 00:05:00,900
+a minha webcam, mas quando você vai entrar lá, a primeira vez ele te
+
+109
+00:05:00,901 --> 00:05:03,140
+pergunta. Bom, o que a gente tem aqui? Lembre-me que eu falei pra você
+
+110
+00:05:03,141 --> 00:05:06,020
+que você vai em, se assinar um movimento a partir de uma palavra,
+
+111
+00:05:06,220 --> 00:05:09,200
+então qualquer nossa ideia aqui, a gente pode jogar Pac-Man somente com o movimento
+
+112
+00:05:09,201 --> 00:05:11,620
+do nosso corpo, né cara, movindo a cabeça no meu caso,
+
+113
+00:05:11,621 --> 00:05:13,120
+que eu estou usando a cabeça, mas você poderia fazer um movimento com a
+
+114
+00:05:13,121 --> 00:05:15,540
+mão, também de reconhecer muito parecido. Perfeito,
+
+115
+00:05:15,640 --> 00:05:18,140
+então para começar, eu vou clicar agora em Train Mode, que é para a
+
+116
+00:05:18,141 --> 00:05:21,760
+gente treinar esse modelo, então eu vou, Vou colocar para a gente adicionar exemplos
+
+117
+00:05:21,761 --> 00:05:24,000
+e eu vou simplesmente segurar ele e mirar para cima para falar que eu
+
+118
+00:05:24,001 --> 00:05:28,000
+comando para cima. Ninguém para cima, deixe lá um 150 samples para a esquerda,
+
+119
+00:05:28,260 --> 00:05:32,840
+mesmo a esquerda para a direita. Para a direita vou
+
+120
+00:05:32,841 --> 00:05:37,490
+deixar assim. Se você seina,
+
+121
+00:05:37,550 --> 00:05:41,590
+pode ser um pouquinho menos e pra baixo. Beleza,
+
+122
+00:05:41,750 --> 00:05:44,410
+vamos dar uma olhada então. Vou deixar clicar nesse training aqui pra ele parar
+
+123
+00:05:44,411 --> 00:05:47,030
+o nosso treinamento, lembrando que tudo está sendo executado no mundo navegador.
+
+124
+00:05:47,610 --> 00:05:49,870
+Bom, ele falou que ele já aparentemente terminou aí,
+
+125
+00:05:49,910 --> 00:05:51,890
+olha, ele falou da perda que ele teve e a gente já pode começar.
+
+126
+00:05:52,660 --> 00:05:54,700
+A minha única preocupação é que eu tenho muito baixa movimento pra baixo,
+
+127
+00:05:54,760 --> 00:05:57,040
+mas vamos testar ai, vamos ver como vai funcionar, então vou dar um play
+
+128
+00:05:57,041 --> 00:05:59,560
+e agora ele já está identificando alguns padrões ai,
+
+129
+00:05:59,940 --> 00:06:02,220
+vou tentar ir pra direita, acima, ó pra baixo,
+
+130
+00:06:02,660 --> 00:06:05,460
+e vamos ver até onde eu consegui chegar nesse jogo, né, pra baixo,
+
+131
+00:06:05,760 --> 00:06:07,820
+acima, olha aqui bacana,
+
+132
+00:06:07,900 --> 00:06:10,540
+né, c E o doido é que isso é no nome de ador,
+
+133
+00:06:10,660 --> 00:06:13,120
+né, claro? Desse,
+
+134
+00:06:13,121 --> 00:06:15,140
+Ei, desce! Desse?
+
+135
+00:06:16,260 --> 00:06:18,860
+Ó, será que eu não vou salir de tela, hein? Poupa!
+
+136
+00:06:24,890 --> 00:06:27,190
+Então, quanto mais tempo eu estiver acanando, mais exemplos,
+
+137
+00:06:27,330 --> 00:06:29,430
+mais a peia pêndio, olha, os cramões se jogo já.
+
+138
+00:06:31,850 --> 00:06:34,190
+Ó, muito legal. Pois já testa aí, cara, e mostra pra família,
+
+139
+00:06:34,310 --> 00:06:36,190
+né, cara, que isso é que é o tipo de exemplo. Bem bacana, né,
+
+140
+00:06:36,250 --> 00:06:39,650
+se a gente for olhar, Hum, morri. Muito legal,
+
+141
+00:06:39,770 --> 00:06:42,540
+né, cara. Conta nos comentários o que você achou dessa demonstração. Te convite também.
+
+142
+00:06:42,700 --> 00:06:45,160
+A gente já entra também no próprio TensorFlow. Lembra do que esse projeto,
+
+143
+00:06:45,161 --> 00:06:47,640
+ele é opensorce. Você pode entrar no próprio código fonte deles também.
+
+144
+00:06:47,980 --> 00:06:50,420
+Se você vinha aqui no ViewCode, você pode ver, você pode estender para o
+
+145
+00:06:50,421 --> 00:06:52,740
+que você quiser e manter uma porrada de outros exemplos aqui também.
+
+146
+00:06:52,820 --> 00:06:55,180
+Da própria comunidade. Se você entrar no próprio canal também,
+
+147
+00:06:55,380 --> 00:06:58,680
+doutro de sua folgestão. Muito muito demonstração incrível que você consegue usar no navegador
+
+148
+00:06:58,681 --> 00:07:01,100
+sem usar quase nada de processamento. Valeu ser na lista aqui,
+
+149
+00:07:01,200 --> 00:07:03,260
+cara. É muita coisa. Então vai lá e dá uma olhada.
+
+150
+00:07:03,640 --> 00:07:06,560
+Você já deve ser sacado. E sim, o processo é muito parecido com que
+
+151
+00:07:06,561 --> 00:07:08,720
+eu fiz de sensores. Esse é o Gorite, uma roda de uma sequência de
+
+152
+00:07:08,721 --> 00:07:11,940
+passos, para que automaticamente entendam o padrão de uma foto e contem rostos.
+
+153
+00:07:12,000 --> 00:07:14,580
+e a outra que não contém. Essa é a parte das pessoas chamam de
+
+154
+00:07:14,581 --> 00:07:17,760
+diplâneas, que nada mais é que o algoritmo fazer identificações de padrões em uma
+
+155
+00:07:17,761 --> 00:07:21,180
+imagem, que nesse caso, essa vez se contém uma fácil um rosto ou não.
+
+156
+00:07:21,280 --> 00:07:23,940
+Depois que o algoritmo entendeu, como identificaram um rosto, o que é um rosto,
+
+157
+00:07:24,040 --> 00:07:27,080
+mas as características que existem em um rosto, eles fazem processos conhecidos como transferência
+
+158
+00:07:27,081 --> 00:07:29,520
+de aprendizade. Ou seja, eles, um infinimento a partir do que a máquina já
+
+159
+00:07:29,521 --> 00:07:31,940
+aprendeu, que é essa fase do que eu fiz aqui no navegador onde eu
+
+160
+00:07:31,941 --> 00:07:34,680
+vi várias fotos olhando pra cima olhando pra baixo e com isso eu consigo
+
+161
+00:07:34,681 --> 00:07:37,700
+jogar a pack man somente usando o movimento do meu rosto incrível,
+
+162
+00:07:37,701 --> 00:07:41,400
+né? Então em resumo inteligência oficial oferece a sistemas que podem se comportar de
+
+163
+00:07:41,401 --> 00:07:43,980
+forma inteligente e aprender como humanos. E se empregou!
+
+164
+00:07:46,060 --> 00:07:56,000
+E ele entende
+
+165
+00:07:56,001 --> 00:07:59,640
+a sua intenção e processa usando o melhor modelo para responder uma determinada permitação.
+
+166
+00:07:59,641 --> 00:08:04,180
+Como esse? Mas o principal é saber que não
+
+167
+00:08:04,181 --> 00:08:06,620
+existe mágica, é puramente ciência da computação,
+
+168
+00:08:06,760 --> 00:08:09,480
+aplicada o dia a dia das pessoas para ser um parceiro de trabalho que
+
+169
+00:08:09,481 --> 00:08:11,500
+facilita a vida das pessoas e nada mais.
+
+170
+00:08:11,501 --> 00:08:14,200
+E usar, diplolário para treinar modelos, vencer em jogos,
+
+171
+00:08:14,380 --> 00:08:17,420
+reconhecer Flash, direto no navegador Sem qualquer processamento,
+
+172
+00:08:17,620 --> 00:08:20,840
+é coisa que só a linguagem JavaScript faz um momento e simplesmente meus amigos.
+
+173
+00:08:21,100 --> 00:08:23,440
+É uma das coisas que eu estou mais animado de ver a tão querida
+
+174
+00:08:23,441 --> 00:08:27,300
+web evoluí. Ainda nesse modo, você aprende os conceitos fundamentais usados em aprendizagem de
+
+175
+00:08:27,301 --> 00:08:29,780
+máquina ou machine learning. Vai aprender sobre tensores, redes neurais,
+
+176
+00:08:30,080 --> 00:08:32,980
+neurônios e até concrear e treinar o mar. rede neural do zero.
+
+177
+00:08:33,120 --> 00:08:36,120
+Pra fazer tudo isso não existe mágica. Existe tecnologia mais que madura e pronta
+
+178
+00:08:36,121 --> 00:08:39,040
+pra aplicar em seus próprios projetos. Pra todos eles você vai usar a mesma
+
+179
+00:08:39,041 --> 00:08:41,520
+biblioteca que você nos receitas. O TensorFlow Gs.
+
+180
+00:08:41,680 --> 00:08:44,400
+TensorFlow Gs é um dos modos mais importantes da web pra criar modelos do
+
+181
+00:08:44,401 --> 00:08:48,300
+zero ou até portar modelos criados em Python. Pra serem executados no Node.s ou
+
+182
+00:08:48,301 --> 00:08:51,520
+melhor em navegadores. Ele é bastante popular para projetos de visão contacional,
+
+183
+00:08:51,521 --> 00:08:54,140
+onde você usa câmera do celular, para mirar em objetos, pessoas,
+
+184
+00:08:54,380 --> 00:08:56,960
+identificar letras desenhadas em papel e muito mais.
+
+185
+00:08:57,100 --> 00:08:59,140
+E ela será apiamente que você vai usar forte aqui nesse modo.
+
+186
+00:08:59,320 --> 00:09:01,640
+Já tem mente que vem muito contando por aqui, então não esqueça de ao
+
+187
+00:09:01,641 --> 00:09:03,980
+longo das aulas pensar, onde é que eu vou usar isso.
+
+188
+00:09:04,000 --> 00:09:06,420
+Para que eu vou usar isso? Que projeto que eu vou criar usando isso?
+
+189
+00:09:06,500 --> 00:09:09,180
+Só assim, você realmente vai fixar o conhecimento que eu vem mostrando por aqui.
+
+190
+00:09:09,340 --> 00:09:10,580
+Então, bora para a próxima aula!

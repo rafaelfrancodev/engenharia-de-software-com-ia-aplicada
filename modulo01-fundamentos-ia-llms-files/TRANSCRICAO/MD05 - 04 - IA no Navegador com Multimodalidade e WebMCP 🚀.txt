@@ -1,0 +1,591 @@
+1
+00:00:03,640 --> 00:00:06,780
+E a Inteligência Artificial rodando no navegador dos usuários de graça e sem torrar
+
+2
+00:00:06,781 --> 00:00:09,560
+o processamento dos usuários. Sim, essa é a ideia pra nova web,
+
+3
+00:00:09,640 --> 00:00:12,400
+a web de agentes de Inteligência Artificial. E a Google é a pioneira nisso
+
+4
+00:00:12,401 --> 00:00:14,720
+e não para de lançar novidades sobre. Nesse vídeo eu te conto o que
+
+5
+00:00:14,721 --> 00:00:17,060
+há de novo pra esse mundo, como agora o você pode enviar áudio e
+
+6
+00:00:17,061 --> 00:00:19,300
+imagens, além de só texto, e várias provocações pra ir além.
+
+7
+00:00:19,760 --> 00:00:22,800
+Não tem muita gente falando ainda dessa iniciativa de rodar modelos embarcados no navegador.
+
+8
+00:00:22,940 --> 00:00:25,940
+Talvez por ser algo bastante experimental e muita mudança acontecendo por agora.
+
+9
+00:00:26,040 --> 00:00:28,420
+Mas pra mim, é algo de explodir a cabeça. Pensar que em futuro próximo,
+
+10
+00:00:28,480 --> 00:00:30,640
+pessoas possam interagir com o seu site, interagindo com bot inteligente,
+
+11
+00:00:30,840 --> 00:00:33,760
+sem precisar ficar navegando por páginas. páginas e páginas para achar resultado é fenomenal.
+
+12
+00:00:33,960 --> 00:00:36,640
+Mas bora lá, inteligência artificial nos navegadores, o que que isso quer dizer?
+
+13
+00:00:36,840 --> 00:00:39,060
+Como eu te falei na aula anterior, o Google Chrome entrou com uma iniciativa
+
+14
+00:00:39,061 --> 00:00:41,760
+de embarcar modelo pequeno deles no navegador que você pode usar para traduzir textos,
+
+15
+00:00:41,820 --> 00:00:44,100
+gerar resumos, identificar idiomas e o que eu mais gostei,
+
+16
+00:00:44,300 --> 00:00:47,540
+trabalhar com o Prompt, funcionando como o Gemini ou o Chat GPT embarcado no
+
+17
+00:00:47,541 --> 00:00:50,380
+navegador. E inclusive, em breve esse modelo vai suportar até MCPs,
+
+18
+00:00:50,500 --> 00:00:53,800
+pra fazer chamadas a websites, batendo APIs externas automaticamente a partir de prompt.
+
+19
+00:00:53,920 --> 00:00:56,820
+Mano, é muito doido. Isso, inclusive, é uma iniciativa em parceria da Microsoft e
+
+20
+00:00:56,821 --> 00:00:59,200
+Google pra criar novo padrão chamado de WebMCP. Hoje,
+
+21
+00:00:59,280 --> 00:01:02,420
+esse set de APIs de inteligência artificial embarcada funciona apenas no navegador Chrome do
+
+22
+00:01:02,421 --> 00:01:05,680
+Google, mas já existem descobertas em para que os navegadores entrem em consenso,
+
+23
+00:01:05,860 --> 00:01:07,720
+para que seja padrão da web, e isso é o que mais me anima.
+
+24
+00:01:07,800 --> 00:01:10,620
+Além das aulas anteriores, eu já fiz uma pancada de demonstrações diferentes usando essas
+
+25
+00:01:10,621 --> 00:01:12,900
+APIs. Eu criei agente que fazia agendamentos no Barbeiro para mim,
+
+26
+00:01:13,140 --> 00:01:16,500
+verifica a disponibilidade, mas inclusive, cara, esse projeto eu levei para palestrar lá no
+
+27
+00:01:16,501 --> 00:01:19,060
+quartel-general do Google, em São Francisco. Foi muito doido.
+
+28
+00:01:19,420 --> 00:01:21,520
+O projeto na real não era apenas texto, eu usei também a API nativa
+
+29
+00:01:21,521 --> 00:01:24,200
+do navegador pra traduzir minha voz pra texto, usava a API de AI pra
+
+30
+00:01:24,201 --> 00:01:26,840
+traduzir pra inglês, porque o modelo só funcionava em inglês, e mandava pra API
+
+31
+00:01:26,841 --> 00:01:29,220
+de prompt do navegador. Uma vez que eu recebia a resposta do navegador,
+
+32
+00:01:29,340 --> 00:01:32,280
+eu fazia o processo reverso, traduzia pra português, usava a API do navegador pra
+
+33
+00:01:32,281 --> 00:01:34,440
+converter texto em voz e respondia pros clientes.
+
+34
+00:01:34,560 --> 00:01:36,680
+Agora esse projeto, meus E aí amigos, qual é o ânus uso mais simples?
+
+35
+00:01:36,840 --> 00:01:39,640
+A PagePrompt agora funciona totalmente em português do Brasil e o que mais me
+
+36
+00:01:39,641 --> 00:01:41,780
+impressionou, agora ela é multimodal.
+
+37
+00:01:41,900 --> 00:01:44,300
+Multimodal significa que a AI pode receber dados em diferentes formatos,
+
+38
+00:01:44,340 --> 00:01:46,680
+além de texto como áudio e imagens. Agora você pode conversar com a AI
+
+39
+00:01:46,681 --> 00:01:49,980
+diretamente com dados de mídia, pra transcrever áudio pra você na web ou até
+
+40
+00:01:49,981 --> 00:01:53,060
+usar ela pra descrever imagens. Perguntou? sobre o conteúdo da imagem e muito mais.
+
+41
+00:01:53,240 --> 00:01:56,440
+Deixa eu te apresentar essa demo sensacional. Bom, já vou deixar na descrição do
+
+42
+00:01:56,441 --> 00:01:59,520
+vídeo aqui pra você também, mas eu vou colar o exemplo aqui e vou
+
+43
+00:01:59,521 --> 00:02:01,560
+chamá-lo de exemplo 05,
+
+44
+00:02:01,580 --> 00:02:05,040
+WebAI multimodal. Perfeito, qual que é a diferença desse para o outro projeto?
+
+45
+00:02:05,160 --> 00:02:07,300
+A única diferença é que agora a gente aceita imagens e áudio.
+
+46
+00:02:23,320 --> 00:02:26,360
+multimodal só estava funcionando em inglês por algum motivo, não sei dizer porque não
+
+47
+00:02:26,361 --> 00:02:29,000
+estava funcionando. Então, nesse caso, a gente vai fazer sempre esse processo,
+
+48
+00:02:29,280 --> 00:02:32,880
+pega inglês, traduz em português ou pega em português e traduz para o inglês.
+
+49
+00:02:33,000 --> 00:02:35,940
+Repara que agora mudou pouco a assinatura, certo? Então se a gente olhar agora
+
+50
+00:02:35,941 --> 00:02:38,840
+para criar nossa sessão, agora a gente pode falar o que a gente espera
+
+51
+00:02:38,841 --> 00:02:42,330
+de entrada. E agora vai ser texto, e o texto pode ter idiomas específicos,
+
+52
+00:02:42,390 --> 00:02:44,510
+né, então acho que aqui a gente poderia colocar português, e assim por diante,
+
+53
+00:02:44,730 --> 00:02:47,050
+o tipo áudio e o tipo imagem, e meus amigos,
+
+54
+00:02:47,150 --> 00:02:49,490
+imagem, eu tô muito impressionado com o que dá pra fazer com isso aqui,
+
+55
+00:02:49,570 --> 00:02:51,670
+lembrando, tá no navegador do cliente, né cara, a gente tá fazendo,
+
+56
+00:02:51,770 --> 00:02:53,990
+a gente tá executando uma LLM no navegador dos clientes, e eu vou mostrar
+
+57
+00:02:53,991 --> 00:02:56,320
+pra você que dá pra gente ficar até documentando, né, é muito maluco isso
+
+58
+00:02:56,321 --> 00:02:59,300
+aqui. Perfeito, o que mais? A gente tem açaídas e tem temperature.
+
+59
+00:02:59,540 --> 00:03:02,740
+TopCakes já tá acostumado aí, já viu nas outras aulas funcionar.
+
+60
+00:03:02,800 --> 00:03:05,360
+Beleza? Repara que eu não mudei nada no nosso prompt,
+
+61
+00:03:05,420 --> 00:03:08,220
+só mudei ele para inglês, é o mesmo prompt vazio e random que eu
+
+62
+00:03:08,221 --> 00:03:10,220
+tinha. Pra trabalhar aí com esse tipo de dado, o que a gente precisa
+
+63
+00:03:10,221 --> 00:03:12,580
+fazer? A gente precisa transformar, Eu vou transformar ele num binary object,
+
+64
+00:03:12,700 --> 00:03:14,920
+objeto binário, que a gente chama de blob, então uma vez que eu traduzo
+
+65
+00:03:14,921 --> 00:03:17,920
+ele, eu posso enviar para esse conteúdo e a AI vai saber trabalhar,
+
+66
+00:03:18,000 --> 00:03:20,140
+meus amigos. Eu vou mostrar isso aqui na prática para você,
+
+67
+00:03:20,220 --> 00:03:22,540
+que eu acho que vai ficar mais fácil de entender, mas esse projeto tá
+
+68
+00:03:22,541 --> 00:03:24,720
+aqui na descrição também, eu não criei ele desde o zero para você, porque
+
+69
+00:03:24,721 --> 00:03:26,960
+muda poucas coisas, né, é legal da gente experimentar e entender.
+
+70
+00:03:26,980 --> 00:03:29,520
+entender o que funciona para que ela não fique tão grande também. Perfeito,
+
+71
+00:03:29,580 --> 00:03:33,520
+então vamos lá. Eu vou entrar nessa demo, que vai ser exemplo 05,
+
+72
+00:03:33,560 --> 00:03:36,720
+certo? E eu vou dar o npm ci primeiro para restaurar as dependências e
+
+73
+00:03:36,721 --> 00:03:38,760
+dar o npm start. Então eu vou abrir aqui,
+
+74
+00:03:38,840 --> 00:03:41,720
+só que eu vou fazer o seguinte, eu vou abrir o nosso terminal primeiro
+
+75
+00:03:41,721 --> 00:03:44,020
+aqui dando f12 e vou atualizar. para que ele limpe o cache também.
+
+76
+00:03:44,240 --> 00:03:46,300
+Bom, na hora que atualizei, a gente já pode ver aqui, ó, que ele
+
+77
+00:03:46,301 --> 00:03:48,680
+já baixou o modelo, né, então se o modelo não tiver baixado,
+
+78
+00:03:48,800 --> 00:03:51,160
+ele vai tentar baixar, vai mostrar aqui logo pra gente e vai funcionar de
+
+79
+00:03:51,161 --> 00:03:53,500
+boa. A gente vê aqui, a tradução já foi inicializada,
+
+80
+00:03:53,760 --> 00:03:55,940
+a detecção de idiomas já foi inicializada e assim por diante.
+
+81
+00:03:56,000 --> 00:03:58,120
+Então, você pode ver que eu estou usando monte de coisas além só da
+
+82
+00:03:58,121 --> 00:03:59,880
+Prompt API. Então, vamos Bom, o que eu quero fazer? Eu vou escolher uma
+
+83
+00:03:59,881 --> 00:04:02,280
+imagem, então vou pegar aqui, sei lá, pode ser uma,
+
+84
+00:04:02,281 --> 00:04:04,020
+Vou pegar uma imagem de perfil, né? Depois eu pego documento pra gente ver.
+
+85
+00:04:04,440 --> 00:04:06,940
+Então eu vou colocar aqui e vou falar assim, cara, me diz o que
+
+86
+00:04:06,941 --> 00:04:11,500
+tem nesta imagem. Vamos ver o que ele vai encontrar aí nessa imagem.
+
+87
+00:04:12,500 --> 00:04:15,380
+A imagem mostra homem sentado em uma cadeira. Segurando celular,
+
+88
+00:04:15,440 --> 00:04:18,160
+não sei da onde ele achou a cadeira. Mas ó, jaqueta preta de couro
+
+89
+00:04:18,161 --> 00:04:20,280
+e óculos, tá certo. O fundo desfocado,
+
+90
+00:04:20,400 --> 00:04:22,280
+pô, ele entendeu que o fundo tá desfocado, hein, cara. E ele aparece estar
+
+91
+00:04:22,281 --> 00:04:24,420
+falando e interagindo com alguém. Pô, não tá tão errado, hein, mano. Não tá
+
+92
+00:04:24,421 --> 00:04:27,360
+tão errado. Vou fazer o seguinte, vou subir mais uma. Vamos colocar mais arquivo
+
+93
+00:04:27,361 --> 00:04:30,320
+lá. Bom, vou pegar essa imagem pesadona aqui.
+
+94
+00:04:30,500 --> 00:04:33,380
+comigo e meus cachorros que viralizou no LinkedIn e eu vou falar a mesma
+
+95
+00:04:33,381 --> 00:04:35,520
+coisa, vou usar o mesmo prompt e vou enviar. Acredito que vai demorar pouquinho
+
+96
+00:04:35,521 --> 00:04:38,240
+mais. Não, demorou nada. Falei, vai demorar mais que tem 6 MB,
+
+97
+00:04:38,260 --> 00:04:40,640
+não. A imagem mostra homem sentado em uma cadeira de balanço,
+
+98
+00:04:40,780 --> 00:04:42,840
+ele está utilizando laptop, ao lado dele tem cachorro,
+
+99
+00:04:42,960 --> 00:04:45,080
+então está certíssimo, meu cachorro está aqui do meu lado.
+
+100
+00:04:45,820 --> 00:04:48,440
+O cenário está, já é ambiente relaxante, durante a tarde é círculo solar,
+
+101
+00:04:48,580 --> 00:04:50,660
+muito legal, mas eu quero ver documentos, mano. Vamos ver com documentos.
+
+102
+00:04:50,840 --> 00:04:53,940
+Deixa eu ver se eu acho cartão CNPJ por aqui. Ó,
+
+103
+00:04:54,060 --> 00:04:56,380
+peguei cartão CNPJ e eu vou falar o seguinte, cara, esse CNPJ que eu
+
+104
+00:04:56,381 --> 00:04:58,380
+não sei nem se está aberto ainda, mas beleza. Eu vou falar pra ele
+
+105
+00:04:58,381 --> 00:05:00,660
+o que que é esse documento, vou falar pra ele transferir, transcrever esses dados
+
+106
+00:05:01,240 --> 00:05:03,660
+pra realmente ter funções. né, pra gente entender que dados que tem aí. Então,
+
+107
+00:05:03,980 --> 00:05:08,260
+sei lá, pegue os dados deste cartão CNPJ.
+
+108
+00:05:08,340 --> 00:05:10,480
+Repara que eu tô fazendo em português, né? Por baixo eu tô usando a
+
+109
+00:05:10,481 --> 00:05:12,880
+page de tradução, mas é muito rápido. Então, olha que,
+
+110
+00:05:12,881 --> 00:05:15,120
+Mano, isso aqui é incrível, né, cara? Pra quem é das mais antigas,
+
+111
+00:05:15,140 --> 00:05:17,180
+né, que a gente usava os nossos OCRs,
+
+112
+00:05:17,200 --> 00:05:19,280
+né? As funções, pra poder traduzir texto ali a partir de imagens,
+
+113
+00:05:19,340 --> 00:05:21,460
+mas isso aqui funciona instantâneo, offline, na minha máquina.
+
+114
+00:05:21,580 --> 00:05:24,740
+Muito louco, não? Então, ó, ele trouxe aqui o endereço de alguma empresa que
+
+115
+00:05:24,741 --> 00:05:26,920
+eu trabalhei no passado, né? Acho que essa empresa aqui nem existe mais.
+
+116
+00:05:27,060 --> 00:05:29,280
+Mas lá, qual que era o CNPJ dessa empresa? Código aí,
+
+117
+00:05:29,320 --> 00:05:31,680
+o que ela usava, qual que era o CEP, responsável, situação,
+
+118
+00:05:31,681 --> 00:05:33,900
+É, acho que não tá, tá inata, não existe mais. E o telefone também.
+
+119
+00:05:33,920 --> 00:05:36,500
+que também não existe, mas muito legal, muito legal.
+
+120
+00:05:36,740 --> 00:05:39,580
+E pensa, eu tô 100% offline cara, tô 100% offline e é a mesma
+
+121
+00:05:39,581 --> 00:05:41,720
+coisa, a gente pode pegar aqui a temperatura e reduzir cara,
+
+122
+00:05:41,980 --> 00:05:44,020
+então como eu quero que seja mais determinístico vamos ver se ele vai mudar
+
+123
+00:05:44,021 --> 00:05:46,520
+alguma coisa, coloquei temperatura 0 e ó, ele nem falou mais nada,
+
+124
+00:05:46,700 --> 00:05:48,920
+já retornou os dados direito claro né,
+
+125
+00:05:49,080 --> 00:05:51,260
+dependendo de documento a documento Então, isso a gente sempre tem que checar,
+
+126
+00:05:51,280 --> 00:05:54,040
+né, pra validar se os dados estão corretos Porque, cara, é modelo muito pequeno,
+
+127
+00:05:54,041 --> 00:05:56,620
+né É modelo aí que a gente tá falando de 4GB de armazenamento É
+
+128
+00:05:56,621 --> 00:06:00,100
+modelo super reduzido pra focar no nosso navegador Mas isso aqui,
+
+129
+00:06:00,140 --> 00:06:02,520
+cara, é explodir a cabeça Pensa que, quando a gente tava usando o TensorFlow.js
+
+130
+00:06:02,521 --> 00:06:04,700
+A gente precisava criar uma rede neural pra cada coisa, né Uma rede neural
+
+131
+00:06:04,701 --> 00:06:07,180
+pra uma imagem, uma rede neural pra uma, vídeo, entender uma foto aqui e
+
+132
+00:06:07,181 --> 00:06:09,840
+ali, e o nosso LLM ele consegue generalizar tudo isso.
+
+133
+00:06:10,080 --> 00:06:12,400
+Então a gente fala assim, cara, entenda padrões, cara, quais os padrões de cores
+
+134
+00:06:12,401 --> 00:06:14,600
+que tem nessa imagem, quais os padrões de texto que tem nessa imagem,
+
+135
+00:06:14,800 --> 00:06:17,700
+e internamente ele vai entendendo ali qual é a melhor probabilidade e responder pra
+
+136
+00:06:17,701 --> 00:06:19,740
+gente. Me conta nos comentários o que você achou disso.
+
+137
+00:06:20,040 --> 00:06:22,000
+Esse projeto tá aqui na descrição do vídeo também, já deixa o o link
+
+138
+00:06:22,001 --> 00:06:24,160
+pra você testar e me conta se funcionou tudo legal pra você.
+
+139
+00:06:24,420 --> 00:06:26,100
+E uma coisa que eu não testei ainda foi o áudio, então testa com
+
+140
+00:06:26,101 --> 00:06:28,380
+áudio aí, pega áudio em inglês, pega áudio em português e vê se ele
+
+141
+00:06:28,381 --> 00:06:30,920
+vai conseguir transcrever legal também. Meus amigos,
+
+142
+00:06:31,100 --> 00:06:33,800
+bem-vindo ao futuro. Estas APIs ainda são experimentais,
+
+143
+00:06:33,840 --> 00:06:36,400
+como eu já disse, mas tem muito potencial pra virar algo definitivo nos próximos
+
+144
+00:06:36,401 --> 00:06:38,760
+anos. Mas ó, prompt muito bom multimodal, webmcp,
+
+145
+00:06:38,880 --> 00:06:41,760
+busca por singularidade, fazer IAs, buscar em bancos de dados,
+
+146
+00:06:41,880 --> 00:06:44,520
+fazer IAs retornar dados como o JSON, tudo isso já é realidade e só
+
+147
+00:06:44,521 --> 00:06:47,640
+tá esperando pelos seus experimentos. Espero que esse vídeo tenha superado suas expectativas,
+
+148
+00:06:47,920 --> 00:06:49,300
+eu sou o Ayrton Neném e te vejo na próxima aula.

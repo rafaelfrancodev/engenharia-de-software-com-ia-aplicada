@@ -1,0 +1,875 @@
+1
+00:00:09,850 --> 00:00:11,930
+Esse é um curso focado em prática. E em cada aula,
+
+2
+00:00:11,970 --> 00:00:14,230
+eu tô deixando mais referências pra vocês lerem mais, ir a fundo e provar
+
+3
+00:00:14,231 --> 00:00:16,800
+o poder de Machine Learning na prática. Sem tocar, qualquer vídeo de código,
+
+4
+00:00:17,000 --> 00:00:19,220
+eu vou te mostrar uma ferramenta gratuita em que você pode enviar imagens,
+
+5
+00:00:19,400 --> 00:00:22,640
+áudio ou até gravar dados da sua webcam para reconhecer padrões com gestos,
+
+6
+00:00:22,760 --> 00:00:26,260
+objetos e mais. Essa é uma ferramenta do Google chamada Teachable Machine e só
+
+7
+00:00:26,261 --> 00:00:28,960
+de abrir o site já dá aquela sensação de WOW, olha a quantidade de
+
+8
+00:00:28,961 --> 00:00:31,500
+coisas que dá pra fazer de graça. Uma das coisas mais interessantes é que
+
+9
+00:00:31,501 --> 00:00:34,720
+você pode treinar com modelo no site e exportar como html para usar direto
+
+10
+00:00:34,721 --> 00:00:36,900
+no seu site na hora. Deixa eu te mostrar a prática. Então,
+
+11
+00:00:36,920 --> 00:00:39,160
+para começar, a gente já está aqui no site bonitão do Teachable Machine e
+
+12
+00:00:39,161 --> 00:00:41,180
+você pode ver já quais os frameworks que ele trabalha,
+
+13
+00:00:41,220 --> 00:00:44,980
+né? Então, aqui ele trabalha com Arduino, né? Com sistemas realmente de baixo processamento,
+
+14
+00:00:45,100 --> 00:00:47,140
+Node.js, P5, que é uma biblioteca em JavaScript e,
+
+15
+00:00:47,280 --> 00:00:49,720
+claro, TensorFlow. Aqui já tem alguns exemplos,
+
+16
+00:00:49,880 --> 00:00:52,640
+a gente pode reconhecer pessoas, pode reconhecer objetos, a gente pode mandar áudio,
+
+17
+00:00:52,720 --> 00:00:55,100
+vídeo, é muito simples e pra mim esse é o melhor exemplo aí de
+
+18
+00:00:55,101 --> 00:00:58,100
+quem nunca trabalhou com Machine Learning e pode trabalhar de uma forma muito simples.
+
+19
+00:00:58,380 --> 00:01:00,580
+Bom, pra começar tem alguns exemplos aqui, a gente pode importar do nosso Google
+
+20
+00:01:00,581 --> 00:01:02,700
+Drive, de um arquivo, etc, mas eu vou pelo mais simples.
+
+21
+00:01:02,980 --> 00:01:05,860
+Vamos por um projeto de imagem. Eu posso selecionar um objeto para trabalhar,
+
+22
+00:01:05,880 --> 00:01:09,000
+por exemplo, com o TensorFlow.js Posso exportar depois para usar no HTML e ele
+
+23
+00:01:09,001 --> 00:01:11,360
+vai ficar um modelo no máximo de 5 MB Ou eu posso até diminuir,
+
+24
+00:01:11,440 --> 00:01:13,420
+né? Eu quero um modelo de 500 KB, olha que louco isso aqui Para
+
+25
+00:01:13,421 --> 00:01:15,480
+você usar em microcontroladores Beleza, vamos no básico Então,
+
+26
+00:01:15,720 --> 00:01:19,420
+como sempre, a gente vai colocar vários exemplos de imagem E vai definir todo
+
+27
+00:01:19,421 --> 00:01:21,720
+mundo dentro da mesma linha Então, eu vou pegar uns objetos aqui do meu
+
+28
+00:01:21,721 --> 00:01:24,040
+próprio escritório pra gente ver isso na prática.
+
+29
+00:01:24,120 --> 00:01:26,200
+Então, beleza. Eu tenho aqui uma garrafa, então eu vou colocar aqui, sei lá,
+
+30
+00:01:26,600 --> 00:01:28,920
+garrafa. Então, aqui eu vou selecionar a categoria garrafa,
+
+31
+00:01:29,000 --> 00:01:31,380
+beleza? Então, eu vou clicar aqui no webcam. Normalmente,
+
+32
+00:01:31,400 --> 00:01:32,620
+quando a gente vai fazer esse tipo de projeto, é legal a gente fazer
+
+33
+00:01:32,621 --> 00:01:35,120
+o upload já das fotos tiradas, mas eu quero dificultar um pouco o processo
+
+34
+00:01:35,121 --> 00:01:37,440
+e usar o webcam. Então eu vou pegar minha garrafa, vou deixar aqui próximo,
+
+35
+00:01:37,560 --> 00:01:39,140
+pra ele poder entender. Deixa eu ver se eu consigo me esconder dessa câmera,
+
+36
+00:01:39,740 --> 00:01:41,840
+pra ele poder não ficar olhando pra mim, né? Então, ó, eu vou segurar
+
+37
+00:01:41,841 --> 00:01:44,560
+pra ele gravar e vou selecionando aí, ó. Vamos ver ela de lado,
+
+38
+00:01:45,060 --> 00:01:47,080
+pra gente dar vários exemplos pra ela também, beleza?
+
+39
+00:01:47,440 --> 00:01:50,600
+Então eu selecionei, ele gravou aí 148. Vou pegar também,
+
+40
+00:01:50,740 --> 00:01:52,820
+vamos pensar, Vou pegar um computador. o controle do ar-condicionado.
+
+41
+00:01:53,320 --> 00:01:55,740
+Vou pegar aqui então e eu vou conectar, vou escrever que vai ser o
+
+42
+00:01:55,741 --> 00:01:58,720
+controle. Por quê? Porque a gente quer fazer a identificação desses objetos aí em
+
+43
+00:01:58,721 --> 00:02:01,420
+cima de vídeo depois, né? Então, vou fazer o mesmo processo. Vou colocar aqui
+
+44
+00:02:01,421 --> 00:02:03,640
+na webcam e vou segurar para gravar.
+
+45
+00:02:03,820 --> 00:02:06,180
+E aí o legal é a gente gravar em diferentes posições, né? Vai gravando
+
+46
+00:02:06,181 --> 00:02:08,780
+aí para entender o padrão de que que tem no ar Neste controle.
+
+47
+00:02:09,100 --> 00:02:11,800
+Perfeito. Gravei mais, não tem problema em ter gravado mais. Se você quiser adicionar
+
+48
+00:02:11,801 --> 00:02:15,140
+mais classes, tem também. Então, sei lá, vamos pegar um relógio agora.
+
+49
+00:02:15,540 --> 00:02:19,960
+Vou colocar aqui, ó. Relógio. Pra te mostrar o quão simples é esta parada.
+
+50
+00:02:20,020 --> 00:02:23,060
+Então, vou fazer o mesmo processo. Vou ficar longe da câmera, segurar pra gravar.
+
+51
+00:02:23,100 --> 00:02:25,380
+Grava ele em várias posições. para ele ter certeza do que é,
+
+52
+00:02:25,520 --> 00:02:28,040
+entender as diferentes fases. Beleza, estou só com 3,
+
+53
+00:02:28,100 --> 00:02:30,240
+mas você poderia ter várias e várias outras classes aqui. Então imagina,
+
+54
+00:02:30,300 --> 00:02:32,920
+sei lá, você tem uma bagunça na sua mesa, você poderia gravar cada item
+
+55
+00:02:32,921 --> 00:02:36,900
+individual e aí, via esse processo, identificar o que são esses itens.
+
+56
+00:02:37,140 --> 00:02:39,180
+Perfeito, aqui a gente tem o botão treinar o modelo,
+
+57
+00:02:39,260 --> 00:02:41,700
+então ele vai entender esses padrões. ele vai entender o padrão do que é
+
+58
+00:02:41,701 --> 00:02:44,060
+o relógio, do que é o controle, do que é a garrafa e aqui
+
+59
+00:02:44,061 --> 00:02:47,020
+a gente tem algumas informações, sempre eles deixam as informações aqui do lado o
+
+60
+00:02:47,021 --> 00:02:49,880
+exemplo do que faz cada uma das suas configurações eu estou partindo do princípio,
+
+61
+00:02:49,920 --> 00:02:52,200
+você nunca fez isso, então eu vou até pular essa área avançada eu vou
+
+62
+00:02:52,201 --> 00:02:55,340
+deixar só ele treinar, nesse momento ele vai fazer o upload dessas imagens eu
+
+63
+00:02:55,341 --> 00:02:57,720
+acho que ele nem faz o upload, ele tá tendo o próprio navegador para
+
+64
+00:02:57,721 --> 00:03:02,180
+entender o que tem nesses objetos e entender e tentar prever quantos por cento
+
+65
+00:03:02,181 --> 00:03:04,960
+ele tem uma garrafa, um relógio aqui a partir da nossa câmera em tempo
+
+66
+00:03:04,961 --> 00:03:07,460
+real. Então ó, ele tá olhando aqui ó, que ele tá achando que o
+
+67
+00:03:07,461 --> 00:03:10,080
+controle sou eu né, provavelmente porque eu estava na maior parte do tempo lá
+
+68
+00:03:10,081 --> 00:03:12,200
+no controle, mas eu vou pegar o primeiro item que é a garrafa. Então,
+
+69
+00:03:12,300 --> 00:03:15,060
+ó, peguei a garrafa, ó, sem erro, hein, identificou 100%.
+
+70
+00:03:15,061 --> 00:03:16,980
+Será que se eu colocar de um ladinho ali você perde? Não, ó, 100%
+
+71
+00:03:16,981 --> 00:03:19,560
+ele sabe que é uma garrafa. Perfeito, vamos pegar o relógio agora,
+
+72
+00:03:19,720 --> 00:03:22,360
+ó, relógio. Olha lá, ó, quase,
+
+73
+00:03:22,361 --> 00:03:24,440
+Deixa eu sair da câmera pra ver se fica melhor. É isso,
+
+74
+00:03:24,540 --> 00:03:26,540
+ó, 100% ele sabe que é o relógio. Então, quando a gente faz o
+
+75
+00:03:26,541 --> 00:03:28,620
+treinamento, é legal a gente ter a foto isolada do projeto. para ele não
+
+76
+00:03:28,621 --> 00:03:31,020
+se confundir com o fundo ou com alguma outra coisa. E o controle?
+
+77
+00:03:31,400 --> 00:03:33,620
+O controle tá aqui ó, 100% ele identificou o controle,
+
+78
+00:03:33,660 --> 00:03:35,680
+mesmo de costa, de frente e assim por diante.
+
+79
+00:03:35,760 --> 00:03:39,120
+Então dessa forma você já tem o seu primeiro modelo aí de inteligência artificial
+
+80
+00:03:39,121 --> 00:03:42,760
+usando o Machine Learning. E olha que bacana, aqui a gente pode selecionar câmera,
+
+81
+00:03:42,880 --> 00:03:45,260
+mas o que a gente pode fazer ó, é exportar o modelo.
+
+82
+00:03:45,600 --> 00:03:47,700
+Então, se a gente quiser, por exemplo, usar num arquivo JavaScript,
+
+83
+00:03:47,900 --> 00:03:50,220
+é simplesmente copiar isso aqui, ele vai ligar a sua webcam,
+
+84
+00:03:50,540 --> 00:03:53,220
+usar esse modelo que ele gerou aqui, e você já consegue fazer suas predições.
+
+85
+00:03:53,340 --> 00:03:55,200
+Repara, você não teve que mexer com o código, não teve que gerar nada,
+
+86
+00:03:55,400 --> 00:03:57,140
+e ele já conseguiu fazer isso. Então, vamos supor que você queira fazer um
+
+87
+00:03:57,141 --> 00:03:59,980
+projeto na sua casa pra soltar ração do seu gato aí pra alguma coisa.
+
+88
+00:04:00,000 --> 00:04:02,440
+quando ele estiver chegando próximo, né? Você pode tirar várias fotos do seu gato
+
+89
+00:04:02,441 --> 00:04:05,040
+e na hora que você reconhecer ele, tocar um alarme ou simplesmente descer a
+
+90
+00:04:05,041 --> 00:04:08,260
+ação e assim por diante. Mas calma, não acabamos ainda. Exemplos tirando fotos da
+
+91
+00:04:08,261 --> 00:04:11,580
+webcam são interessantes, mas talvez não tão próximos do mundo real corporativo.
+
+92
+00:04:11,680 --> 00:04:13,920
+E aqui vai a cereja do bolo. Para o mundo real, para alcançar uma
+
+93
+00:04:13,921 --> 00:04:16,920
+previsão minimamente aceitável, você precisa de milhares de exemplos para cada categoria que quer
+
+94
+00:04:16,921 --> 00:04:19,480
+identificar o objeto, um gesto, uma expressão, anomalias e mais.
+
+95
+00:04:19,640 --> 00:04:23,000
+Existem muitas bases de dados públicas na internet, com milhares de amostras de dados
+
+96
+00:04:23,001 --> 00:04:25,060
+em que você pode usar para treinar um modelo customizado.
+
+97
+00:04:25,200 --> 00:04:28,040
+Para mim, o melhor site para obter essas bases de forma gratuita é o
+
+98
+00:04:28,041 --> 00:04:31,520
+Kegon, que inclusive rolam várias competições por lá e que pagam uma grana violenta
+
+99
+00:04:31,521 --> 00:04:34,620
+para os vencedores. dependendo do caso. Essa competição aqui me chamou muita atenção,
+
+100
+00:04:34,800 --> 00:04:36,900
+é uma base de dados completas sobre o desastre do Titanic.
+
+101
+00:04:37,160 --> 00:04:39,740
+Nela tem dados específicos de cada um dos quase 900 tripulantes,
+
+102
+00:04:39,860 --> 00:04:42,880
+em que diz qual cabine estavam, qual classe que pertenciam, se sobreviveram ou não
+
+103
+00:04:42,881 --> 00:04:46,300
+e assim por diante. Nessas competições entram informações conceituais bem interessantes também.
+
+104
+00:04:46,540 --> 00:04:48,660
+Existem dados de treinamento e dados de dados de teste.
+
+105
+00:04:51,440 --> 00:04:54,640
+Você, , ,ser alinhado,
+
+106
+00:04:55,080 --> 00:04:57,280
+, ,entre o algoritmo com os dados de treinamento, ou seja,
+
+107
+00:04:57,360 --> 00:05:01,240
+o histórico do que aconteceu no desastre. Para avaliar como precisa usar esse modelo,
+
+108
+00:05:01,840 --> 00:05:03,980
+, ,você precisa enviar dados similares ao que estão na,
+
+109
+00:05:04,000 --> 00:05:06,780
+base de treinamento, mas que nunca foram usados na etapa de treinamento.
+
+110
+00:05:06,880 --> 00:05:12,280
+É como falar, olha, aqui estão todos os passageiros
+
+111
+00:05:12,281 --> 00:05:14,480
+do segundo andar, de cabines aí de 20 a 25,
+
+112
+00:05:14,640 --> 00:05:16,120
+e agora eu vou te enviar o dado da Maria que estava na cabine
+
+113
+00:05:16,121 --> 00:05:20,680
+12, e você me diz qual é a, a probabilidade
+
+114
+00:05:20,681 --> 00:05:23,300
+de ela também ter sobrevivido, e que nesse caso a informação de Maria não
+
+115
+00:05:23,301 --> 00:05:25,500
+foi usada durante o treinamento. Você usa esses dados de teste,
+
+116
+00:05:25,600 --> 00:05:28,700
+que nunca foram usados nessa etapa, para verificar o quão preciso o modelo consegue
+
+117
+00:05:28,701 --> 00:05:31,020
+fazer uma predição a partir de um dado que ele não conheça,
+
+118
+00:05:31,080 --> 00:05:33,280
+e depois você pode usar os dados reais. Nessa competição do Kegel,
+
+119
+00:05:33,340 --> 00:05:35,680
+a ideia era criar um modelo baseado nos dados de passageiros,
+
+120
+00:05:35,740 --> 00:05:38,320
+como o Kegel. que cabine estava, que gênero era, se tinha filhos ou pais
+
+121
+00:05:38,321 --> 00:05:41,200
+a bordo e mais pra determinar a probabilidade da pessoa ter sobrevivido ou não
+
+122
+00:05:41,201 --> 00:05:43,700
+eu acho esse tipo de coisa fenomenal porque em desastres como esse,
+
+123
+00:05:43,780 --> 00:05:46,320
+talvez demore pra você ter 100% de certeza de quem foi afetado pelo evento
+
+124
+00:05:46,321 --> 00:05:49,700
+você pode ter informações incompletas, como um relatório de apenas 80% de quem tava
+
+125
+00:05:49,701 --> 00:05:52,140
+no navio e determinar o que pode ter acontecido com o restante do das
+
+126
+00:05:52,141 --> 00:05:54,820
+20%. Pra mim, é aí que tá a chave do hype de tudo em
+
+127
+00:05:54,821 --> 00:05:58,100
+volta de inteligência artificial. É usar a ciência da computação pra resolver problemas críticos
+
+128
+00:05:58,101 --> 00:06:00,500
+no mundo real, acelerando resultados e, claro, salvando vidas.
+
+129
+00:06:00,660 --> 00:06:02,760
+Eu vou te mostrar um exemplo mais simples usando uma base de dados do
+
+130
+00:06:02,761 --> 00:06:05,660
+Kaggle, pra identificar qual que é a raça de um cachorro direto do Teachable
+
+131
+00:06:05,661 --> 00:06:09,340
+Machine. Essa base tem quase 8 mil imagens de cachorro para serem usadas durante
+
+132
+00:06:09,341 --> 00:06:12,340
+o treinamento. 700 imagens de teste e 700 imagens de validação.
+
+133
+00:06:12,400 --> 00:06:14,460
+Bora ver na prática. Então, para poder baixar esse projeto aí,
+
+134
+00:06:14,560 --> 00:06:17,160
+é só você clicar em download e você vai ter acesso a todos os
+
+135
+00:06:17,161 --> 00:06:20,120
+dados. Beleza? Eu já fiz o download dele e agora eu vou voltar até
+
+136
+00:06:20,121 --> 00:06:22,660
+para a nossa página inicial para você saber como você pode fazer este processo.
+
+137
+00:06:22,760 --> 00:06:25,080
+Então, é um processo mais parecido com a visualização. real de como funcionam esses
+
+138
+00:06:25,081 --> 00:06:27,500
+projetos. Então eu vou aqui na imagem, vou selecionar standard outra vez,
+
+139
+00:06:27,640 --> 00:06:30,960
+e agora eu tenho a minha pastinha com cada um das raças específicas,
+
+140
+00:06:31,040 --> 00:06:33,360
+né? É claro que no dia a dia, como tem muita classe aqui,
+
+141
+00:06:33,420 --> 00:06:35,420
+a gente não vai ficar acertando na mão a partir de um site, a
+
+142
+00:06:35,421 --> 00:06:37,960
+gente geralmente usa um script com programação pra fazer o upload dessas imagens e
+
+143
+00:06:37,961 --> 00:06:39,980
+fazer o treinamento. Mas eu quero começar simples, eu quero te mostrar que é
+
+144
+00:06:40,000 --> 00:06:42,220
+E com isso aqui, você já consegue. Então beleza,
+
+145
+00:06:42,360 --> 00:06:44,600
+ó, a gente tem a base de dados de teste,
+
+146
+00:06:44,840 --> 00:06:47,180
+de treinamento e as válidas que é pra usar no dia-a-dia. Então eu vou
+
+147
+00:06:47,181 --> 00:06:49,840
+copiar o nome da classe que tá aqui e vou fazer upload. Se eu
+
+148
+00:06:49,841 --> 00:06:52,400
+não me engano, a gente pode pegar a pastinha inteira e arrastar pra cá.
+
+149
+00:06:52,840 --> 00:06:55,680
+Ó, já foi 105, só desse. Vou pegar uma outra e vou fazer com
+
+150
+00:06:55,681 --> 00:06:58,980
+umas 3. beleza só pra você entender a lógica que fazer o piloto da
+
+151
+00:06:58,981 --> 00:07:01,480
+imagem é a mesma ideia de usar a parte da webcam só que aqui
+
+152
+00:07:01,481 --> 00:07:04,160
+a gente tem os itens mais isolados né então fica mais fácil da gente
+
+153
+00:07:04,161 --> 00:07:07,680
+entender a mesma coisa vou pegar e vou arrastar esse item pra dentro lá
+
+154
+00:07:07,681 --> 00:07:10,220
+fazer com as quatro né pra gente testar então vamos pegar eu vou pegar
+
+155
+00:07:10,221 --> 00:07:12,280
+aleatório agora se a gente não pegar em ordem E,
+
+156
+00:07:12,360 --> 00:07:15,320
+claro, quanto mais classes diferentes, melhor para o algoritmo é,
+
+157
+00:07:15,340 --> 00:07:18,520
+porque ele consegue entender qual é a característica de cada uma das classes e
+
+158
+00:07:18,521 --> 00:07:20,760
+o que é diferente entre eles. Vamos pegar esse shishitsu aqui.
+
+159
+00:07:20,880 --> 00:07:23,680
+Então, vou fazer o upload, mesma ideia. Ah, Eric, e as configurações avançadas do
+
+160
+00:07:23,681 --> 00:07:26,220
+treinamento, vai mexer alguma coisa? Por enquanto, não. Estou assumindo que você nunca nem
+
+161
+00:07:26,221 --> 00:07:29,020
+acessou esse site, mas já quer ter algum resultado. já quer importar para o
+
+162
+00:07:29,021 --> 00:07:31,120
+seu código html. Então eu vou clicar em treinar o modelo,
+
+163
+00:07:31,320 --> 00:07:34,220
+ele provavelmente está treinando no próprio navegador, está usando aqui o meu Chrome,
+
+164
+00:07:34,280 --> 00:07:36,180
+o meu navegador para poder fazer a parada. E vamos ver, a gente tem
+
+165
+00:07:36,181 --> 00:07:38,200
+quantas imagens aí, mano? Tem 100, 300,
+
+166
+00:07:38,460 --> 00:07:40,860
+400, 500 imagens. A gente está processando,
+
+167
+00:07:40,920 --> 00:07:43,280
+gerando um modelo aí de Machine Learning com Deep Learning, entendendo cada um deles.
+
+168
+00:07:44,000 --> 00:07:46,240
+Ó, eu aparentemente eu tô mais parecido com o Shih Tzu, né, com essa
+
+169
+00:07:46,241 --> 00:07:48,380
+da webcam. Mas o que a gente pode fazer?
+
+170
+00:07:48,480 --> 00:07:50,800
+Ao invés de selecionar webcam, a gente pode clicar e escolher arquivo.
+
+171
+00:07:50,920 --> 00:07:53,320
+E aí eu posso vir aqui e pegar um, por exemplo, vamos pegar esse
+
+172
+00:07:53,321 --> 00:07:56,400
+Shih Tzu. Vamos pegar, vou pegar aqui esse african wild dog.
+
+173
+00:07:56,580 --> 00:07:58,960
+Vou pegar, sei lá, imagem 7. Na verdade, não, né? Esses são os dados
+
+174
+00:07:58,961 --> 00:08:01,860
+do treinamento, então não pode usar o da treinamento, porque o algoritmo já sabe,
+
+175
+00:08:01,980 --> 00:08:03,560
+né? A gente tem que usar o de teste aqui, ó. Então, vou pegar
+
+176
+00:08:03,561 --> 00:08:06,120
+o de teste, que são imagens que não foram usadas dentro da etapa de
+
+177
+00:08:06,121 --> 00:08:08,480
+treinamento, e vou selecionar aqui, ó. Vou pegar esse set. Opa!
+
+178
+00:08:08,620 --> 00:08:10,980
+Vou pegar esse set. Pode ser qualquer um, mano. Pode testar aí.
+
+179
+00:08:11,320 --> 00:08:13,360
+E joguei. Olha lá, ó. Ele falou que é 100%.
+
+180
+00:08:13,361 --> 00:08:15,780
+Isso aqui é um African Wild Dog, é isso mesmo.
+
+181
+00:08:16,000 --> 00:08:19,060
+Vou pegar um Rottweiler agora, vamos ver, Rottweiler tá aqui,
+
+182
+00:08:19,160 --> 00:08:21,440
+e vou colocar aqui, pode ser qualquer número, vou jogar lá também,
+
+183
+00:08:21,920 --> 00:08:24,300
+e olha lá, 100% Rottweiler. E se a gente pegar um que a gente
+
+184
+00:08:24,301 --> 00:08:26,120
+não treinou, cara, vamos pegar um Pitbull aqui, vamos ver o que ele vai
+
+185
+00:08:26,121 --> 00:08:29,560
+fazer. Aí, ele vai falar o seguinte, cara, eu não tenho confiança que é
+
+186
+00:08:29,561 --> 00:08:31,980
+exatamente essa classe, mas eu vou tentar trazer o mais simples.
+
+187
+00:08:32,000 --> 00:08:34,340
+para você, né? Cadê o Pitbull? Pegar qualquer um aqui do Pitbull,
+
+188
+00:08:34,420 --> 00:08:36,260
+vou clicar, arrastar e vamos ver pra lá, ó. E, ó, ele falou, cara,
+
+189
+00:08:36,300 --> 00:08:38,420
+eu acho que ele tem uma porcentagem aí do Wild Dog,
+
+190
+00:08:38,480 --> 00:08:40,880
+né? Africano, Hot Valley e tal, mas você vê, ele não teve conclusão de
+
+191
+00:08:40,881 --> 00:08:43,180
+nada. Agora, se eu pegar um cheats, vamos pegar um cheats aqui,
+
+192
+00:08:43,220 --> 00:08:45,540
+ó. Vou pegar qualquer um dos cheats aqui, ó, dos nossos dados de teste,
+
+193
+00:08:45,580 --> 00:08:48,720
+vou jogar lá, ó, ó. Ele tem certeza que é Então isso aqui dá
+
+194
+00:08:48,721 --> 00:08:50,900
+pra ter uma ideia de como que o nosso processo pra gerar uma AI
+
+195
+00:08:50,901 --> 00:08:54,160
+funciona. A gente alimenta com várias e várias imagens ou vários vídeos,
+
+196
+00:08:54,340 --> 00:08:57,340
+várias imagens ou vários áudios diferentes e a gente coloca um rótulo e fala,
+
+197
+00:08:57,420 --> 00:09:00,260
+cara, este áudio tem essa conexão com essa pessoa.
+
+198
+00:09:00,400 --> 00:09:02,600
+Então vamos supor que você queira identificar quando a sua esposa ou seu esposo
+
+199
+00:09:02,601 --> 00:09:06,060
+tá conversando em algum momento com você. Você pode mandar vários e vários exemplos
+
+200
+00:09:06,061 --> 00:09:09,340
+daquela ação, vários vários exemplos daquele objeto e você consegue diferenciá-los.
+
+201
+00:09:09,580 --> 00:09:11,980
+Você pode ver aqui que eu coloquei alguns dos exemplos, mas mais pra frente
+
+202
+00:09:11,981 --> 00:09:14,300
+você vai ver como você pode alimentar com mais e mais dados,
+
+203
+00:09:14,400 --> 00:09:17,200
+de forma mais automatizada também e facilitar o seu dia-a-dia pra você entender.
+
+204
+00:09:17,300 --> 00:09:19,080
+Então, com isso aqui eu já tenho um grande desafio pra você que eu
+
+205
+00:09:19,081 --> 00:09:21,580
+já falo em seguida. Bom, Fica pra você o desafio de navegar no Kaggle
+
+206
+00:09:21,581 --> 00:09:24,460
+e encontrar bases de dados que sejam interessantes pra você e fazer o treinamento
+
+207
+00:09:24,461 --> 00:09:27,400
+ali no Google Teachable Machine e me contar nos comentários como foi a experiência.
+
+208
+00:09:27,580 --> 00:09:30,220
+Uma coisa que eu não te mostrei é que aqui a gente tá usando,
+
+209
+00:09:30,221 --> 00:09:33,160
+A gente fez o upload das imagens, eu fiz o teste também com imagens,
+
+210
+00:09:33,300 --> 00:09:35,920
+mas você pode fazer o upload de várias imagens e usar a Webcam.
+
+211
+00:09:36,000 --> 00:09:38,480
+se você quiser, pra poder verificar se aquele modelo ou se aquele objeto que
+
+212
+00:09:38,481 --> 00:09:40,840
+você tá visualizando tem alguma coisa a ver com as imagens. Então, não necessariamente
+
+213
+00:09:40,841 --> 00:09:43,620
+precisa ser vídeo pra vídeo ou foto pra foto. Você sempre pode treinar a
+
+214
+00:09:43,621 --> 00:09:45,760
+partir das fotos, né, que são vários frames, vários exemplos diferenciados,
+
+215
+00:09:45,840 --> 00:09:48,180
+e depois você pode usar a sua webcam pra sair rodando, gravando alguma coisa
+
+216
+00:09:48,181 --> 00:09:50,880
+na sua casa, identificando aquele objeto, aquele animal ou aquela pessoa.
+
+217
+00:09:51,040 --> 00:09:53,380
+Na próxima aula eu vou voltar a temas mais simples. conceituais para desmistificar o
+
+218
+00:09:53,381 --> 00:09:56,560
+vocabulário em volta de inteligência artificial que pode fortalecer ainda mais o que você
+
+219
+00:09:56,561 --> 00:09:57,180
+já conhece.

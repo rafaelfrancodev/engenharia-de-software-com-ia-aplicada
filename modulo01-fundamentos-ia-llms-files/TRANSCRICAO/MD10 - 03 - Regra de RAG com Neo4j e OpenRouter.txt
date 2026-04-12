@@ -1,0 +1,2223 @@
+1
+00:00:06,860 --> 00:00:08,960
+Depois de entender sobre embeddings e busca por similaridade,
+
+2
+00:00:09,040 --> 00:00:11,660
+chegou a hora de dar o próximo passo. Transformar aquele search inteligente,
+
+3
+00:00:11,800 --> 00:00:14,120
+em reggae completo de verdade. Nessa aula você vai ter fluxo completo.
+
+4
+00:00:14,300 --> 00:00:16,940
+Lê conteúdo, transcrição, matéria, que dá o documento que você quiser,
+
+5
+00:00:17,040 --> 00:00:19,520
+quebrar em chunks e gerar os embeddings e depois salvar no Neo4j,
+
+6
+00:00:19,600 --> 00:00:22,080
+que é a nossa VectorStore. E quando chega uma pergunta, buscar os TopQ e
+
+7
+00:00:22,081 --> 00:00:24,700
+trechos mais relevantes, montar prompt com esse contexto,
+
+8
+00:00:24,840 --> 00:00:27,120
+chamar o MLLM pra responder baseado no que foi recuperado,
+
+9
+00:00:27,280 --> 00:00:29,820
+isso sim é RAG na prática. Retrieval e geração.
+
+10
+00:00:29,920 --> 00:00:32,480
+Para o modelo de MLM, vamos usar o OpenRAG. Com o OpenRouter,
+
+11
+00:00:32,600 --> 00:00:34,660
+você consegue usar vários modelos por endpoint só.
+
+12
+00:00:34,860 --> 00:00:37,080
+E o melhor pra essa aula, dá pra fazer a demo inteira sem gastar
+
+13
+00:00:37,081 --> 00:00:39,680
+centavo, usando modelos gratuitos e sem precisar adicionar o cartão.
+
+14
+00:00:39,780 --> 00:00:43,840
+Você também vai usar o LangChainJS, porque ele virou praticamente canivete suíço pra aplicações
+
+15
+00:00:43,841 --> 00:00:46,800
+com LLM em JavaScript. Ele se popularizou porque ele resolve o que dá trabalho
+
+16
+00:00:46,801 --> 00:00:49,340
+na mão. Conexão. montar modelos diferentes, OpenRouter, OpenAI e etc.
+
+17
+00:00:49,480 --> 00:00:52,500
+Padronizar prompts, criar pipelines com etapas, integrar com VectorStore,
+
+18
+00:00:52,580 --> 00:00:54,860
+como Neo4j, e organizar tudo com componentes reutilizáveis.
+
+19
+00:00:54,980 --> 00:00:57,260
+Em vez de você escrever esse super arquivo JavaScript todo do zero,
+
+20
+00:00:57,420 --> 00:01:00,000
+você monta o pipeline com blocos, demonstrando etapa por etapa.
+
+21
+00:01:00,060 --> 00:01:02,780
+Ficando mais fácil de dar manutenção. Essa aula é só a porta de entrada.
+
+22
+00:01:02,880 --> 00:01:05,000
+Você vai construir o primeiro reggae na prática como introdução.
+
+23
+00:01:05,100 --> 00:01:07,320
+Na ementa do curso tem módulo específico somente sobre reggae,
+
+24
+00:01:07,380 --> 00:01:10,120
+então essa aula aqui é pra você sair com o seu primeiro reggae funcionando
+
+25
+00:01:10,121 --> 00:01:13,260
+e entender o fluxo ambiental. E como a gente quer reduzir a variabilidade e
+
+26
+00:01:13,261 --> 00:01:15,960
+respostas no freestyle, a aula também vai usar o JSON prompt,
+
+27
+00:01:16,040 --> 00:01:18,240
+que eu já venho falando aqui há tempão. Então, quer ver isso na prática?
+
+28
+00:01:18,380 --> 00:01:20,460
+Então chega! Fica de falar e bora pra dentro. Bom,
+
+29
+00:01:20,560 --> 00:01:22,240
+o que a gente precisa fazer? A gente vai pegar a nossa aula de
+
+30
+00:01:22,241 --> 00:01:24,980
+embeddings, que a gente já tinha lá, com tudo configurado no nosso template.
+
+31
+00:01:25,220 --> 00:01:28,420
+Na verdade eu vou deletar esse arquivo Neo4j, na verdade a gente precisa parar
+
+32
+00:01:28,421 --> 00:01:31,440
+ele se ele estiver rodando. No meu caso ele estava rodando. Vou dar npm
+
+33
+00:01:31,441 --> 00:01:34,100
+run infra down, para ele parar o Neo4j,
+
+34
+00:01:34,140 --> 00:01:35,880
+porque a gente vai duplicar ele. e duplicar a pastinha ali. Se tivesse aberta
+
+35
+00:01:35,881 --> 00:01:38,360
+é só remover. Você vem aqui, seleciona os dois, remove ele,
+
+36
+00:01:38,420 --> 00:01:41,400
+pode remover no dimodius também e agora sim, a gente copia e cola esta
+
+37
+00:01:41,401 --> 00:01:43,980
+pastinha. No lugar de cópia eu vou chamar de reg.
+
+38
+00:01:44,620 --> 00:01:47,220
+Agora a gente entra nessa pastinha. Então sai dele,
+
+39
+00:01:47,700 --> 00:01:52,300
+reg, vou dar npm ci para restaurar a vou rodar o
+
+40
+00:01:52,301 --> 00:01:55,340
+infra up pra ele subir a nossa infra estrutura se a gente for pro
+
+41
+00:01:55,341 --> 00:01:59,100
+navegador na 7474, o Neo4j deve estar subindo lá né deveria estar subindo,
+
+42
+00:01:59,320 --> 00:02:01,740
+subiu então está lá, se a gente olhar no banco de dados ele vai
+
+43
+00:02:01,741 --> 00:02:04,800
+estar zerado nesse caso porque não tem nada, então simplesmente está zerado e por
+
+44
+00:02:04,801 --> 00:02:06,940
+enquanto é isso para o OpenRouter,
+
+45
+00:02:07,120 --> 00:02:09,180
+eu já te mostrei como você cria a sua chave, mas se você não
+
+46
+00:02:09,181 --> 00:02:11,380
+lembra, vai em Keys aqui, Create API Key,
+
+47
+00:02:11,580 --> 00:02:14,200
+dá nome para ela, dá o Create e ele vai gerar a API Key
+
+48
+00:02:14,201 --> 00:02:16,460
+que a gente pode gerar. Então, a minha aqui já está expirando em 22
+
+49
+00:02:16,461 --> 00:02:19,440
+horas, que é basicamente a que eu estou usando aqui para fazer o projeto.
+
+50
+00:02:19,700 --> 00:02:21,960
+Então, vai ser na verdade não esse projeto, é o Reg aqui.
+
+51
+00:02:22,240 --> 00:02:24,900
+Então, no .env já tem a minha OpenRouter API Key,
+
+52
+00:02:25,040 --> 00:02:26,920
+já tem o que a gente já tinha usado nas outras aulas, inclusive o
+
+53
+00:02:26,921 --> 00:02:30,220
+nome do modelo, tem o modelo também para gerar os embeddings usando o TransformerJS,
+
+54
+00:02:30,260 --> 00:02:32,600
+que é pacote NPM, e as configurações do Neo4j,
+
+55
+00:02:32,920 --> 00:02:35,160
+e assim por diante. Beleza? Então,
+
+56
+00:02:35,280 --> 00:02:37,460
+já temos ele, e o que a gente precisa fazer? No package.json,
+
+57
+00:02:37,480 --> 00:02:39,720
+a gente já instalou o GameCube, chamado Leng Chen OpenAI. Então,
+
+58
+00:02:39,820 --> 00:02:43,160
+como eu falei, o OpenRouter segue aí a estrutura de API da OpenAI.
+
+59
+00:02:43,260 --> 00:02:45,780
+Então, a gente vai usar esse módulo pra gente inicializar e fazer requisições aí
+
+60
+00:02:45,781 --> 00:02:47,940
+sem gastar centavo, mano. Isso aqui vai ser bem legal.
+
+61
+00:02:48,460 --> 00:02:50,760
+Perfeito. Então, voltei pra nossa index.js. Se você quiser rodar,
+
+62
+00:02:50,860 --> 00:02:53,220
+é muito bom você rodar pra poder ver se está legal,
+
+63
+00:02:53,300 --> 00:02:55,660
+né? Lembra da pasta que eu Então ele está lendo os documentos do PDF,
+
+64
+00:02:55,880 --> 00:02:59,660
+quebrando em pedacinhos e salvando no banco de dados e respondendo as perguntas aí
+
+65
+00:02:59,661 --> 00:03:02,300
+a partir da similaridade. Então se eu atualizar, ó nem precisa atualizar né,
+
+66
+00:03:02,360 --> 00:03:05,280
+já tinha mostrado ali. Os chunks já estão sendo salvos lá,
+
+67
+00:03:05,400 --> 00:03:07,940
+cada deles. E a gente pode ver os embeddings de cada caramba os embeddings
+
+68
+00:03:07,941 --> 00:03:11,860
+bem grandes, bem legal mesmo. Mostra que a teoria lá do começo do módulo
+
+69
+00:03:11,861 --> 00:03:14,280
+funciona na prática. Perfeito,
+
+70
+00:03:14,620 --> 00:03:16,780
+pode deixar rodando né, pode deixar rodando. E a gente vai fazer o seguinte
+
+71
+00:03:16,781 --> 00:03:19,780
+agora, agora a gente vai importar o chat OpenAI.
+
+72
+00:03:20,380 --> 00:03:23,160
+Então eu vou importar ele logo depois dos nossos embeddings.
+
+73
+00:03:23,280 --> 00:03:25,660
+Cadê nossos embeddings? Ó, nossos embeddings estão aqui ó.
+
+74
+00:03:26,240 --> 00:03:28,660
+Então eu vou importar ele depois daqui, eu vou dar chat, deixa eu ver
+
+75
+00:03:28,661 --> 00:03:32,180
+se ele open aí, então ele já importou para a gente o LinkedIn OpenAI
+
+76
+00:03:32,580 --> 00:03:34,620
+E agora eu vou chamar de NLP modo,
+
+77
+00:03:34,700 --> 00:03:37,760
+como eu falei para você, NLP é quando eu quero resposta humana, natural language
+
+78
+00:03:37,761 --> 00:03:42,260
+process Então vai ser o new chat OpenAI a gente vai passar o temperature
+
+79
+00:03:42,261 --> 00:03:44,600
+e a gente vai usar todos os dados de config, lembra do config?
+
+80
+00:03:44,960 --> 00:03:48,640
+o config tem lá os dados do Neo4j, tem os dados do OpenRouter também,
+
+81
+00:03:48,740 --> 00:03:51,780
+eu já tinha colocado na última aula pra gente poder usar, e vai ter
+
+82
+00:03:51,781 --> 00:03:54,340
+também algumas outras configurações se a gente quiser usar também então beleza,
+
+83
+00:03:54,740 --> 00:03:58,840
+temperature vem da onde? vem config, OpenRouter Temperature,
+
+84
+00:03:59,140 --> 00:04:01,200
+aí vai ter também o Max,
+
+85
+00:04:01,440 --> 00:04:04,620
+Heatrise, vai ter também, aqui vai ser o Model,
+
+86
+00:04:04,840 --> 00:04:07,280
+Name, aqui acho que eu defini ele com outro nome, vai ser Model,
+
+87
+00:04:08,240 --> 00:04:12,840
+NLP Model, aí vai ter, aqui é o OpenAI API Key
+
+88
+00:04:12,841 --> 00:04:15,360
+e aqui que está somente como API key,
+
+89
+00:04:15,400 --> 00:04:18,220
+porque não é da OpenAI. Depois a gente tem a configuração,
+
+90
+00:04:18,400 --> 00:04:22,340
+então a configuration aí a gente vai passar a base url que também está
+
+91
+00:04:22,341 --> 00:04:27,360
+em config, open router, url e a gente vai ter o default headers também
+
+92
+00:04:27,361 --> 00:04:32,040
+vindo de lá, então config, open router, default Default headers Só isso,
+
+93
+00:04:32,120 --> 00:04:35,040
+só isso por enquanto, já inicializou, agora a gente já pode começar a usar
+
+94
+00:04:35,041 --> 00:04:38,260
+Então legal, eu vou fazer esquema aqui E é criar uma classe e passar
+
+95
+00:04:38,261 --> 00:04:40,860
+esse LLP pra ele pra gente poder usar Só garante que não teve nenhum
+
+96
+00:04:40,861 --> 00:04:42,720
+erro aqui no seu código e tá tudo bem Lembrando que a gente só
+
+97
+00:04:42,721 --> 00:04:44,840
+tá instanciando, não tá usando nada No momento que a gente começar a pedir
+
+98
+00:04:44,841 --> 00:04:47,160
+pra ele gerar respostas, a aí sim a gente vai começar a gastar, assim,
+
+99
+00:04:47,280 --> 00:04:49,820
+tá de graça né, não estamos gastando nada. Beleza, vou criar aqui então,
+
+100
+00:04:49,920 --> 00:04:52,420
+AI.ts, e vou criar primeiro a estrutura da classe,
+
+101
+00:04:52,480 --> 00:04:57,200
+do Export Class, AI. E eu vou criar já a nossa
+
+102
+00:04:57,201 --> 00:04:59,800
+função principal, AnswerQuestion.
+
+103
+00:05:00,800 --> 00:05:04,040
+que ele vai receber uma question, uma pergunta, vai ser do tipo string,
+
+104
+00:05:04,540 --> 00:05:07,200
+e por enquanto só. Pra quê? Só pra gente ver o que dá desse
+
+105
+00:05:07,201 --> 00:05:11,300
+resultado. Então, lá na index, a gente vai inicializar esse AI logo antes aqui
+
+106
+00:05:11,301 --> 00:05:13,900
+do questions. Lá nas últimas etapas, a gente pode inicializar ele.
+
+107
+00:05:13,980 --> 00:05:16,640
+Então const AI vai ser igual a nil. Opa,
+
+108
+00:05:16,760 --> 00:05:20,880
+será que não vai importar? Vai! New AI E a gente pode usar a
+
+109
+00:05:20,881 --> 00:05:25,280
+nossa resposta Eu vou arrancar tudo isso daqui Que a gente vai abstrair ele
+
+110
+00:05:25,281 --> 00:05:27,400
+pouquinho pra lá E eu vou colocar o que aqui?
+
+111
+00:05:27,520 --> 00:05:31,820
+Eu vou falar que vai ser o nosso ConteResult Vai ser igual ao eixo
+
+112
+00:05:33,200 --> 00:05:36,280
+awaitAi, awaitAi.answerQuestion, passando a question.
+
+113
+00:05:36,660 --> 00:05:38,760
+Então é isso, só pra gente ver se vai funcionar, então ele tá adicionando,
+
+114
+00:05:38,800 --> 00:05:42,020
+tá adicionando a pergunta, só que agora quem vai fazer a nossa similaridade vai
+
+115
+00:05:42,021 --> 00:05:44,720
+ser a própria classe Ai, ela que vai tentar usar os métodos do próprio
+
+116
+00:05:44,721 --> 00:05:46,880
+lang chain pra gente. Bom, pra começar,
+
+117
+00:05:47,240 --> 00:05:49,560
+lá no awaitAi, E aí eu quero mandar alguns parâmetros pra ele, então eu
+
+118
+00:05:49,561 --> 00:05:52,060
+vou chamar ele de constructor e eu já vou pensar em alguns métodos aqui
+
+119
+00:05:52,061 --> 00:05:54,280
+que eu já tinha criado, então vou até criar tipo aqui pra facilitar Então
+
+120
+00:05:54,281 --> 00:05:56,720
+vai ser type params Bom,
+
+121
+00:05:57,140 --> 00:06:00,280
+vai ser debug log, então esse debug log a gente pode passar uma função
+
+122
+00:06:00,281 --> 00:06:04,360
+pra ele pra gente poder usar Então vai ser debug log, vector store VectorStore,
+
+123
+00:06:04,860 --> 00:06:07,860
+então vai ser o Neo4jVectorStore,
+
+124
+00:06:08,080 --> 00:06:11,980
+o nosso nlp-module que vai ser o chat-open-ai,
+
+125
+00:06:12,360 --> 00:06:16,100
+o do Neo4j aqui pra gente vai ser só o type. Depois,
+
+126
+00:06:16,420 --> 00:06:18,680
+a gente vai ter que mandar também uma configuração do de prompt para a
+
+127
+00:06:18,681 --> 00:06:20,220
+gente poder fazer a pergunta, é uma que eu não criei ainda, mas eu
+
+128
+00:06:20,221 --> 00:06:22,720
+já crio rapidinho com a gente. Então vai ser o prompt.config, ainda não sei
+
+129
+00:06:22,721 --> 00:06:25,100
+o que é, vou meter N aqui, depois a gente pode trocar. Vou passar
+
+130
+00:06:25,101 --> 00:06:28,260
+o template da resposta, que vai ser o string, e vou usar o topK,
+
+131
+00:06:29,020 --> 00:06:32,660
+que vai ser o number. Beleza? Pra quê? Pra gente usar esse parâmetros do
+
+132
+00:06:32,661 --> 00:06:35,080
+tipo parâmetros. Então vamos comprimed,
+
+133
+00:06:35,081 --> 00:06:37,400
+paramos, disparamos, recebei, paramos,
+
+134
+00:06:37,440 --> 00:06:39,640
+aí tá em casa né, aí é o que você já tá acostumado a
+
+135
+00:06:39,641 --> 00:06:42,080
+fazer todo dia Então a primeira coisa que a gente vai fazer, nesse caso
+
+136
+00:06:42,081 --> 00:06:45,360
+aqui, é obter os dados aí, dados de similaridade ao Neo4j né Eu vou
+
+137
+00:06:45,361 --> 00:06:47,360
+usar essa classe aqui pra fazer isso, então como que a gente vai fazer?
+
+138
+00:06:47,460 --> 00:06:50,240
+Eu vou chamar ele de async, retrieve, verge detector,
+
+139
+00:06:50,600 --> 00:06:53,600
+search, results. Eu vou criar outro tipo aí em cima,
+
+140
+00:06:53,800 --> 00:06:57,200
+para facilitar a nossa vida, que vai ser basicamente gerenciamento de estado.
+
+141
+00:06:57,620 --> 00:07:00,220
+Então eu vou querer receber a pergunta sempre, eu vou querer saber sempre o
+
+142
+00:07:00,221 --> 00:07:02,680
+contexto, o score, se tiver algum erro, e a resposta.
+
+143
+00:07:03,000 --> 00:07:04,520
+Então eu vou te explicar já já como que a gente vai fazer isso,
+
+144
+00:07:04,580 --> 00:07:07,660
+mas tudo no leitura. Ele tem esse nome de chain porque é como se
+
+145
+00:07:07,661 --> 00:07:10,460
+fosse uma corrente, é pipeline, então ele passa primeiro por processo,
+
+146
+00:07:10,560 --> 00:07:14,320
+depois o segundo processo reaproveita o resultado do anterior e vai passando pra frente.
+
+147
+00:07:14,420 --> 00:07:16,820
+Então é como se fosse realmente uma corrente de chamadas,
+
+148
+00:07:16,920 --> 00:07:19,800
+né? Então são várias chamadas uma atrás da outra e a próxima sempre recebe
+
+149
+00:07:19,801 --> 00:07:22,620
+o resultado do anterior pra passar pra Então o nosso ChainStage,
+
+150
+00:07:22,720 --> 00:07:25,060
+ele sempre vai carregar em toda requisição, a questão,
+
+151
+00:07:25,320 --> 00:07:27,620
+o contexto, e se tiver algum erro, e vai passando pra frente,
+
+152
+00:07:27,720 --> 00:07:30,120
+pra frente, pra frente. Beleza? É bem legal isso do LinkedIn,
+
+153
+00:07:30,260 --> 00:07:32,760
+vale muito a pena a gente estudar. Depois vai ter conteúdo avançado sobre isso,
+
+154
+00:07:32,880 --> 00:07:35,800
+tudo isso aqui é só a introdução, pra mostrar o poder que você já
+
+155
+00:07:35,801 --> 00:07:38,700
+tem em mãos com isso. Perfeito! O que mais que a gente tem pra
+
+156
+00:07:38,701 --> 00:07:42,360
+fazer? Bom, eu já vou criar uma pastinha aqui, dentro do nosso Embeddings aqui.
+
+157
+00:07:42,960 --> 00:07:45,860
+Vou chamar ele de Proofs. E esse aqui eu já vou deixar aqui na
+
+158
+00:07:45,861 --> 00:07:47,940
+descrição pra gente não perder tempo tendo que escrever os dois, né?
+
+159
+00:07:48,300 --> 00:07:50,400
+Mas eu já vou colocar aqui pra você saber o que são.
+
+160
+00:07:50,740 --> 00:07:52,960
+Então, primeiro de tudo, aqui eu coloquei aí,
+
+161
+00:07:53,100 --> 00:07:55,720
+nosso prompt JSON, lembra que a gente teve uma aula só sobre JSON,
+
+162
+00:07:55,920 --> 00:07:57,740
+sobre Toon e a configuração deles, mas a gente não tinha visto isso na
+
+163
+00:07:57,741 --> 00:07:59,920
+prática ainda, então resolvi fazer isso aí pra gente poder entender.
+
+164
+00:08:00,340 --> 00:08:02,380
+Então lembra que eu falei, a gente tem aqui o metadata,
+
+165
+00:08:02,720 --> 00:08:06,340
+então eu poderia nomear por exemplo esse answer prompt como answer prompt versão 1.0.
+
+166
+00:08:06,780 --> 00:08:09,080
+Eventualmente eu tô vendo que era melhor trocar a instrução pra alguma coisa.
+
+167
+00:08:09,100 --> 00:08:10,900
+de uma forma que o modelo não funcionou tão bem, era só trocar a
+
+168
+00:08:10,901 --> 00:08:14,520
+versão e eu gero uma nova metadada aqui e eu consigo versionar no Git,
+
+169
+00:08:14,640 --> 00:08:17,580
+consigo ter várias versões e conseguir testando e aí eu não deleto.
+
+170
+00:08:17,760 --> 00:08:22,440
+E aí, repara, cada propriedade tem uma função muito específica.
+
+171
+00:08:22,580 --> 00:08:25,020
+Então, você é assistente especializado em TensorFlow, JS e Machine Learning.
+
+172
+00:08:25,040 --> 00:08:27,740
+Porque? Porque a aula é sobre tensores e tensores nem machine learning.
+
+173
+00:08:28,040 --> 00:08:30,140
+Você vai responder perguntas sobre isso,
+
+174
+00:08:30,300 --> 00:08:32,780
+né? Então, tem a tarefa do que ele vai fazer, sempre educacional.
+
+175
+00:08:33,100 --> 00:08:36,280
+Tem as instruções, ó. Use apenas informações do contexto.
+
+176
+00:08:36,580 --> 00:08:39,160
+Se a informação não for suficiente, mano, não usa sua base de ensinamento.
+
+177
+00:08:39,440 --> 00:08:41,880
+E várias outras regras. Outras regras, As regras que a gente coloca aqui também,
+
+178
+00:08:42,040 --> 00:08:45,280
+o idioma tem que ser em português, o tom, o tamanho do formato,
+
+179
+00:08:45,420 --> 00:08:48,600
+o tipo do texto, exemplo também e assim por diante.
+
+180
+00:08:48,700 --> 00:08:52,280
+Então dessa forma a gente vai receber sempre uma resposta como o Jason dele
+
+181
+00:08:52,281 --> 00:08:55,140
+também, a gente vai enviar esse prompt com o Jason e pedir aí o
+
+182
+00:08:55,141 --> 00:08:57,380
+formato de saída. O formato de saída ele vai e vai mandar,
+
+183
+00:08:57,920 --> 00:09:00,560
+provavelmente, uma string, não vai retornar como JSON pra gente.
+
+184
+00:09:00,720 --> 00:09:03,060
+Desse texto, desse JSON que ele retornar, o que a gente vai fazer?
+
+185
+00:09:03,180 --> 00:09:06,240
+A gente vai dar replace nesse template aqui e vai gerar novo prompt pra
+
+186
+00:09:06,241 --> 00:09:08,820
+ele poder responder o cliente final com base aí na pergunta.
+
+187
+00:09:08,900 --> 00:09:10,960
+A gente pode fazer mais de prompt usando isso também, beleza?
+
+188
+00:09:11,200 --> 00:09:13,020
+Então, isso aqui é o prompt que a gente vai fazer pra ele. AI,
+
+189
+00:09:13,120 --> 00:09:16,100
+então JSON Prompt para fazer com que ela seja o mais determinística possível e
+
+190
+00:09:16,101 --> 00:09:18,920
+a gente vai também ter o template para retornar esses dados. Belezura!
+
+191
+00:09:19,160 --> 00:09:20,940
+Então já temos bastante coisa, então você já sabe qual que é a pergunta,
+
+192
+00:09:21,200 --> 00:09:22,860
+quer dizer, a pergunta a gente não sabe, né? A gente sabe do contexto,
+
+193
+00:09:22,900 --> 00:09:25,600
+o contexto é o nosso Answer Prompt aqui e vai ter o template aí
+
+194
+00:09:25,601 --> 00:09:28,800
+para a nossa resposta também. Então voltando aqui da onde a gente estava,
+
+195
+00:09:28,820 --> 00:09:31,200
+no nosso retrieveSearchResults.
+
+196
+00:09:31,560 --> 00:09:34,980
+A gente vai receber esse input, então para cada função que eu tiver a
+
+197
+00:09:34,981 --> 00:09:38,880
+gente vai chamar, vai receber esse changeState e a gente vai sempre retornar uma
+
+198
+00:09:38,881 --> 00:09:41,240
+promise de changeState também. Certo?
+
+199
+00:09:41,300 --> 00:09:44,180
+Então ele sempre recebe ele e ele passa ele para frente. Eu vou retornar
+
+200
+00:09:44,181 --> 00:09:47,180
+simplesmente. o objeto input que eu estou recebendo.
+
+201
+00:09:47,360 --> 00:09:49,260
+Por quê? Porque ele já é change state, né? E aí, como eu coloquei
+
+202
+00:09:49,261 --> 00:09:52,480
+o async aqui, a assinatura vai passar. Então, só fiz assinatura até agora,
+
+203
+00:09:52,540 --> 00:09:54,620
+não fiz mais nada. O que mais que a gente precisa fazer? Agora,
+
+204
+00:09:54,720 --> 00:09:57,580
+no answer question, a gente vai importar aí as nossas funções pra usar o
+
+205
+00:09:57,581 --> 00:09:59,660
+pipeline do próprio language chain. Então,
+
+206
+00:09:59,760 --> 00:10:02,480
+o que que a gente faz, cara? Vou chamar, o command chain vai ser
+
+207
+00:10:02,481 --> 00:10:05,500
+igual a runnable sequence, então isso é bem legal para a gente rodar uma
+
+208
+00:10:05,501 --> 00:10:07,720
+sequência de funções .from,
+
+209
+00:10:08,320 --> 00:10:10,260
+e aí vai ser sempre array, e a gente passa a ordem das funções
+
+210
+00:10:10,261 --> 00:10:13,060
+que vão ser executadas então vai ser o retrieveSearchResults,
+
+211
+00:10:13,120 --> 00:10:16,120
+e a gente passa o bind this porque a gente sabe que javascript depende
+
+212
+00:10:16,121 --> 00:10:18,300
+do código texto para executar. Perfeito,
+
+213
+00:10:18,500 --> 00:10:20,760
+vou dar format aí, não sei o que ele está reclamando por enquanto,
+
+214
+00:10:21,080 --> 00:10:23,320
+não está, está falando que o input não é assinável para o parâmetro,
+
+215
+00:10:23,440 --> 00:10:26,160
+e o runnable pede que tenha dois parâmetros.
+
+216
+00:10:26,320 --> 00:10:28,580
+Então eu vou fazer o seguinte, eu já vou criar uma outra função embaixo
+
+217
+00:10:28,581 --> 00:10:30,540
+e eu só vou trocar o nome dela. Eu vou passar a mesma coisa,
+
+218
+00:10:30,720 --> 00:10:32,900
+porque ele precisa de duas funções, porque uma função vai mandar pra outra,
+
+219
+00:10:33,060 --> 00:10:35,280
+né? Então vai ser this, bind, this.
+
+220
+00:10:35,600 --> 00:10:38,600
+Então qual que é a ideia? Uma vai trazer os dados e a outra
+
+221
+00:10:38,601 --> 00:10:41,740
+vai realmente usar a AI pra gerar aí a resposta.
+
+222
+00:10:41,840 --> 00:10:44,500
+Mas repara, só tô trabalhando a estrutura por enquanto. Por enquanto é só isso,
+
+223
+00:10:44,700 --> 00:10:47,440
+só pra não ficar dando erro na nossa cara. Perfeito! Então vamos voltar lá
+
+224
+00:10:47,441 --> 00:10:49,900
+pra nossa index e vamos mandar mandar os valores que a gente precisa para
+
+225
+00:10:49,901 --> 00:10:52,240
+os parâmetros, que eles não estão sendo usados ainda. Então vamos lá para índex,
+
+226
+00:10:52,620 --> 00:10:55,380
+agora a AI precisa de mais dados, agora ele já sabe que precisa.
+
+227
+00:10:55,640 --> 00:10:57,720
+Então debug log, eu vou passar console.log,
+
+228
+00:10:58,000 --> 00:10:59,480
+se você quiser passar alguma outra coisa, eu fiz isso para a gente poder
+
+229
+00:10:59,481 --> 00:11:02,100
+desabilitar o log se a gente quiser também. Vou passar também a vectorStore,
+
+230
+00:11:02,360 --> 00:11:05,120
+então a vectorStore a gente já sabe que é o Neo4j. nlp.log. emódio,
+
+231
+00:11:05,180 --> 00:11:07,420
+isso aqui a gente coloca em cima, se é o mesmo nome,
+
+232
+00:11:07,700 --> 00:11:11,440
+vou passar também o nosso prompt config, então o prompt config tá onde cara?
+
+233
+00:11:11,560 --> 00:11:13,700
+Ele tá aqui né cara, deixa eu ver se eu coloquei no config pra
+
+234
+00:11:13,701 --> 00:11:16,560
+gente também né? Não, não coloquei, vou colocar lá pra gente no config também,
+
+235
+00:11:16,840 --> 00:11:20,160
+então vou colocar aqui pra gente pegar o red file, vou criar este objeto
+
+236
+00:11:20,161 --> 00:11:22,340
+pra gente, pra gente poder usar os Prompts, né? Então, ó, ele tá dentro
+
+237
+00:11:22,341 --> 00:11:25,040
+dessa pastinha Prompts, a gente já sabe que o answerPrompt é o .json e
+
+238
+00:11:25,041 --> 00:11:27,540
+o template é o .txt. E logo depois do freeze,
+
+239
+00:11:27,580 --> 00:11:29,800
+eu vou colocar eles aí também. Então, aqui, assim que vai ficar,
+
+240
+00:11:29,860 --> 00:11:32,440
+né, cara? Faz o json.parse.redefile.sync. Eu tô usando o sync só porque eu não
+
+241
+00:11:32,441 --> 00:11:34,800
+tô fazendo nenhum tipo de API, né? Então, ele já vai trazer o dado
+
+242
+00:11:34,801 --> 00:11:37,840
+aí pra gente, dar uma formatada, salta aí. agora está no nosso config.
+
+243
+00:11:38,220 --> 00:11:42,200
+Então agora o prompt já sabe, config, ele está agora no nosso prompt config.
+
+244
+00:11:42,400 --> 00:11:44,820
+O que mais que a gente tinha? Tinha o template text que está no
+
+245
+00:11:44,821 --> 00:11:47,200
+config template text. O que mais? O que ele vai reclamando?
+
+246
+00:11:47,440 --> 00:11:50,140
+O argumento, nlp, não é do tipo assinável de parâmetros,
+
+247
+00:11:50,240 --> 00:11:52,360
+falta o top k, né? Então o top k está no config.
+
+248
+00:11:52,380 --> 00:11:55,420
+config.similarity.topical. O npmodel aqui,
+
+249
+00:11:55,600 --> 00:11:57,080
+eu não sei se foi assim que a gente definiu o nome dele, deixa
+
+250
+00:11:57,081 --> 00:12:00,700
+eu ver se tá certinho. É, eu coloquei só nlp, então é nlpmodel.
+
+251
+00:12:00,760 --> 00:12:04,580
+E aparentemente o AI tá certinho, agora ele já tá inicializando os parâmetros corretamente
+
+252
+00:12:04,581 --> 00:12:07,060
+e já tá usando a nossa função answerQuestion. Agora a gente tem que começar
+
+253
+00:12:07,061 --> 00:12:10,240
+a implementar mesmo as funções para poder colher informação lá do banco de dados
+
+254
+00:12:10,241 --> 00:12:13,460
+do Neo4j e alimentar a AI com esse dado de contexto.
+
+255
+00:12:13,680 --> 00:12:15,840
+Uma última coisa que a gente quer fazer aqui é, logo depois,
+
+256
+00:12:15,960 --> 00:12:18,120
+lá no nosso AI, logo depois do chain,
+
+257
+00:12:18,640 --> 00:12:21,060
+eu vou pegar o nosso result, porque senão nada vai ser executado aqui.
+
+258
+00:12:21,320 --> 00:12:24,260
+Vou dar hchain.invoke e vou passar o nosso resultado.
+
+259
+00:12:24,680 --> 00:12:28,280
+Então, repara, o invoke vai fazer o seguinte, ele vai passar este objeto pra
+
+260
+00:12:28,281 --> 00:12:31,040
+primeira função, então ele vai mandar pro retrieve aqui. Quando o retrieve terminar,
+
+261
+00:12:31,360 --> 00:12:33,600
+ele vai mandar o dado pro generate, então você tem que sempre lembrar da
+
+262
+00:12:33,601 --> 00:12:35,840
+ordem. Então, invoke manda pro primeiro, vai mandar pro outro,
+
+263
+00:12:35,860 --> 00:12:38,300
+vai mandar pro outro. Então, por isso que nos retornos dessas funções,
+
+264
+00:12:38,620 --> 00:12:41,740
+eu sempre retorno o objeto que eu já retornei. e coloco só o que
+
+265
+00:12:41,741 --> 00:12:45,220
+eu realmente alterei aí pra frente e assim a gente já sabe se funcionou
+
+266
+00:12:45,221 --> 00:12:49,660
+ou não então eu vou simplesmente dar console.log no nosso result pra ver se
+
+267
+00:12:49,661 --> 00:12:52,340
+está tudo ok processamento,
+
+268
+00:12:52,341 --> 00:12:55,260
+question, tem monte de log muito doido que a gente deixou pra trás deixa
+
+269
+00:12:55,261 --> 00:12:57,920
+eu ver se a gente tira de cima aqui, esses perguntas aqui né,
+
+270
+00:12:58,040 --> 00:13:00,120
+só pra não ficar toda hora aparecendo pra gente, adicionando,
+
+271
+00:13:00,540 --> 00:13:02,780
+question, question, question, eu acho que o nosso result,
+
+272
+00:13:02,880 --> 00:13:05,060
+é, o nosso result só tá retornando question né, por isso que ele, esses
+
+273
+00:13:05,061 --> 00:13:08,000
+question que estão sendo impressos aqui, é do nosso próprio result aqui né,
+
+274
+00:13:08,040 --> 00:13:10,500
+então vou colocar aqui, sei lá, answer, só pra gente saber o que é
+
+275
+00:13:10,501 --> 00:13:12,840
+ele, ah lá, answer question, é isso mesmo. Belezura,
+
+276
+00:13:12,980 --> 00:13:16,740
+então agora a gente precisa trabalhar nos dados para retornar os dados dos vetores,
+
+277
+00:13:16,800 --> 00:13:19,560
+lá de similaridade que a gente já tinha visto do Neo4j.
+
+278
+00:13:19,600 --> 00:13:21,460
+Então, cara, isso aí a gente já fez, eu vou copiar e colar, né
+
+279
+00:13:21,461 --> 00:13:23,660
+cara? Simplesmente eu vou colocar aqui o nosso Similarities,
+
+280
+00:13:24,020 --> 00:13:26,080
+só que agora o Similarity eu vou trazer ele com Score,
+
+281
+00:13:26,180 --> 00:13:28,800
+né cara? É uma função diferente, a gente tem o Similarity Sim, e tem
+
+282
+00:13:28,801 --> 00:13:32,160
+similarity com o score. O score ele vai trazer aí quanto de confiança o
+
+283
+00:13:32,161 --> 00:13:35,820
+modelo tem aí sobre ele também. Então a gente consegue validar aí pra gente.
+
+284
+00:13:36,020 --> 00:13:40,200
+Então vou falar o seguinte, vamos dar console.log vectorResults.
+
+285
+00:13:40,720 --> 00:13:42,980
+Então em cima da pergunta que a gente for mandar.
+
+286
+00:13:43,640 --> 00:13:45,920
+Então, qual a pergunta que a gente está mandando aqui? A pergunta, vamos mandar
+
+287
+00:13:45,921 --> 00:13:48,460
+só uma, né cara? Vamos mandar só o primeiro aqui, olha. O que são
+
+288
+00:13:48,461 --> 00:13:50,720
+tensores e como são representados em JavaScript? Então,
+
+289
+00:13:50,840 --> 00:13:52,900
+ele vai trazer esses nossos vetores, olha,
+
+290
+00:13:52,940 --> 00:13:55,600
+o que ele trouxe? Ele trouxe documento, ele trouxe a confiança,
+
+291
+00:13:55,640 --> 00:13:57,940
+né? Então, olha, ele acha que 82% é esse valor,
+
+292
+00:13:57,960 --> 00:14:00,620
+né? Deixa eu colocar o valor completo. para ver como esse objeto está sendo
+
+293
+00:14:00,621 --> 00:14:04,280
+retornado. Olha lá, ele trouxe o trecho inteiro, que é o nosso documento,
+
+294
+00:14:04,300 --> 00:14:07,080
+o nosso chunk, e ele, cara, eu acho que 79%,
+
+295
+00:14:07,081 --> 00:14:09,400
+eu acho com 79% de confiança,
+
+296
+00:14:09,540 --> 00:14:12,180
+que é esse valor aí que vai ajudar o cliente final a responder.
+
+297
+00:14:12,520 --> 00:14:15,320
+Será? Não sei. Depois a gente vê o que está retornando esses valores.
+
+298
+00:14:15,540 --> 00:14:19,220
+Perfeito, se não retornar valor nenhum, eu vou simplesmente colocar esse ifão aí pra
+
+299
+00:14:19,221 --> 00:14:21,360
+gente. Então, se não tiver valor nenhum,
+
+300
+00:14:21,500 --> 00:14:24,440
+ele vai dar log, nenhum resultado encontrado, vai retornar o input e vai colocar
+
+301
+00:14:24,441 --> 00:14:26,500
+o objeto erro. Lembra o objeto erro que a gente definiu aqui,
+
+302
+00:14:26,600 --> 00:14:29,180
+ó. Todos esses objetos são opcionais, né? A gente só colocou o objeto erro
+
+303
+00:14:29,181 --> 00:14:31,260
+aqui, ou seja, a gente pode validar que se existe erro no resultado,
+
+304
+00:14:31,280 --> 00:14:33,940
+no parâmetro anterior a gente ignora o próximo. Beleza,
+
+305
+00:14:34,080 --> 00:14:36,600
+então se não retornou valor nenhum ele já vai pular pra frente,
+
+306
+00:14:37,040 --> 00:14:39,780
+perfeito. Então o que a gente pode fazer? Eu vou querer pegar o top
+
+307
+00:14:39,781 --> 00:14:42,640
+score né a gente pode perceber que ele é array né, array de arrays
+
+308
+00:14:43,000 --> 00:14:46,560
+então eu vou falar o seguinte top score vai ser o vector results na
+
+309
+00:14:46,561 --> 00:14:49,640
+posição E como a gente sempre sabe que vai trazer mais dado,
+
+310
+00:14:49,700 --> 00:14:51,760
+eu vou colocar esse ponto de exclamação que é do TypeScript, né?
+
+311
+00:14:51,920 --> 00:14:53,960
+Pra falar, cara, eu tenho certeza que esse dado tem valor,
+
+312
+00:14:54,120 --> 00:14:56,180
+então ele não dá problema de variação pra gente.
+
+313
+00:14:56,720 --> 00:15:00,820
+Então, vou colocar aqui e vou falar, olha, foram encontrados tantos documentos e o
+
+314
+00:15:00,821 --> 00:15:04,040
+melhor score foi este valor, então ele vai trazer mais fazer este valor pra
+
+315
+00:15:04,041 --> 00:15:05,800
+gente também. Então eu posso até tirar esse console logo, vamos ver como que
+
+316
+00:15:05,801 --> 00:15:07,820
+ele vai retornar. Ó, tananã, então ele encontrou 3 resultados,
+
+317
+00:15:07,900 --> 00:15:10,160
+o melhor score foi de 82%. Pô,
+
+318
+00:15:10,180 --> 00:15:12,300
+é que mais 82% não é 100%, né? Por quê? Porque, pô,
+
+319
+00:15:12,340 --> 00:15:14,940
+a gente não tem tanto dado relevante ainda, né? A gente tem pouca informação
+
+320
+00:15:14,941 --> 00:15:17,640
+dentro do nosso banco de dados, né? O ideal seria a gente alimentar com
+
+321
+00:15:17,641 --> 00:15:19,920
+todas as aulas possíveis e ele, entender diferentes,
+
+322
+00:15:20,020 --> 00:15:22,420
+ou de repente dividir em pedaços menores os nossos chunks,
+
+323
+00:15:22,700 --> 00:15:24,740
+mas tudo bem, pra gente agora vai funcionar pra essa aula,
+
+324
+00:15:24,860 --> 00:15:27,780
+mas claro que existem várias e várias técnicas. Bom, eu vou fazer o seguinte,
+
+325
+00:15:27,960 --> 00:15:30,160
+eu vou falar pra ele, vou fazer pequeno cálculo aqui,
+
+326
+00:15:30,460 --> 00:15:32,780
+pra ele calcular só quem tiver o score mais de 50%,
+
+327
+00:15:32,781 --> 00:15:34,840
+certo? E ele retornar somente o do comando.
+
+328
+00:15:35,840 --> 00:15:38,120
+para formatar mais ou menos como a gente quer para o nosso prompt.
+
+329
+00:15:38,340 --> 00:15:41,680
+Então ele vai tornar o nosso contexto, o contexto vai ser secontexts e o
+
+330
+00:15:41,681 --> 00:15:44,180
+topscore, pra gente usar depois. Ou seja,
+
+331
+00:15:44,280 --> 00:15:46,820
+ele encontrou os documentos, ele vai trazer só aqueles 3 documentos,
+
+332
+00:15:47,100 --> 00:15:49,940
+vai filtrar só quem o documento tiver com mais de 50% de confiabilidade,
+
+333
+00:15:50,020 --> 00:15:51,960
+se por algum motivo tiver Se tiver qualquer confiência mais baixa que isso, a
+
+334
+00:15:51,961 --> 00:15:54,540
+gente vai simplesmente ignorar e aí passa pro próximo passo.
+
+335
+00:15:54,840 --> 00:15:57,380
+Qual que é o próximo passo? Pô, gerou lá, retornou os dados,
+
+336
+00:15:57,520 --> 00:15:59,800
+aí ele gera a resposta em cima desses documentos. E aí é a hora
+
+337
+00:15:59,801 --> 00:16:02,880
+da gente bater realmente na AI. Então vê se tá tudo funcionando,
+
+338
+00:16:03,160 --> 00:16:05,640
+ele trouxe lá e aí ele vai dividindo. A forma que a gente fez,
+
+339
+00:16:05,980 --> 00:16:09,200
+ele vai quebrando em vários, documentos diferentes, falando qual que é o contexto pra
+
+340
+00:16:09,201 --> 00:16:12,500
+gente. Aí como eu falei, como a gente passou o objeto erro aqui ó,
+
+341
+00:16:12,780 --> 00:16:14,900
+então se esse objeto erro existir, a gente já sai fora né, então ó,
+
+342
+00:16:15,180 --> 00:16:17,320
+se o input.error tiver valor,
+
+343
+00:16:17,500 --> 00:16:19,580
+mano, a gente retorna o input, que é o objeto inteiro. Fala, cara,
+
+344
+00:16:19,620 --> 00:16:21,660
+tem erro aí, eu não vou processar nada, simplesmente ignora.
+
+345
+00:16:21,980 --> 00:16:24,740
+Se não, a gente vai começar a a gente a gerar a resposta com
+
+346
+00:16:24,741 --> 00:16:27,240
+o AI, e a gente vai gerar a resposta do AI baseada no nosso
+
+347
+00:16:27,241 --> 00:16:29,480
+Answer Template aqui, então lembra,
+
+348
+00:16:29,720 --> 00:16:32,520
+a gente tem aqui o contexto, então repara, contexto recuperado do documento,
+
+349
+00:16:32,580 --> 00:16:34,820
+a gente vai dar Replace nesse contexto aqui, passando o valor para ele,
+
+350
+00:16:34,880 --> 00:16:37,540
+a gente vai passar a questão e vai passar as instruções para ele,
+
+351
+00:16:37,700 --> 00:16:40,200
+que é o nosso Answer Prompt para ele. Perfeito? Então a gente está fazendo
+
+352
+00:16:40,201 --> 00:16:43,860
+uma mistura de AnswerPrompt com também texto final para a gente poder retornar.
+
+353
+00:16:44,280 --> 00:16:47,280
+Belezura! Que mais? Então agora a gente vai pegar o ResponsePrompt,
+
+354
+00:16:47,520 --> 00:16:49,700
+vai ser igual ao nosso chat, prompt,
+
+355
+00:16:49,960 --> 00:16:53,260
+template, prompt, template. Eu vou passar o params,
+
+356
+00:16:54,060 --> 00:16:57,260
+template, prompt. e aí é bom que a gente consegue executar ele como objeto,
+
+357
+00:16:57,420 --> 00:17:00,420
+a gente consegue mandar informações para ele como objeto eu vou pegar response chain,
+
+358
+00:17:00,560 --> 00:17:03,080
+então é como se eu estivesse criando novo pipeline já te explico o que
+
+359
+00:17:03,081 --> 00:17:07,060
+que é isso vai ser igual ao nosso response prompt.pipe.
+
+360
+00:17:08,220 --> 00:17:10,480
+aí eu passo o valor dele para o params,
+
+361
+00:17:10,660 --> 00:17:12,800
+nlpModule, então vai partir do mesmo princípio,
+
+362
+00:17:12,860 --> 00:17:18,520
+eu já te explico e no final a gente converte ele para new StringOutputParser
+
+363
+00:17:18,521 --> 00:17:20,960
+então qual que é o plano? essa função aqui eu só estou preparando ela
+
+364
+00:17:20,961 --> 00:17:23,380
+para ser executada então eu vou falar o seguinte eu vou chamar esse cara,
+
+365
+00:17:23,580 --> 00:17:26,160
+eu vou mandar o objeto que vai ser executado para dentro do, do template,
+
+366
+00:17:26,620 --> 00:17:28,760
+e aí depois que ele executar o template, ele vai mandar para o modelo
+
+367
+00:17:28,761 --> 00:17:31,280
+de AI, a AI vai tentar responder, vai processar no Open Router,
+
+368
+00:17:31,540 --> 00:17:34,260
+quando ela responder, ela vai traduzir isso para uma String para mim.
+
+369
+00:17:34,760 --> 00:17:40,240
+Então, o que a gente fala aqui? CachedRawResponse vai ser igual ao hResponseChain.invoke.
+
+370
+00:17:40,260 --> 00:17:42,880
+Lembra que a gente tinha feito invoke embaixo? Só que agora o invoke a
+
+371
+00:17:42,881 --> 00:17:46,740
+gente vai usar os nomes de variáveis exatamente igual ao template que a gente
+
+372
+00:17:46,741 --> 00:17:48,860
+está usando aqui. Por isso que a gente deu uma mistura do JSON prompt
+
+373
+00:17:48,861 --> 00:17:51,480
+com os valores que a gente queria, beleza? Mas por isso que a gente
+
+374
+00:17:51,481 --> 00:17:53,680
+tem tudo certinho aqui. Beleza, invoke,
+
+375
+00:17:53,681 --> 00:17:56,180
+o que a gente vai usar dentro desse invoke? A gente vai passar aqui,
+
+376
+00:17:56,200 --> 00:17:59,300
+cada uma das propriedades que a gente criou lá no json prompt.
+
+377
+00:17:59,740 --> 00:18:02,720
+Então, eu vou simplesmente copiar e colar todo o nosso json que a gente
+
+378
+00:18:02,721 --> 00:18:05,540
+criou. Então, no nosso caso, né, ficou até meio redundante,
+
+379
+00:18:05,600 --> 00:18:07,540
+né, porque a gente criou json prompt e a gente tá traduzindo ele pra
+
+380
+00:18:07,541 --> 00:18:09,900
+texto, mas é porque o LengChain, por baixo dos panos, ele tá fazendo monte
+
+381
+00:18:09,901 --> 00:18:12,900
+de comparações, divisões do texto pra gente que facilita muito. Mas o JSONPrompt faz
+
+382
+00:18:12,901 --> 00:18:15,220
+ainda muito sentido quando a gente tá usando API diretamente,
+
+383
+00:18:15,380 --> 00:18:17,520
+sem qualquer biblioteca, como o LinkedIn que a gente já tá usando.
+
+384
+00:18:17,920 --> 00:18:19,840
+Beleza, cara! O que mais que a gente vai ter, mano? Mano, a gente
+
+385
+00:18:19,841 --> 00:18:22,760
+vai mandar o contexto e as instruções pra dentro dele também.
+
+386
+00:18:23,120 --> 00:18:25,220
+Então, repara, cada uma das instruções que a gente recebeu,
+
+387
+00:18:25,221 --> 00:18:27,780
+Então, as instruções, Quais são as instruções, mano? Ó, instruções,
+
+388
+00:18:27,800 --> 00:18:31,040
+são cada uma dessas aqui, então para cada uma dessas instruções eu tô colocando
+
+389
+00:18:31,041 --> 00:18:34,260
+o número 0, 1, 2, 3 é isso que eu tô fazendo nesse mapeamento
+
+390
+00:18:34,261 --> 00:18:37,380
+aqui, então eu tô falando, simplesmente fazendo uns bullet points então primeiro,
+
+391
+00:18:37,560 --> 00:18:41,540
+faça isso, segundo, faça aquilo e assim por diante depois eu passo a questão
+
+392
+00:18:41,541 --> 00:18:44,800
+e passo o contexto que voltou de dentro dos documentos,
+
+393
+00:18:44,880 --> 00:18:47,620
+do que a gente achou no Neo4j que pode ter a ver ou não
+
+394
+00:18:47,621 --> 00:18:49,780
+com a resposta do cliente.
+
+395
+00:18:49,840 --> 00:18:52,320
+Então eu vou falar o seguinte cara, eu vou simplesmente dar console.log,
+
+396
+00:18:52,440 --> 00:18:55,620
+nesse momento ele vai bater lá no nosso Open Router né,
+
+397
+00:18:55,720 --> 00:18:58,160
+então ó, adicionou todo mundo gerando respostas com o AI,
+
+398
+00:18:58,460 --> 00:19:01,260
+melhor score 82 e tal. 3, né? E vamos ver como que ele vai
+
+399
+00:19:01,261 --> 00:19:03,560
+retornar. Perfeito! Então, ó, aparentemente ele conseguiu retornar,
+
+400
+00:19:03,580 --> 00:19:05,620
+hein, cara? Ele trouxe toda, O que que ele trouxe, né,
+
+401
+00:19:05,640 --> 00:19:08,060
+cara? Ó, tá, tá, tá,
+
+402
+00:19:08,061 --> 00:19:11,460
+Gerando respostas. Olá, vamos entender o que são tensores e como ser representados no
+
+403
+00:19:11,461 --> 00:19:13,720
+TensorFlow. Tá, no mundo de TensorFlow, tá, tá, tá, tá,
+
+404
+00:19:13,721 --> 00:19:16,320
+Aí, repara, ele tá explicando o que que é no mundo do TensorFlow. só
+
+405
+00:19:16,321 --> 00:19:18,460
+que ele está usando o nosso exemplo do pdf,
+
+406
+00:19:18,840 --> 00:19:23,360
+repara então, que deu certo a nossa similaridade então ele está mandando
+
+407
+00:19:23,361 --> 00:19:26,400
+informações do nosso documento, mas a base de conhecimento ele está olhando para o
+
+408
+00:19:26,401 --> 00:19:29,760
+nosso documento e tentando explicar melhor o que tem lá então já funcionou legal
+
+409
+00:19:29,761 --> 00:19:32,840
+né cara, já funcionou, vamos só retornar de de forma decente isso aqui.
+
+410
+00:19:33,220 --> 00:19:35,980
+Então, eu vou retornar somente o input e eu vou retornar então com o
+
+411
+00:19:35,981 --> 00:19:38,500
+answer, que vai ser o nosso raw response.
+
+412
+00:19:38,920 --> 00:19:41,020
+E aí posso matar este console log. Agora tem que tomar cuidado, né?
+
+413
+00:19:41,200 --> 00:19:42,800
+Todo control C que eu der, ele vai bater no open router e vai
+
+414
+00:19:42,801 --> 00:19:45,160
+executar o nosso projeto. Beleza, então o que aconteceu?
+
+415
+00:19:45,360 --> 00:19:47,460
+Ele bateu no Neo4j, gerou os embeddings,
+
+416
+00:19:47,480 --> 00:19:49,840
+né? viu aí o que tinha aparecido com as perguntas,
+
+417
+00:19:50,060 --> 00:19:54,840
+o que era similar, executou e ele vai executar a AI com este contexto
+
+418
+00:19:54,841 --> 00:19:57,540
+e dessa AI ele invoca e gera a resposta aqui no Answer pra gente.
+
+419
+00:19:57,640 --> 00:20:00,880
+Então se eu salvar, a gente só vai ver esse Answer final pra gente.
+
+420
+00:20:01,020 --> 00:20:03,080
+Vamos ver se ele retorna. Olha lá, só vai ter o objeto Answer aqui
+
+421
+00:20:03,081 --> 00:20:07,220
+pra gente. e topscore, ele retornou todo o texto para a gente e daqui
+
+422
+00:20:07,221 --> 00:20:09,540
+a pouco a gente vai usar ele também. Beleza, cara? Só isso?
+
+423
+00:20:09,660 --> 00:20:12,200
+Só isso. Eu vou deixar uns debug.log aqui bonitinho para ficar mais bonito para
+
+424
+00:20:12,201 --> 00:20:14,960
+a gente retornar e vou dar return e resume. Então ele vai colocar a
+
+425
+00:20:14,961 --> 00:20:18,220
+pergunta, a resposta, se teve erro ou não e aí ele simplesmente retorna.
+
+426
+00:20:18,300 --> 00:20:20,360
+E aí a gente volta lá para nossa índice. E aí, meio que,
+
+427
+00:20:20,820 --> 00:20:22,940
+em teoria, já quase acabamos tudo, né, cara? Então,
+
+428
+00:20:22,980 --> 00:20:26,460
+já temos as perguntas, já temos a AI, os console.log Posso deixar essas perguntas
+
+429
+00:20:26,461 --> 00:20:29,040
+agora aqui, bonitona, pra gente E o que eu quero fazer agora,
+
+430
+00:20:29,120 --> 00:20:32,540
+cara? Agora, eu quero comparar se esse resultado,
+
+431
+00:20:32,541 --> 00:20:34,700
+Então, se esse resultado não tiver erro, né, cara? Então,
+
+432
+00:20:34,760 --> 00:20:36,940
+se não tiver erro, Na verdade, se tiver erro, o que eu quero fazer?
+
+433
+00:20:37,780 --> 00:20:41,660
+Console.log, eu vou colocar o log com iconezinho e vou dar continue.
+
+434
+00:20:42,000 --> 00:20:45,020
+Se não, aí a gente dá só logzão na própria resposta,
+
+435
+00:20:45,200 --> 00:20:47,900
+que já tá ali, se a gente quiser. E eu também quero salvar ele
+
+436
+00:20:47,901 --> 00:20:50,260
+em arquivo, né cara? Então, pra gente salvar em arquivo, eu vou usar o
+
+437
+00:20:50,261 --> 00:20:52,800
+próprio Node.js interno. esse display aqui nem vai precisar mais,
+
+438
+00:20:53,020 --> 00:20:55,800
+então vou usar o próprio Node aqui para ele escrever arquivo dentro de uma
+
+439
+00:20:55,801 --> 00:20:57,960
+pasta para a gente e aí a gente salva né, aí ele não perde
+
+440
+00:20:57,961 --> 00:21:00,380
+né, porque já tá gastando token, tá gastando, não tá gastando, tão pagando né,
+
+441
+00:21:00,460 --> 00:21:02,840
+mas a gente tá gastando o processamento deles pra fazer isso, então eu vou
+
+442
+00:21:02,841 --> 00:21:05,140
+sempre salvar no arquivo aí pra poder analisar depois, pra ver se a formatação
+
+443
+00:21:05,141 --> 00:21:08,740
+tá bonitinha e tudo mais então eu vou impedir que se não for,
+
+444
+00:21:08,900 --> 00:21:10,960
+se essa pergunta deu erro,
+
+445
+00:21:11,060 --> 00:21:13,220
+eu vou para a próxima, se não eu salvo ela no arquivo então vai
+
+446
+00:21:13,221 --> 00:21:17,020
+ser o await mkdir, eu vou dar config.output,
+
+447
+00:21:17,060 --> 00:21:19,160
+acho que eu não criei esse output ainda vamos criar uma pastinha lá,
+
+448
+00:21:19,460 --> 00:21:22,220
+então vai ser no config aqui, eu vou criar logo depois do tempo de
+
+449
+00:21:22,221 --> 00:21:26,460
+teste para a gente salvar uma pasta de respostas e arquivo resposta número 1.markdown,
+
+450
+00:21:26,500 --> 00:21:29,020
+por exemplo. Então salvei aí, e eu vou falar o que?
+
+451
+00:21:29,120 --> 00:21:31,480
+output.answersfolder.
+
+452
+00:21:31,600 --> 00:21:34,180
+E eu vou passar recursive como truque. Se ele não existir,
+
+453
+00:21:34,320 --> 00:21:37,640
+ele cria, e se existir, ele simplesmente ignora. Então eu vou criar aqui countFileName,
+
+454
+00:21:37,880 --> 00:21:43,320
+vai ser igual a, Então a gente coloca lá, vai ser o nosso config.output.filename,
+
+455
+00:21:43,480 --> 00:21:45,660
+na verdade é folder né, answers folder,
+
+456
+00:21:46,160 --> 00:21:48,180
+barra, aí a gente coloca o filename,
+
+457
+00:21:48,920 --> 00:21:52,360
+não, não vai dar sim, config.output.filename,
+
+458
+00:21:52,680 --> 00:21:54,680
+aí eu coloco o tracinho, a gente pega o index, que é A gente
+
+459
+00:21:54,681 --> 00:21:56,740
+já está ali no nosso, na verdade a gente fez for off né,
+
+460
+00:21:56,980 --> 00:22:00,560
+então a gente vai mudar isso aqui para const index in,
+
+461
+00:22:00,700 --> 00:22:03,140
+ops, in, aí const question,
+
+462
+00:22:03,220 --> 00:22:05,500
+vai ser o questions na index,
+
+463
+00:22:06,140 --> 00:22:09,400
+pra que a gente pegue o número dele ali pra gente né aqui está
+
+464
+00:22:09,401 --> 00:22:14,000
+reclamando, string eu tenho que colocar o exclamação também para explicar
+
+465
+00:22:14,001 --> 00:22:16,160
+para ele que nunca vai estar undefined isso aí.
+
+466
+00:22:16,360 --> 00:22:20,280
+Beleza? Bom, colocamos então o índice e aí é só nomear a extensão.
+
+467
+00:22:20,520 --> 00:22:23,460
+Eu vou colocar também DateTime aqui só para a gente começar a recriar,
+
+468
+00:22:23,580 --> 00:22:27,500
+de repente, para ele não substituir. .md e depois a gente sim coloca Então
+
+469
+00:22:27,501 --> 00:22:30,180
+a gente passa o filename e passa o conteúdo,
+
+470
+00:22:30,240 --> 00:22:32,300
+então vai ser o resultado.answer e eu acho que a gente faz a mesma
+
+471
+00:22:32,301 --> 00:22:35,420
+coisa com o exclamação, então vou até quebrar a linha aqui pra você ver
+
+472
+00:22:35,421 --> 00:22:37,960
+a diferença né, então tá colocando na pastinha que a gente falou que é
+
+473
+00:22:37,961 --> 00:22:40,120
+barra respostas vai ser a resposta, traço,
+
+474
+00:22:40,240 --> 00:22:44,840
+sei lá, 0, traço 1, traço decimal e o nosso md só isso só
+
+475
+00:22:44,841 --> 00:22:48,540
+isso salva agora vamos deixar ele rodar e vamos ver se ele vai gerar
+
+476
+00:22:48,541 --> 00:22:51,700
+a nossa pastinha aí ao final tem que gerar no nosso diretório não tá
+
+477
+00:22:51,701 --> 00:22:54,540
+gerando a resposta com e aí gerou a resposta com e aí gerou a
+
+478
+00:22:54,541 --> 00:22:57,140
+respostas aqui a gente pode ver ele bonitinho então eu vou visualizar aqui no
+
+479
+00:22:57,141 --> 00:22:59,480
+próprio visual studio code né Vamos ver como que a gente vê,
+
+480
+00:22:59,540 --> 00:23:01,920
+acho que se eu dar CTRL SHIFT V né, opa, CTRL SHIFT V,
+
+481
+00:23:02,060 --> 00:23:05,040
+não, vamos ver se dá pra visualizar ele com tudo aqui.
+
+482
+00:23:05,460 --> 00:23:08,120
+A gente não falou formatação né, a gente simplesmente, eu dei prompt bem genérico
+
+483
+00:23:08,121 --> 00:23:10,220
+pra ele pra gente também não ter muito problema. Mas olha lá, vamos entender
+
+484
+00:23:10,221 --> 00:23:12,460
+o que são tensores, o mundo do TensorFlow,
+
+485
+00:23:12,840 --> 00:23:16,080
+tal, tal, tal, exemplo prático. A Lara trouxe o nosso exemplo de código,
+
+486
+00:23:16,140 --> 00:23:18,780
+ficou bonitinho, idade 30 é a idade que eu passei mesmo,
+
+487
+00:23:19,080 --> 00:23:21,660
+tivermos 3, aparentemente está ok. Vou fazer o seguinte,
+
+488
+00:23:22,320 --> 00:23:24,920
+para dificultar pouco mais, eu vou descomentar as outras perguntas,
+
+489
+00:23:25,140 --> 00:23:28,160
+porque ele vai gerar arquivo para cada pergunta. Eu vou comentar essa de cima,
+
+490
+00:23:28,240 --> 00:23:30,440
+porque senão ele vai gerar de novo, então ele vai, gera de cada só
+
+491
+00:23:30,441 --> 00:23:33,160
+que vai ter mais zero, né? Mas beleza. Então, salvei e ele vai gerar
+
+492
+00:23:33,161 --> 00:23:35,660
+pra cada uma dessas perguntas agora, né? Ele vai bater no open router pra
+
+493
+00:23:35,661 --> 00:23:38,400
+cada uma delas vai tentar responder em cima do PDF da aula,
+
+494
+00:23:38,401 --> 00:23:41,640
+né? Lembrando que eu não nem preparei esse PDF, né? Eu simplesmente peguei o
+
+495
+00:23:41,641 --> 00:23:44,380
+doc aqui do meu script, salvei como PDF e tô usando nele.
+
+496
+00:23:44,420 --> 00:23:46,320
+Então, você pode pensar aqui numa base de dados mesmo. no dia-a-dia que você
+
+497
+00:23:46,321 --> 00:23:49,060
+estiver trabalhando, cara, esse negócio é ouro né, pode ter documento legal mesmo,
+
+498
+00:23:49,140 --> 00:23:51,840
+indexar bem no banco de dados, dá pra fazer estrago com isso aqui.
+
+499
+00:23:52,100 --> 00:23:53,920
+Ah lá ó, tá perguntando o que significa, o que que é hot encode?
+
+500
+00:23:53,960 --> 00:23:56,780
+Hot encode é a última né, beleza. Processamento concluído hein,
+
+501
+00:23:56,920 --> 00:23:58,800
+eu vou até parar isso aqui pra evitar que eu dê controle seu sem
+
+502
+00:23:58,801 --> 00:24:01,600
+querer. E vamos ver lá, então, resposta 0, o que são pensores?
+
+503
+00:24:01,620 --> 00:24:04,040
+e como eles são representados, eu acho que é aquela primeira. Pergunta sobre como
+
+504
+00:24:04,041 --> 00:24:06,120
+converter objetos JavaScript em tensores no TensorFlow.js.
+
+505
+00:24:06,500 --> 00:24:09,120
+Tá, tá, tá. Pode utilizá-lo para converter uma tabela.
+
+506
+00:24:09,380 --> 00:24:12,300
+É, tá falando sobre tensor, tf.tensor.
+
+507
+00:24:12,680 --> 00:24:14,840
+Tá, tá, tá. É, eu acho que a pergunta ficou muito vaga, talvez,
+
+508
+00:24:14,960 --> 00:24:17,300
+né? Mas ele respondeu, né? Ele tá pegando o dado, basicamente.
+
+509
+00:24:18,060 --> 00:24:20,880
+direto aqui e transformando num tensor com tf.tensor beleza,
+
+510
+00:24:21,040 --> 00:24:23,640
+não respondeu muito, mas respondeu pelo que entendi do contexto, a normalização de dados
+
+511
+00:24:23,641 --> 00:24:26,160
+é passo importante que fazemos ao preparar dados para algoritmos de machine learning então
+
+512
+00:24:26,161 --> 00:24:28,260
+acho que, o que que é a normalização, né? então, enfim,
+
+513
+00:24:28,740 --> 00:24:31,020
+vamos ver se tem mais alguma mais interessante uma rede neural, acho que o
+
+514
+00:24:31,021 --> 00:24:34,360
+que que é uma rede neural? conjunto de operações matemáticas uma tabela,
+
+515
+00:24:34,440 --> 00:24:36,820
+texto também, bom, aí fica a sua avaliação,
+
+516
+00:24:37,260 --> 00:24:39,380
+se a geração, se a resposta dele tá boa ou não,
+
+517
+00:24:39,440 --> 00:24:42,860
+né cara. Treinar uma rede neural, processo de ensinar a identificar padrões de dados,
+
+518
+00:24:43,160 --> 00:24:46,060
+sim, tinha isso no script, achei que foi legal, ensinando de novo com exemplos
+
+519
+00:24:46,061 --> 00:24:48,400
+que eu vi no pdf, e tem bastante coisa,
+
+520
+00:24:48,480 --> 00:24:50,520
+repara que tá gerando no máximo 4 coisas. parágrafos porque acho que não pode
+
+521
+00:24:50,521 --> 00:24:54,020
+pedir para limitar né hot encoding, no hot encoding ele falou que ele não
+
+522
+00:24:54,021 --> 00:24:56,140
+sabe, não tem informações disponíveis,
+
+523
+00:24:56,260 --> 00:24:59,720
+não menciona o hot code, então o que pode ter acontecido né no Neo4j
+
+524
+00:24:59,721 --> 00:25:03,240
+a gente pegou lá, de repente a gente filtrou a quantidade da similaridade,
+
+525
+00:25:03,560 --> 00:25:05,820
+ele pegou uma palavra e outra, levou pro parágrafo mas Mas na hora que
+
+526
+00:25:05,821 --> 00:25:07,500
+a AI foi bater com a pergunta, a AI falou Cara, isso aqui não
+
+527
+00:25:07,501 --> 00:25:10,420
+tem nada a ver, eu acho que não tem muito contexto E isso acontece,
+
+528
+00:25:10,520 --> 00:25:13,160
+né, porque a gente tá mandando parágrafo inteiro, né Nos exemplos e projetos que
+
+529
+00:25:13,161 --> 00:25:15,840
+eu fiz, eu gosto de fazer por parágrafo, né E aí traz só o
+
+530
+00:25:15,841 --> 00:25:19,240
+parágrafo daquela linha Ou de repente a gente roda uma etapa pra fazer resumo
+
+531
+00:25:19,241 --> 00:25:21,260
+do texto, né Então eu tenho esse PDF inteiro de repente a gente pode
+
+532
+00:25:21,261 --> 00:25:25,060
+fazer resumo mais compilado pra que traga a informação completa em só parágrafo e
+
+533
+00:25:25,061 --> 00:25:26,780
+não em monte de parágrafo, monte de texto que a AI tem que se
+
+534
+00:25:26,781 --> 00:25:30,060
+virar pra poder trabalhar. Mas tá aí a sua primeira reggae usando Language Engine
+
+535
+00:25:30,061 --> 00:25:34,900
+JS usando Neo4j, usando AI de forma gratuita pra ensinar ou pra fazer perguntas
+
+536
+00:25:34,901 --> 00:25:37,440
+a partir de arquivos PDF. tem que, na segunda-feira,
+
+537
+00:25:37,480 --> 00:25:39,240
+você já pode chegar no chefe e falar, olha, já sei fazer uma reg,
+
+538
+00:25:39,400 --> 00:25:42,080
+já entendi, já posso ler planilhas, já posso ler bancos de dados,
+
+539
+00:25:42,200 --> 00:25:45,140
+porque eu já entendi o conceito. É indexar os dados dentro do banco de
+
+540
+00:25:45,141 --> 00:25:47,740
+dados de vetor, verificar as palavras que a pessoa perguntou,
+
+541
+00:25:47,800 --> 00:25:51,020
+né, cara, fazer uma indexação e perguntar pela similaridade do que a pessoa perguntou
+
+542
+00:25:51,021 --> 00:25:53,320
+e, claro, usar a AI pra trazer o melhor. melhor resultado possível.
+
+543
+00:25:53,640 --> 00:25:56,020
+Bom, eu vou te mostrar milhão de exemplos ainda do como você pode melhorar,
+
+544
+00:25:56,060 --> 00:25:59,580
+mas essa aqui foi uma introdução para todo o nosso curso aqui da pós.
+
+545
+00:26:00,140 --> 00:26:03,620
+Fica de lição de casa para você olhar esse prompt e tentar melhorar,
+
+546
+00:26:03,680 --> 00:26:06,200
+né cara? Melhora os prompts, melhora as respostas, troca o contexto,
+
+547
+00:26:06,320 --> 00:26:09,580
+pô, tá mandando pdf, manda uma planilha, pô, faz perguntas. sobre dados contábeis,
+
+548
+00:26:09,780 --> 00:26:13,240
+manda site, manda uma imagem, se vira, mano. Tenta mexer o máximo possível com
+
+549
+00:26:13,241 --> 00:26:15,820
+os modelos do OpenRouter, que tem monte de opções que você pode usar e
+
+550
+00:26:15,821 --> 00:26:17,980
+é só trocar o nosso modelo, né? Se a gente olhar o nosso código
+
+551
+00:26:17,981 --> 00:26:20,740
+fonte aqui, por exemplo, ó, a gente poderia vir aqui no nosso .env,
+
+552
+00:26:20,880 --> 00:26:22,700
+vai que você gostou de outro modelo que tá lá que é gratuito também,
+
+553
+00:26:22,800 --> 00:26:25,000
+é só trocar aqui e tudo vai continuar. vai continuar funcionando normalmente.
+
+554
+00:26:25,360 --> 00:26:27,720
+Então faz essa prova que vai valer muito a pena. Perfeito,
+
+555
+00:26:27,980 --> 00:26:30,720
+por hoje é só. Eu sou Erick Wendel, espero que esse vídeo tenha superado
+
+556
+00:26:30,721 --> 00:26:32,920
+as suas expectativas. Eu vou ficando por aqui e até a próxima aula.

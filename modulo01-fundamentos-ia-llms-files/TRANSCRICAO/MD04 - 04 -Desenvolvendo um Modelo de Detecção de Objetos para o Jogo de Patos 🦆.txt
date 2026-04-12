@@ -1,0 +1,739 @@
+1
+00:00:05,520 --> 00:00:07,680
+Agora chegou a última parte da parada.
+
+2
+00:00:07,800 --> 00:00:10,780
+Você já transformou pra tensores, já tá rodando ali os resultados do modelo.
+
+3
+00:00:10,880 --> 00:00:13,200
+Agora o que a gente precisa fazer é transformar esses dados do modelo em
+
+4
+00:00:13,201 --> 00:00:15,980
+dados de coordenadas da tela e saber que tipo de classe que ele identificou.
+
+5
+00:00:16,000 --> 00:00:19,060
+E aí, bora ver? Perfeito! Então a gente já deixado um debugger perdidão aqui.
+
+6
+00:00:19,300 --> 00:00:21,820
+Eu vou fazer o seguinte, eu vou chamar uma função que vai ser o
+
+7
+00:00:21,821 --> 00:00:25,240
+processPrediction e eu vou chamar, vou passar o nosso inferenceResults,
+
+8
+00:00:25,400 --> 00:00:27,780
+vou passar o nosso width e o height e é isso por enquanto.
+
+9
+00:00:27,980 --> 00:00:30,540
+Beleza? Daqui a pouco a gente valida essas funções aí também.
+
+10
+00:00:30,720 --> 00:00:33,200
+Bom, primeira coisa que eu quero mostrar pra vocês é que essa função vai
+
+11
+00:00:33,201 --> 00:00:36,460
+ser uma função geradora. O isso quer dizer? Lembra que esse modelo aí pode
+
+12
+00:00:36,461 --> 00:00:38,600
+retornar mais de um item que ele identificou por vez? Então,
+
+13
+00:00:38,680 --> 00:00:41,160
+pra cada um dele, essa função vai retornar uma vez, vai disparar na tela,
+
+14
+00:00:41,340 --> 00:00:44,100
+depois vai disparando as outras, pra gente evitar acumular dados em memória e perder
+
+15
+00:00:44,101 --> 00:00:46,620
+o timing de acertar os patos. Então, a gente vai chamar ele de Process
+
+16
+00:00:46,621 --> 00:00:49,140
+Prediction. Lembra que, O nosso input ali,
+
+17
+00:00:49,260 --> 00:00:51,600
+que a gente está passando, esse inferenceResult, tem o que? Ele tem boxes,
+
+18
+00:00:51,900 --> 00:00:55,900
+scores e classes. E a gente precisa também do nosso width e o height.
+
+19
+00:00:56,720 --> 00:00:59,320
+Beleza! Então, lembra que esses caras aqui, eles sempre retornam aí,
+
+20
+00:00:59,360 --> 00:01:01,780
+igual a gente já visse nos exames anteriores, sempre uma lista pra todos.
+
+21
+00:01:01,860 --> 00:01:03,980
+Então, a gente vai falar o seguinte, cara, o índice zero do box,
+
+22
+00:01:04,000 --> 00:01:07,440
+é relacionado a índice zero do Scores, que é relacionado ao índice de classes.
+
+23
+00:01:07,660 --> 00:01:09,280
+Então, como que a gente vai fazer? A gente vai navegar neles e vamos
+
+24
+00:01:09,281 --> 00:01:11,460
+usar o mesmo índice para todos. Vamos ver como isso vai funcionar. Então, for
+
+25
+00:01:11,461 --> 00:01:16,080
+let índice 0, índice for menor que o Scores.length e
+
+26
+00:01:16,081 --> 00:01:18,260
+o índice mais mais. Então, agora,
+
+27
+00:01:18,380 --> 00:01:20,660
+a gente já pode, por exemplo, vamos dar uma olhada no os labels que
+
+28
+00:01:20,661 --> 00:01:22,940
+ele já está encontrando. Então, sei lá, vou colocar aqui const label, vamos dar
+
+29
+00:01:22,941 --> 00:01:25,960
+um console.log vai ser então o nosso labels,
+
+30
+00:01:26,040 --> 00:01:27,860
+que é objeto que a gente já tinha lá em cima. Na posição aqui,
+
+31
+00:01:27,980 --> 00:01:30,460
+ó, classes, então vamos pegar esse classes. Na posição index,
+
+32
+00:01:30,540 --> 00:01:33,100
+né, aí a gente consegue saber. Então, vou colocar aqui só um logzinho e
+
+33
+00:01:33,101 --> 00:01:35,340
+vamos ver o que retorna disso tudo, né. Vou dar um ctrl s, vou
+
+34
+00:01:35,341 --> 00:01:37,600
+atualizar lá. e vamos ver o que ele vai retornando aqui no nosso console.
+
+35
+00:01:37,740 --> 00:01:39,840
+Ó, aparentemente não retornou nada, né? É que, na verdade, como a gente tá
+
+36
+00:01:39,841 --> 00:01:42,380
+usando esse asterisco, a gente precisa utilizar esse dado,
+
+37
+00:01:42,420 --> 00:01:44,440
+né? Então, o que a gente pode fazer? Só por fim de teste. Dá
+
+38
+00:01:44,441 --> 00:01:46,860
+um yield nele. Yield. E aí, aqui no nosso,
+
+39
+00:01:46,960 --> 00:01:49,240
+ó, a gente vai fazer o seguinte. A gente vai rodar um for, ou
+
+40
+00:01:49,241 --> 00:01:51,460
+seja, pra cada item, né? Então abre e fecha lá.
+
+41
+00:01:51,620 --> 00:01:53,980
+Cada item, em que essa função retornar a gente vai processar ela individualmente então
+
+42
+00:01:53,981 --> 00:01:57,240
+eu vou chamar de prediction e a gente passa o off então só fecha
+
+43
+00:01:57,241 --> 00:02:00,540
+chaves lá e assim a gente pega cada item individual então ó vou passar
+
+44
+00:02:00,541 --> 00:02:03,200
+aqui prediction, vamos ver agora se muda os resultados então ó,
+
+45
+00:02:03,320 --> 00:02:06,200
+ó prediction de undefined em várias vezes calma ai,
+
+46
+00:02:06,280 --> 00:02:08,640
+vamos fazer um esquema melhor aqui vamos fazer o seguinte Gente, vamos falar pra
+
+47
+00:02:08,641 --> 00:02:11,140
+ele retornar? Se ele tiver certeza do dado que ele estiver retornando,
+
+48
+00:02:11,180 --> 00:02:13,540
+né? Então eu vou pegar aqui, ó, o scores, nessa posição. Se ele for
+
+49
+00:02:13,541 --> 00:02:15,980
+menor que 0.4, daqui a pouco a gente coloca numa variável bonitinha.
+
+50
+00:02:16,220 --> 00:02:18,220
+Eu vou mandar ele continuar, ou seja, ele vai ignorar. Então ele só vai
+
+51
+00:02:18,221 --> 00:02:20,940
+mostrar aqui pra gente, na nossa classe, os dados aí que ele retornou.
+
+52
+00:02:21,100 --> 00:02:22,680
+Se a gente quiser colocar um debugger aqui, ó, dá pra colocar também, mano.
+
+53
+00:02:22,760 --> 00:02:24,620
+Vamos ver, ó, que ele vai retornar todos os dados. dados da nossa lista
+
+54
+00:02:24,621 --> 00:02:27,280
+aí também. Ó, parou lá. Então, qual que é essa label aí que ele
+
+55
+00:02:27,281 --> 00:02:31,200
+encontrou? Vamos ver. Ó, ele encontrou kite, hein? Significa que ele identificou aí o
+
+56
+00:02:31,201 --> 00:02:33,260
+nosso patinho, né mano? Ou pipa,
+
+57
+00:02:33,280 --> 00:02:35,540
+né? Que se fosse a tradução, né? Perfeito. Então, a gente já tá retornando
+
+58
+00:02:35,541 --> 00:02:37,600
+essa classe, só que a gente quer pré-processar ela melhor, né? A gente já
+
+59
+00:02:37,601 --> 00:02:40,380
+sabe que ele tá identificando os objetos, já tá funcionando legal. Eu vou colocar
+
+60
+00:02:40,381 --> 00:02:44,640
+esse cara aqui em uma variável, vou chamar de classTrashHold,
+
+61
+00:02:45,140 --> 00:02:48,380
+certo? Então vamos lá em cima e vamos criar essa variável,
+
+62
+00:02:48,500 --> 00:02:51,720
+const classTrashHold e vai ser os 40%.
+
+63
+00:02:51,721 --> 00:02:54,980
+Por quê? Fiz uns testes, que se ele tiver confiança de 60%,
+
+64
+00:02:54,981 --> 00:02:57,960
+70%, ele acaba criando e acaba se perdendo, ele demora muito pra detectar e
+
+65
+00:02:57,961 --> 00:02:59,240
+ele não tem muita certeza então eu vou falar assim, cara se você tiver
+
+66
+00:02:59,241 --> 00:03:01,280
+40% eu vou disparar aí o tiro e vamos ver quanto cê acerta e
+
+67
+00:03:01,281 --> 00:03:03,600
+quanto cê erra perfeito, então o que que temos lá ó, ó acho que
+
+68
+00:03:03,601 --> 00:03:05,500
+eu editei errado, vamos ver se tá certinho agora agora sim ó, ficou da
+
+69
+00:03:05,501 --> 00:03:08,400
+corzinha, retornou ele, é isso então perfeito,
+
+70
+00:03:08,500 --> 00:03:10,980
+sem yield agora, a gente vai colocar aqui e eu vou falar o seguinte,
+
+71
+00:03:11,400 --> 00:03:13,720
+eu vou pegar a label 2 dele, que é daquelas classes que ele trouxe,
+
+72
+00:03:14,040 --> 00:03:15,920
+e a gente já sabe que o label que a gente quer é aquele
+
+73
+00:03:15,921 --> 00:03:18,180
+kite, né, que é, ele acha que é uma pipa, né, dentro do modelo,
+
+74
+00:03:18,500 --> 00:03:20,680
+mas que pra gente são patos, então se for diferente de kite,
+
+75
+00:03:20,780 --> 00:03:24,200
+eu também quero que continue, então agora eu vou salvar aqui e vou atualizar,
+
+76
+00:03:24,300 --> 00:03:26,220
+vamos ver o que ele retorna, é só pra ele parar no debugger ali
+
+77
+00:03:26,221 --> 00:03:29,780
+quando ele achar um pato, ó, ó, achou algum pato, hein? A gente pode
+
+78
+00:03:29,781 --> 00:03:31,820
+ver qual que é o score que ele retornou pra gente também, qual que
+
+79
+00:03:31,821 --> 00:03:35,200
+é a confiança, 60% ele acha que é o nosso alvo,
+
+80
+00:03:35,320 --> 00:03:37,720
+então já estamos meio caminho dado. Já tem uma classe, já tem um aí,
+
+81
+00:03:38,040 --> 00:03:40,540
+qual que é o score que ele está retornando, a gente só precisa pré-processar
+
+82
+00:03:40,541 --> 00:03:43,420
+esses itens. Então beleza, o que a gente precisa fazer pra calcular esses caras?
+
+83
+00:03:43,421 --> 00:03:45,540
+Vou colocar, Vou colocar mais um comentário aqui em cima, pra gente não se
+
+84
+00:03:45,541 --> 00:03:48,120
+perder. Vai limitar a confiança em cima daquela variável.
+
+85
+00:03:48,200 --> 00:03:51,180
+Vai filtrar somente a classe desejada. E agora a gente vai converter aí as
+
+86
+00:03:51,181 --> 00:03:53,740
+coordenadas normalizadas de volta pros pixels reais.
+
+87
+00:03:54,260 --> 00:03:57,260
+Então eu vou colocar aqui, let x1 Eu vou colocar o x1,
+
+88
+00:03:57,320 --> 00:03:59,980
+x2 pra gente imaginar que fosse uma caixinha, né? Então vai ser o x1,
+
+89
+00:03:59,981 --> 00:04:02,560
+x2 Então vai ser o x1,
+
+90
+00:04:02,800 --> 00:04:05,480
+y1, x2, y2,
+
+91
+00:04:05,540 --> 00:04:07,880
+então pensa que vai ser o quadradinho que ele retorna pra gente lá.
+
+92
+00:04:08,180 --> 00:04:10,240
+Então vai ser da onde? Vai ser do nosso boxes, slice.
+
+93
+00:04:10,760 --> 00:04:12,800
+A gente vai pegar o índice, o índice vezes 4,
+
+94
+00:04:12,940 --> 00:04:15,120
+ou seja, ele vai pegar sempre as 4 posições, por quê?
+
+95
+00:04:15,160 --> 00:04:17,700
+Porque a gente precisa do quadradinho. Então, sempre é de 4 em 4,
+
+96
+00:04:17,800 --> 00:04:20,160
+os primeiros 4 tem a ver com o primeiro objeto, os próximos 4 com
+
+97
+00:04:20,161 --> 00:04:22,400
+a segunda identificação, e assim por diante. Que mais?
+
+98
+00:04:22,740 --> 00:04:25,700
+Aí a gente vai fazer o índice mais 1, que é do nosso slice,
+
+99
+00:04:25,860 --> 00:04:29,540
+vezes 4. Por quê? Porque a gente quer pegar só os 4 elementos aí.
+
+100
+00:04:29,720 --> 00:04:32,400
+Tá, com isso, vamos ver se não deu nenhum problema lá. atualizar,
+
+101
+00:04:32,720 --> 00:04:34,440
+ó, e é legal que só vai começar a cair lá quando aparecer o
+
+102
+00:04:34,441 --> 00:04:36,500
+nosso patinho, né? Então, ó, ele retornou os 4,
+
+103
+00:04:36,740 --> 00:04:38,700
+essas são as coordenadas do modelo, mas a gente tem que lembrar que o
+
+104
+00:04:38,701 --> 00:04:42,040
+modelo é 640 por 640. A minha tela aqui pode estar em outra resolução,
+
+105
+00:04:42,120 --> 00:04:44,020
+a sua pode estar em outra resolução, então a gente tem que fazer o
+
+106
+00:04:44,021 --> 00:04:47,200
+valor de volta pra como a nossa tela vai ordenar.
+
+107
+00:04:47,240 --> 00:04:49,540
+Então a gente vai fazer o seguinte, O x1 vai ser ele,
+
+108
+00:04:49,700 --> 00:04:52,340
+vezes o nosso width, o x2, mesma ideia,
+
+109
+00:04:52,640 --> 00:04:54,900
+o y1, o que a gente vai fazer? Mesma ideia mano, então ó,
+
+110
+00:04:54,940 --> 00:04:57,840
+o y1 só que é com height, certo? Um é altura e o outro
+
+111
+00:04:57,841 --> 00:05:02,080
+é largura, então aqui é y1 e embaixo y2,
+
+112
+00:05:02,500 --> 00:05:05,500
+então os dois aqui, y são sempre no height e o x sempre no
+
+113
+00:05:05,501 --> 00:05:08,780
+width. Perfeito, agora a gente normalizou o quadradinho só que a gente não quer
+
+114
+00:05:08,781 --> 00:05:10,680
+o quadradinho, a gente quer o centro do quadrado, né, pra gente falar, pô,
+
+115
+00:05:10,720 --> 00:05:12,940
+eu tô soltando um tiro, né, então ele identificou a pipa dele,
+
+116
+00:05:13,020 --> 00:05:15,340
+a gente precisa encontrar o meio, então como que a gente faz isso? Vamos
+
+117
+00:05:15,341 --> 00:05:19,980
+lá com os cálculos malucos agora. Box width vai ser o x2 menos o
+
+118
+00:05:19,981 --> 00:05:24,580
+x1. x1, const box-high vai ser o y2 menos o y1,
+
+119
+00:05:24,820 --> 00:05:28,240
+e agora pra gente saber o centro a gente vai fazer center x vai
+
+120
+00:05:28,241 --> 00:05:30,920
+ser o nosso x1 mais o box-width,
+
+121
+00:05:31,520 --> 00:05:33,760
+opa, só mais, dividido por 2 né que são dois pesos,
+
+122
+00:05:34,100 --> 00:05:36,760
+mesma coisa para o y1, então aqui vai ser y2 menos aqui vai ser
+
+123
+00:05:36,761 --> 00:05:39,240
+y1 e aqui vai ser o boxHeight.
+
+124
+00:05:39,520 --> 00:05:42,140
+E agora, como a gente sabe que é uma função geradora, para cada item
+
+125
+00:05:42,141 --> 00:05:44,260
+que ele encontrar, a gente precisa mandar o yield. Então,
+
+126
+00:05:44,360 --> 00:05:47,280
+o x vai ser quem? Vai ser o center x. O y vai ser
+
+127
+00:05:47,281 --> 00:05:51,380
+quem? O center y. E o nosso score vai ser o nosso scores no
+
+128
+00:05:51,381 --> 00:05:55,120
+índice. Vezes 100, né, pra gente saber quanto que ele acha aí de 100%,
+
+129
+00:05:55,121 --> 00:05:57,320
+e 2x2. Então, com isso,
+
+130
+00:05:57,360 --> 00:05:59,720
+o que a gente vai ter agora na nossa predição? A gente só vai
+
+131
+00:05:59,721 --> 00:06:02,760
+ver agora as coordenadas x e y com o score lá na nossa prediction.
+
+132
+00:06:02,860 --> 00:06:05,200
+Então, vamos dar um atualizar aí e vamos ver como que ele se comporta.
+
+133
+00:06:05,300 --> 00:06:07,980
+Vamos ver o nosso console.log agora. Ele só vai mostrar quem ele identificou.
+
+134
+00:06:08,000 --> 00:06:10,140
+Vamos ver. O que a gente pode fazer? Calma aí,
+
+135
+00:06:10,200 --> 00:06:12,200
+eu vou fazer o seguinte, eu vou pausar esse prediction aqui, só pra ele
+
+136
+00:06:12,201 --> 00:06:14,660
+parar de disparar contra a tela. Vamos atualizar ele.
+
+137
+00:06:14,940 --> 00:06:16,740
+Agora, toda vez que tiver pato, a gente vai ver o login dele aqui.
+
+138
+00:06:16,900 --> 00:06:19,580
+Olha lá, que legal. Então, eu vou deixar aqui, ele falou, cara, a predição
+
+139
+00:06:19,581 --> 00:06:22,000
+é que ele tá em 600 no X, se a gente pensar na coordenada,
+
+140
+00:06:22,040 --> 00:06:25,140
+no Y, e ele tem 47% de, certeza que é o objeto que a
+
+141
+00:06:25,141 --> 00:06:27,360
+gente está procurando. Então, a média dele é que ele não está tão confiante.
+
+142
+00:06:27,480 --> 00:06:29,980
+Vamos ver se ele vai conseguir retornar. Bom, já temos os coordenados,
+
+143
+00:06:30,180 --> 00:06:32,040
+já temos os dados. O que a gente precisa fazer, mano? A gente só
+
+144
+00:06:32,041 --> 00:06:34,140
+precisa chamar o nosso post message e torcer pra funcionar.
+
+145
+00:06:34,380 --> 00:06:36,100
+Vamos ver como isso vai funcionar? Então, ó, eu vou recortar esse cara e
+
+146
+00:06:36,101 --> 00:06:38,700
+aqui eu vou passar ele. Então, a gente já sabe que o formato a
+
+147
+00:06:38,701 --> 00:06:41,720
+gente já tem certinho, então eu vou só, passar o nosso objeto prediction pra
+
+148
+00:06:41,721 --> 00:06:43,860
+cá. Será que é só isso, mano? Será que vai funcionar?
+
+149
+00:06:43,940 --> 00:06:46,020
+Então ó, vou minimizar aqui, vou atualizar a tela só pra gente ver que
+
+150
+00:06:46,021 --> 00:06:48,280
+não tem nenhum erro, certo? E vamos ver, agora é pra ele começar a
+
+151
+00:06:48,281 --> 00:06:50,940
+disparar. Ó, já disparou uma vez. Já disparou duas,
+
+152
+00:06:51,000 --> 00:06:53,420
+hein? Sem erro nenhum. Vou voltar a fechar isso aqui pra gente ver até
+
+153
+00:06:53,421 --> 00:06:55,600
+onde ele vai. Vamos ver se ele vai zerar esse jogo. Olha lá,
+
+154
+00:06:55,680 --> 00:06:57,860
+ó. Ih, mano, será que ele não vai acertar esse patinho? Ó, acertou,
+
+155
+00:06:57,880 --> 00:07:00,000
+ele tem o tempo dele, né? Eu coloquei um tempo ali de um time-out
+
+156
+00:07:00,001 --> 00:07:02,180
+pra ele ficar tirando esses pins e não ficar travando, ó. Ele perdeu um,
+
+157
+00:07:02,260 --> 00:07:04,760
+hein? Perdeu um patinho. Ó, perdeu outro, mas continuou passando de nível,
+
+158
+00:07:04,840 --> 00:07:06,740
+vamos ver. O objetivo é ele zerar esse jogo. Será que ele vai zerar
+
+159
+00:07:06,741 --> 00:07:08,820
+esse jogo, mano? Ó, ó, acertou os três de uma vez agora.
+
+160
+00:07:09,120 --> 00:07:11,980
+Vamos ver, vamos ver, vamos ver. Ó, acertou um, acertou outro e errou.
+
+161
+00:07:12,000 --> 00:07:14,500
+O último Vai terceiro nível, vamos pro terceiro nível agora, hein Vamo ver pra
+
+162
+00:07:14,501 --> 00:07:17,260
+onde ele vai, ó Parou pro outro É mano, aparentemente funcionou,
+
+163
+00:07:17,360 --> 00:07:19,220
+legal, hein Que que a gente podia fazer? A gente podia mudar aquela nossa
+
+164
+00:07:19,221 --> 00:07:21,380
+class threshold, né Pra gente ver a confiança Então, de repente,
+
+165
+00:07:21,460 --> 00:07:24,160
+mandar com uma confiança maior A gente controlar direito quanto que a gente tá
+
+166
+00:07:24,161 --> 00:07:26,200
+mandando de imagem ali Não só o setTimeout Porque eu não tô controlando nada,
+
+167
+00:07:26,220 --> 00:07:28,360
+né Só tô mandando ali e falando Retorna todo mundo o que é As
+
+168
+00:07:28,361 --> 00:07:30,660
+pipas que a gente vai disparar contra eles. Level 4, vamos ver,
+
+169
+00:07:30,780 --> 00:07:33,080
+hein? Level 4, vamos ver. Se ganhar, se ganhar a gente fecha a aula,
+
+170
+00:07:33,100 --> 00:07:35,340
+hein? Nossa, quanto pato agora, hein? Ó, só dois,
+
+171
+00:07:35,440 --> 00:07:37,800
+só dois, só dois. Ó, acertou tudo,
+
+172
+00:07:37,860 --> 00:07:40,240
+hein? Vamos ver, vamos ver. Nossa, show de bola. Ó lá em cima,
+
+173
+00:07:40,440 --> 00:07:42,800
+ó. Legal demais, hein? Então ó, a gente tá tirando o print da imagem,
+
+174
+00:07:42,900 --> 00:07:47,460
+tamo mandando pro modelo, de jeito nenhum. Ele tá basicamente trazendo aí as informações
+
+175
+00:07:47,461 --> 00:07:50,500
+de onde ele encontrou os patos nas caixinhas A gente criou o centro deles
+
+176
+00:07:50,501 --> 00:07:53,160
+pra gente falar aonde a gente deve atirar e então a gente faz o
+
+177
+00:07:53,161 --> 00:07:55,500
+disparo pra ganhar nesse jogo Vamo ver se ele vai zerar aí mano,
+
+178
+00:07:55,540 --> 00:07:57,900
+tem pouquinho a tela nessa versão aí também E a gente pode fazer várias
+
+179
+00:07:57,901 --> 00:08:00,540
+brincadeiras Ó, level 6 hein, level 6 Agora vai vir pato pato pra cacete,
+
+180
+00:08:00,580 --> 00:08:02,840
+vamos ver. Nossa, sacou tudo o pato. E sai disparando.
+
+181
+00:08:03,180 --> 00:08:05,680
+Ó, ele errou alguns. Ó, ganhou, você viu? You win, you win.
+
+182
+00:08:05,760 --> 00:08:08,600
+Ó, editor, volta aí e mostra que ele zerou o game.
+
+183
+00:08:08,940 --> 00:08:11,580
+Agora, certifica que o projeto tá funcionando. Deixa aqui nos comentários se você teve
+
+184
+00:08:11,581 --> 00:08:13,860
+qualquer dificuldade, que o nosso time tá aqui pra te ajudar. E bora para
+
+185
+00:08:13,861 --> 00:08:15,460
+as considerações finais desse projeto.

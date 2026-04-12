@@ -1,0 +1,735 @@
+1
+00:00:04,780 --> 00:00:07,120
+E a Inteligência Artificial vai muito além do chat GPT,
+
+2
+00:00:07,260 --> 00:00:09,420
+é a ciência da computação no seu ápice e é assunto tão grande que
+
+3
+00:00:09,421 --> 00:00:12,660
+muitos especialistas passam anos e anos se aprimorando e ainda não conseguem aprender tudo.
+
+4
+00:00:12,760 --> 00:00:15,200
+Eu te mostrei como ensinar uma máquina a vencer em jogo, mas na real
+
+5
+00:00:15,201 --> 00:00:18,280
+ela não aprendeu nada. Ela apenas reconhecia objetos na tela e retornava a posição
+
+6
+00:00:18,281 --> 00:00:21,260
+aproximada na tela do que ela achava que era pato. Mas ensinar uma máquina
+
+7
+00:00:21,261 --> 00:00:23,620
+a ganhar jogo é uma tarefa de tipo de aprendizado bastante curioso,
+
+8
+00:00:23,680 --> 00:00:26,240
+chamado de Reinforcement Learning. Ou aprendizado por reforço.
+
+9
+00:00:26,380 --> 00:00:28,760
+Esse é o método mais demorado, mas bastante efetivo.
+
+10
+00:00:28,900 --> 00:00:31,500
+O algoritmo aprende a tomar decisões por tentativa e erro, e é recompensado por
+
+11
+00:00:31,520 --> 00:00:34,800
+por cada acerto. exemplo simples é usar essa técnica para jogar o jogo da
+
+12
+00:00:34,801 --> 00:00:37,140
+cobrinha. A cada passo que o personagem se move, ele ganha ponto.
+
+13
+00:00:37,260 --> 00:00:40,120
+Acertou uma fruta, ele ganha 10 vezes mais pontos. Se por algum motivo ele
+
+14
+00:00:40,121 --> 00:00:42,820
+acertar a si mesmo ou aos limites da tela, o ponto é negativado e
+
+15
+00:00:42,821 --> 00:00:45,880
+ele toma uma punição. Na etapa de treinamento, a única informação que ele recebe
+
+16
+00:00:45,881 --> 00:00:48,580
+é a pontuação em tempo real e que tem tipos de movimento pode fazer,
+
+17
+00:00:48,760 --> 00:00:51,580
+como mover-se pra cima, baixo, esquerda e direita. O grande desafio nesse modelo é
+
+18
+00:00:51,581 --> 00:00:54,960
+balancear o quanto o algoritmo deve tentar coisas novas, movimentações diferentes e mais,
+
+19
+00:00:55,100 --> 00:00:58,240
+descobrindo opções melhores ou ficar repetindo o que já funciona bem pra conseguir o
+
+20
+00:00:58,241 --> 00:01:00,960
+máximo de pontos possível. Isso me lembra muito do nosso processo de aprendizado do
+
+21
+00:01:00,961 --> 00:01:04,300
+Mundo Real. Você aprende com os seus erros, entende os padrões e eventualmente vai
+
+22
+00:01:04,301 --> 00:01:06,940
+ficando bom em algo. Tá, agora vamos pensar em exemplo diferente.
+
+23
+00:01:07,100 --> 00:01:09,520
+E é nesse objetivo que as AIs podem sim se sobressair a humanos.
+
+24
+00:01:09,740 --> 00:01:12,320
+Você pode pensar que em ambientes em robótica, pra andar, agarrar objetos ou até
+
+25
+00:01:12,321 --> 00:01:14,380
+controlar dones, você poderia criar uma simulação,
+
+26
+00:01:14,480 --> 00:01:17,240
+deixar a AI treinando e eventualmente usar esse modelo no mundo real e evitar
+
+27
+00:01:17,241 --> 00:01:19,380
+ter que fazer uma pancada de cálculo matemático na mão. A AI é e
+
+28
+00:01:19,381 --> 00:01:22,200
+se torna 100% independente e nas mãos de alguém muito bom de Machine Learning,
+
+29
+00:01:22,240 --> 00:01:25,440
+meus amigos, é ouro. Agora, uma das coisas mais interessantes que eu já vi
+
+30
+00:01:25,441 --> 00:01:28,440
+nesse mundo GI. Imagina inventor de carros que está tentando construir a melhor roda
+
+31
+00:01:28,441 --> 00:01:31,380
+possível, que se adapte a qualquer tipo de estrada e consiga passar por obstáculos.
+
+32
+00:01:31,560 --> 00:01:34,120
+Ele cria programa em uma simulação, com vários carros aleatórios,
+
+33
+00:01:34,200 --> 00:01:36,760
+cada com uma forma diferente. com apenas duas rodas, mas em tamanhos diferentes,
+
+34
+00:01:36,880 --> 00:01:40,200
+posições e formatos diferentes. Ele solta cada carro em paralelo dentro de uma simulação
+
+35
+00:01:40,201 --> 00:01:43,060
+e dá uma nota como quão longe esse carro foi, quão rápido esteve e
+
+36
+00:01:43,061 --> 00:01:45,600
+quão estável foi a direção. Depois que todos esses carros chegaram ao fim da
+
+37
+00:01:45,601 --> 00:01:48,740
+simulação, o programa escolhe os melhores, ou seja, quem chegou mais longe no circuito.
+
+38
+00:01:48,820 --> 00:01:51,020
+Não importa se é feio, se é torto ou impraticável no mundo real.
+
+39
+00:01:51,040 --> 00:01:53,840
+O que importa é que eles chegaram mais longe. Agora, o programa vai criar
+
+40
+00:01:53,841 --> 00:01:56,080
+novos carros. Misturando os pedaços de cada dos carros.
+
+41
+00:01:56,160 --> 00:01:58,760
+Algo como, pega o formato de as rodas do outro, mistura as posições e
+
+42
+00:01:58,761 --> 00:02:01,040
+tamanhos. Mesmo misturando os pedaços, ele faz alterações pequenas,
+
+43
+00:02:01,100 --> 00:02:03,700
+como mudar o ângulo, aumentar uma roda, deslocar o centro de massa,
+
+44
+00:02:03,940 --> 00:02:05,960
+e manda rodar a simulação novamente, por várias e várias vezes.
+
+45
+00:02:06,260 --> 00:02:08,360
+Entendendo que em seguida, são os candidatos que chegaram mais longe.
+
+46
+00:02:08,520 --> 00:02:11,420
+Ao final da simulação, o inventor alcança o inesperado. Surgem carros criativos que nenhum
+
+47
+00:02:11,421 --> 00:02:14,860
+humano desenharia ou sequer pensaria que daria certo porque a evolução só se importa
+
+48
+00:02:14,861 --> 00:02:16,940
+em maximizar os resultados. E esse cenário, pra mim,
+
+49
+00:02:16,960 --> 00:02:19,700
+é dos meus favoritos. Bem-vindo aos algoritmos genéticos.
+
+50
+00:02:19,840 --> 00:02:22,020
+Olha esse mesmo cenário funcionando na prática. Meu,
+
+51
+00:02:22,080 --> 00:02:24,660
+isso aqui é loucura. Olha aqui. doido, ele simplesmente está dando os formatos,
+
+52
+00:02:24,760 --> 00:02:26,800
+né, e você pode simplesmente, é, falar pra esperar,
+
+53
+00:02:26,860 --> 00:02:29,740
+né, você consegue ver quanto que o algoritmo está indo bem, quem dos candidatos,
+
+54
+00:02:29,780 --> 00:02:31,960
+né, que, pô, você gerou vários e vários carros de referência, quem é que
+
+55
+00:02:31,961 --> 00:02:34,400
+está chegando mais longe, eu acredito que essa câmera aqui, ela segue,
+
+56
+00:02:34,480 --> 00:02:36,400
+aí, quem foi mais efetivo. E a gente pode fazer, a gente pode dar
+
+57
+00:02:36,401 --> 00:02:38,440
+fast forward aqui, ó, que a gente vai pulando as gerações,
+
+58
+00:02:38,500 --> 00:02:40,840
+né, cara, que Então, essas gerações aí, ele simplesmente vai tentando várias,
+
+59
+00:02:40,920 --> 00:02:43,380
+né, ele evita ficar re-renderizando, né, vamos tentar chegar até uma,
+
+60
+00:02:43,580 --> 00:02:45,700
+sei lá, até uma 20, mais ou menos, pra ver que carro que ele
+
+61
+00:02:45,701 --> 00:02:47,800
+vai escolher. Cara, isso aqui, quando eu vi, eu fiquei maluco. Detalhe,
+
+62
+00:02:47,860 --> 00:02:50,060
+né, isso aqui tá rodando 100% no navegador, né, cara. Olha lá,
+
+63
+00:02:50,140 --> 00:02:52,200
+ó, 20. Olha como já mudou, cara, o formato dos carrinhos, né,
+
+64
+00:02:52,220 --> 00:02:54,680
+cara. A cada geração, ele vai colocando alguns parâmetros,
+
+65
+00:02:54,700 --> 00:02:57,060
+ali aleatórios e você já vai vendo aí que a gente vai chegando.
+
+66
+00:02:57,200 --> 00:03:00,680
+Então, ó, na geração 20, ó, ele empacou aqui em 104 metros,
+
+67
+00:03:00,720 --> 00:03:02,940
+né? Vamos tentar pular mais, vou pular mais uns 10 aí, vamos ver se
+
+68
+00:03:02,941 --> 00:03:04,920
+ele, Eu não lembro o que esse surprise faz, vamos ver o que o
+
+69
+00:03:04,921 --> 00:03:07,080
+surprise, Ah, tá, é pra simulação é mais rápida,
+
+70
+00:03:07,160 --> 00:03:09,180
+então pera aí, vamos desligar aqui,
+
+71
+00:03:09,181 --> 00:03:11,550
+Ah, agora sim, ó, agora ele vai pulando, Deixa eu ver se eu consigo
+
+72
+00:03:11,551 --> 00:03:13,850
+dar esse Fast Forward aqui. É, agora não adianta nada, ele só vai pular
+
+73
+00:03:13,851 --> 00:03:16,090
+de 1 em 1. Vamos ver se ele, Vamos esperar ele chegar nos 50,
+
+74
+00:03:16,170 --> 00:03:18,210
+pra gente ver quantos metros ele já vai alcançar usando esse método,
+
+75
+00:03:18,250 --> 00:03:20,950
+né. Então repara, são 10 carrinhos diferentes que ele tá processando aí.
+
+76
+00:03:21,670 --> 00:03:24,310
+A pista do carro, ela muda também, né, ela tem vários obstáculos.
+
+77
+00:03:24,530 --> 00:03:26,880
+E o objetivo dele é fazer esses carrinhos chegarem o mais longe possível. só
+
+78
+00:03:26,881 --> 00:03:29,360
+trocando a geometria de todos eles. Muito legal mesmo,
+
+79
+00:03:29,400 --> 00:03:31,620
+vamos esperar aí. Vou tentar chegar no 70, vai, pra gente ver. Então eu
+
+80
+00:03:31,621 --> 00:03:33,780
+vou dar surprise de novo e vamos ver o que acontece,
+
+81
+00:03:33,840 --> 00:03:36,520
+ó. Então chegou a 104, vamos ver o que eles vão fazer,
+
+82
+00:03:36,620 --> 00:03:38,460
+né. Vamos ver se todo mundo vai chegar mais longe, ó. 15, os carros
+
+83
+00:03:38,461 --> 00:03:40,480
+vão se perder no meio, né, cara. Olha lá, os carros ainda,
+
+84
+00:03:40,680 --> 00:03:43,500
+ainda não chegou tão longe não, hein. Vamos lá. mandar mais surpresas,
+
+85
+00:03:43,580 --> 00:03:45,880
+vamos tentar chegar a 100 para a gente ver. Claro que né cara,
+
+86
+00:03:46,140 --> 00:03:49,780
+isso aqui exige bastante tempo, assim como aprendizagem por reforço é tentativa e erro,
+
+87
+00:03:49,840 --> 00:03:52,200
+então ele vai ficar tentando ali e geralmente, dependendo da sua máquina,
+
+88
+00:03:52,280 --> 00:03:54,580
+eu estou usando aqui o mínimo de processamento possível no meu navegador, mas é
+
+89
+00:03:54,581 --> 00:03:57,760
+por isso que as pessoas usam GPU absurda e deixam semanas processando para que
+
+90
+00:03:57,761 --> 00:04:00,520
+o algoritmo aprenda Aprenda realmente com esses dados, né? Mas vamos ver aí se
+
+91
+00:04:00,521 --> 00:04:02,460
+ele já chegou em algum lugar pra gente ver, né? Vou dar fast forward
+
+92
+00:04:02,461 --> 00:04:04,900
+aqui, ó. Vamos ver surprise de novo, vamos ver onde ele chegou. Então,
+
+93
+00:04:04,920 --> 00:04:07,600
+ele tem 100 gerações, vamos ver se ele consegue passar aí dos 110,
+
+94
+00:04:07,720 --> 00:04:10,300
+será? Ó, tem só aí, ele tá penando ali, hein, mano? E é legal
+
+95
+00:04:10,301 --> 00:04:12,480
+que aqui, ó, a gente consegue modificar também, né, cara? A gravidade,
+
+96
+00:04:12,560 --> 00:04:15,000
+ó, então ele tá na gravidade do nosso mundo, né? da terra, a gente
+
+97
+00:04:15,001 --> 00:04:17,680
+consegue mexer no chão também, e se a gente alterar essa mutação né,
+
+98
+00:04:17,720 --> 00:04:20,140
+vamos ver se, sei lá, a cada 30%, pra gente ver se ele muda
+
+99
+00:04:20,141 --> 00:04:21,860
+mais rápido né, pra gente ver se a gente vê esses alvos sendo trocados
+
+100
+00:04:21,861 --> 00:04:23,380
+pouco mais rápido também, então vou dar fast forward, vamos ver o que que
+
+101
+00:04:23,381 --> 00:04:25,280
+acontece aí ó, não é, é surprise né, vou dar surprise aí, eu quero
+
+102
+00:04:25,281 --> 00:04:27,440
+que ele chegue mais longe hein, vamos ver, vou dar fast forward agora, vamos
+
+103
+00:04:27,441 --> 00:04:29,440
+ver quem chegou mais longe ó, ó, tô vendo o topscore aqui, alguém já
+
+104
+00:04:29,441 --> 00:04:31,440
+chegou, é, acho que a gente pode ver no surprise, né? A gente já
+
+105
+00:04:31,441 --> 00:04:32,900
+viu que o pessoal já chegou a 150 quase, né? Então, acho que já
+
+106
+00:04:32,901 --> 00:04:34,400
+tá no formato bem efetivo, ó, vamos ver como é que ele vai. Que
+
+107
+00:04:34,401 --> 00:04:37,380
+diferente, né, cara? Ó o outro, mano! Nossa, que formato doido esse.
+
+108
+00:04:37,540 --> 00:04:38,720
+E eu não falei que isso é carro, né? Tá chamando de carro, mas
+
+109
+00:04:38,721 --> 00:04:40,300
+só tem duas rodas. Ou a gente só vê duas rodas, mas parece mais
+
+110
+00:04:40,301 --> 00:04:42,320
+pra mim uma moto, né? Vixi, ó, o que tava vivo ficou travado, né?
+
+111
+00:04:42,760 --> 00:04:44,440
+Vamos avançar pouquinho mais, vamos ver o que que acontece, ó. Eu vou aumentar
+
+112
+00:04:44,441 --> 00:04:46,920
+essa mutação pra 50%, vamos ver. Vamos ver que acontece com ele,
+
+113
+00:04:47,020 --> 00:04:48,820
+vamos ver se o nosso score muda aqui também, vamos ver se ele vai
+
+114
+00:04:48,821 --> 00:04:51,660
+cair ou se vai melhorar. Já vai chegando na direção 200, aparentemente os números
+
+115
+00:04:51,661 --> 00:04:54,680
+estão caindo, não estão subindo tanto. É, caiu, porque eu subi demais a mutação.
+
+116
+00:04:54,960 --> 00:04:57,840
+Vamos tentar colocar essa mutação em 3%.
+
+117
+00:04:58,480 --> 00:05:00,720
+Agora subiu, foi pra 164. Vamos ver como ele já está esse cara,
+
+118
+00:05:00,920 --> 00:05:03,940
+vamos ver como ele já roda. Nossa, tá completamente diferente já. E detalhe né,
+
+119
+00:05:03,980 --> 00:05:05,980
+isso aqui tá rodando no navegador né cara, rodando no processamento do navegador. A
+
+120
+00:05:05,981 --> 00:05:07,720
+última vez que eu fiquei testando isso aqui cara, ele tava andando, levando no
+
+121
+00:05:07,721 --> 00:05:10,120
+galvão, eu achei muito doido isso aí ó. Ó, mas já tá 123. É,
+
+122
+00:05:10,160 --> 00:05:12,180
+mas ele chegou aqui na última que é 164. Nossa, que rodinha que é
+
+123
+00:05:12,181 --> 00:05:14,760
+isso que ele fez cara. Vou colocar essa mutação então, vou colocar em 10%
+
+124
+00:05:14,761 --> 00:05:16,680
+pra ser pouquinho mais, Ah não, aqui é mutation rate né, que é o
+
+125
+00:05:16,681 --> 00:05:18,740
+tamanho da mutação, vamos fazer umas mutações mais grandes. mais fortes, né,
+
+126
+00:05:18,760 --> 00:05:20,340
+pra gente ver. E vou dar surprise de novo, né, pra ver se ele
+
+127
+00:05:20,341 --> 00:05:21,620
+consegue ir mais longe. Vamos ver o nosso top score aqui, pra ver se
+
+128
+00:05:21,621 --> 00:05:23,540
+melhora alguma coisa. Então, machine learning geral é isso, né, cara. A gente vai
+
+129
+00:05:23,541 --> 00:05:26,000
+mexendo nos parâmetros e entendendo o que funciona melhor, mas o pior de tudo
+
+130
+00:05:26,001 --> 00:05:28,280
+é o tempo, né, que demora pra gente realmente alcançar esses resultados. Mas esse
+
+131
+00:05:28,281 --> 00:05:30,120
+tipo de projeto aqui traz várias ideias, né, cara. Que realmente é resolver problema
+
+132
+00:05:30,121 --> 00:05:32,660
+do mundo real. Então você pode pensar em resolver problema da sua casa, aplicando
+
+133
+00:05:32,661 --> 00:05:35,080
+algoritmos diferentes pra que o algoritmo alcance. aprenda com padrões sem necessário você dar
+
+134
+00:05:35,081 --> 00:05:37,240
+muito contexto né, vai gastar muito poder profissional mas ele se vira né,
+
+135
+00:05:37,280 --> 00:05:39,620
+no final ele consegue chegar nos resultados, vamos ver se ele vai conseguir chegar
+
+136
+00:05:39,621 --> 00:05:41,320
+no 300 aqui ó, vamos ver o que que ele consegue chegar e aí
+
+137
+00:05:41,321 --> 00:05:43,360
+a gente já vai pro próximo exemplo ó, chegou no 300, vamos ver qual
+
+138
+00:05:43,361 --> 00:05:45,760
+é o formato da roda, nossa parece aquelas bicicletas dos anos 30 né cara,
+
+139
+00:05:45,940 --> 00:05:48,200
+mas agora tá muito mais rápido né, olha que legal, é, mas não tá
+
+140
+00:05:48,201 --> 00:05:50,600
+perfeito ainda, a roda é pequena Nossa, olha como elas passaram,
+
+141
+00:05:50,820 --> 00:05:53,180
+ó, já tá em 37, 142,
+
+142
+00:05:53,980 --> 00:05:55,620
+e esse aí? É, só que esse aí tá ganhando distância, ah tá, mas
+
+143
+00:05:55,621 --> 00:05:58,500
+ele tá parado, e aí? Será que ele vai parar aí? É que é
+
+144
+00:05:58,501 --> 00:05:59,820
+uma escadilha bem possível também, né cara, se a gente pegar essa escadilha de
+
+145
+00:05:59,821 --> 00:06:01,920
+carrinho mesmo, de carro normal, seria muito melhor pra gente ver esse resultado,
+
+146
+00:06:02,020 --> 00:06:04,320
+ó, mas eu acho que aí, ele se ferrou. Vou dar surprise de novo,
+
+147
+00:06:04,580 --> 00:06:06,900
+pra gente pular mais. e ver se ele consegue alguma coisa vou aumentar o
+
+148
+00:06:06,901 --> 00:06:08,660
+tamanho da mutação aqui uma última vez pra gente ver e vou colocar em
+
+149
+00:06:08,661 --> 00:06:11,000
+20 também claro que aqui eu tô fazendo completamente radômico,
+
+150
+00:06:11,040 --> 00:06:12,620
+né não tô nem pensando eu só quero ver aqui visualmente o que que
+
+151
+00:06:12,621 --> 00:06:14,940
+vai alterando, né é muito doido esses gráficos que ele vai gerando no fim,
+
+152
+00:06:14,960 --> 00:06:17,080
+né cara muito doideira, muito doideira mesmo bom,
+
+153
+00:06:17,220 --> 00:06:20,160
+ferramo tudo, né cara mexi em uma mutação aqui, aparentemente ele criou aí pra
+
+154
+00:06:20,161 --> 00:06:21,940
+ele ficar pulando e girando ele ainda ali na ponta, né Olha que doido.
+
+155
+00:06:22,020 --> 00:06:23,380
+Eu acho que o problema dele aqui é se ele parar, né, cara? Dá
+
+156
+00:06:23,381 --> 00:06:25,560
+pra fazer uns clones de Elite também. Então, uso e abuso desse website,
+
+157
+00:06:25,660 --> 00:06:27,860
+né? Tenta brincar com ele, claro. Tenta criar alguma coisa usando esse tipo de
+
+158
+00:06:27,861 --> 00:06:30,320
+ideia. Porque, cara, isso aqui é ciência da computação pura e não tem jeito.
+
+159
+00:06:30,380 --> 00:06:32,180
+Muito bom mesmo. Meu primeiro contato com esse tipo de algoritmo foi há uns
+
+160
+00:06:32,181 --> 00:06:34,020
+10 anos atrás, quando eu tive o mesmo papo que o Ivan Seidel na
+
+161
+00:06:34,021 --> 00:06:36,440
+Dojo Conso Brasil, onde ele fez uma apresentação fenomenal, ensinando o Meia a ganhar
+
+162
+00:06:36,441 --> 00:06:38,280
+no Jogo do Dinossauro do Chrono. E ele segue o mesmo princípio, é algoritmo
+
+163
+00:06:38,281 --> 00:06:40,440
+genético que aprende como se esquivar de obstáculos, pular na hora certa,
+
+164
+00:06:40,540 --> 00:06:42,540
+tudo pra conseguir extrair o melhor resultado ao final. Existe canal no YouTube que
+
+165
+00:06:42,541 --> 00:06:44,120
+eu sigo e eu fico maluco com os vídeos toda vez que eu vejo,
+
+166
+00:06:44,280 --> 00:06:46,340
+e hoje é a minha referência pra mostrar como inteligência funciona na prática.
+
+167
+00:06:46,500 --> 00:06:48,600
+Se liga nesse exemplo, ele usou algoritmo genético pra ensinar a AI a estacionar
+
+168
+00:06:48,601 --> 00:06:50,660
+sozinha e colocar todo o poder computacional à prova. E ele deu uma prova
+
+169
+00:06:50,661 --> 00:06:52,700
+de fogo, fazia a AI fazer uma balida na base do Drift, mano.
+
+170
+00:06:52,780 --> 00:06:56,640
+Isso foi incrível! A grande diferença entre aprendizado por reforço e algoritmos genéticos é
+
+171
+00:06:56,641 --> 00:07:00,140
+que, por reforço, ele treina uma política para tomar decisões sequenciais em ambiente,
+
+172
+00:07:00,300 --> 00:07:02,500
+aprendendo a maximizar a recompensa acumulada ao longo do tempo.
+
+173
+00:07:02,660 --> 00:07:04,820
+Já algoritmos genéticos, eles fazem busca por população.
+
+174
+00:07:04,940 --> 00:07:07,000
+Você tem várias soluções candidatas ou indivíduos,
+
+175
+00:07:07,100 --> 00:07:10,740
+avalia cada uma das notas e melhora por seleção. cruzamento de características e mutação.
+
+176
+00:07:10,880 --> 00:07:13,260
+Uma ensina a agir bem, passo a passo pra ganhar uma recompensa a longo
+
+177
+00:07:13,261 --> 00:07:16,460
+prazo, a outra evolui muitas soluções e deixa a sobreviver a melhor.
+
+178
+00:07:16,580 --> 00:07:18,820
+Aqui na descrição eu já deixo uma pancada de links pra você ler mais
+
+179
+00:07:18,821 --> 00:07:21,780
+sobre aprendizado por reforços e algoritmos genéticos, que são temas de cair o queixo
+
+180
+00:07:21,781 --> 00:07:24,240
+e que mostram o poder de ciência da computação aplicada ao mundo real.
+
+181
+00:07:24,340 --> 00:07:26,920
+Eu simplifiquei a rotina. máximo para você entender alguns tipos de aprendizado de máquina,
+
+182
+00:07:27,140 --> 00:07:29,680
+mas na real existem uma pancada de diferentes opções, mas como não é o
+
+183
+00:07:29,681 --> 00:07:32,320
+foco do nosso módulo, eu vou deixar mais referências aqui na descrição para você
+
+184
+00:07:32,321 --> 00:07:34,540
+ainda mais longe. Eu vou ficando por aqui e até a próxima aula.

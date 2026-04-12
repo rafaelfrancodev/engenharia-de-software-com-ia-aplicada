@@ -1,0 +1,287 @@
+1
+00:00:05,260 --> 00:00:08,320
+Bom, somos web developers e no dia-a-dia raramente vamos ter que treinar um modelo
+
+2
+00:00:08,321 --> 00:00:11,320
+do zero como fizemos nas aulas anteriores. Geralmente usamos módulos prontos,
+
+3
+00:00:11,400 --> 00:00:13,800
+Web APIs e mais, e somente integramos no nosso sistema.
+
+4
+00:00:13,880 --> 00:00:15,960
+Pra esse módulo, eu trouxe algo bem interessante. Você vai ensinar,
+
+5
+00:00:15,961 --> 00:00:18,680
+né? um algoritmo como jogar sozinho num jogo de tiro,
+
+6
+00:00:18,800 --> 00:00:21,540
+acertando patos e zerando o game. O jogo é um dos que fez bastante
+
+7
+00:00:21,541 --> 00:00:23,920
+parte da minha infância, o Duck Hunt, um jogo que eu joguei muito no
+
+8
+00:00:23,921 --> 00:00:26,700
+Polystation, que você tinha uma pistola e tinha que acertar os patos na TV.
+
+9
+00:00:26,840 --> 00:00:29,860
+Esse jogo inclusive eu já havia feito uma demonstração usando os sensores do celular
+
+10
+00:00:29,861 --> 00:00:32,360
+pra controlar a mira e atirar nos patos, mas eu queria mesmo que Era
+
+11
+00:00:32,361 --> 00:00:35,200
+entender como um programa poderia jogar sozinho, então eu trouxe isso aqui pra você.
+
+12
+00:00:35,320 --> 00:00:37,660
+Minha primeira tentativa foi criar uma rede neural pra ensinar o algoritmo o que
+
+13
+00:00:37,661 --> 00:00:40,020
+é um pato e como atirar nele. Mas me deu um super trabalho e
+
+14
+00:00:40,021 --> 00:00:42,220
+eu não tive uma acurácia tão boa nos resultados. Foi aí que eu chamei
+
+15
+00:00:42,221 --> 00:00:45,200
+um amigo, Hugo Zannini, que foi crucial pra que eu conseguisse fazer esse projeto.
+
+16
+00:00:45,320 --> 00:00:47,980
+No momento que eu gravei esse vídeo, o Hugo é especialista em machine learning.
+
+17
+00:00:48,000 --> 00:00:51,440
+e assim como eu, vem sendo reconhecido pelo Google como Google Developer Expert.
+
+18
+00:00:51,600 --> 00:00:54,240
+Eu realmente conheci o Hugo depois que saiu esse artigo dele no próprio site
+
+19
+00:00:54,241 --> 00:00:57,360
+do TensorFlow, onde ele treinou um modelo para identificar produtos de uma prateleira usando
+
+20
+00:00:57,361 --> 00:01:00,040
+apenas o celular, rodando 100% no navegador e offline.
+
+21
+00:01:00,160 --> 00:01:03,480
+Indo na mesma linha, ele treinou um outro modelo para detectar prateleiras vazias,
+
+22
+00:01:03,580 --> 00:01:05,720
+e esse seria o em dúvida, foi um dos mais interessantes pra mim. Olhando
+
+23
+00:01:05,721 --> 00:01:08,220
+o artigo dele, ele usou um modelo chamado YOLO, que é uma sigla para
+
+24
+00:01:08,221 --> 00:01:11,480
+You Only Look Once, ou em português, Você Olha Somente Uma Vez.
+
+25
+00:01:11,660 --> 00:01:14,520
+É um modelo interessante, onde você envia uma imagem, e ele retorna todos os
+
+26
+00:01:14,521 --> 00:01:18,020
+objetos encontrados nela. E esse modelo foi treinado com mais de 300 mil imagens,
+
+27
+00:01:18,100 --> 00:01:20,200
+e identifica mais de 80 categorias de objetos, como, carros,
+
+28
+00:01:20,280 --> 00:01:22,960
+bicicletas, animais, mala, equipamento esportivo e mais.
+
+29
+00:01:23,180 --> 00:01:25,820
+Ele foi feito originalmente em Python, usando o framework PyTorch,
+
+30
+00:01:25,960 --> 00:01:28,200
+muito popular na comunidade de engenharia de Machine Learning,
+
+31
+00:01:28,280 --> 00:01:31,660
+que assim como os exemplos dos artigos do Hugo, você pode converter pra TensorFlow.js
+
+32
+00:01:31,661 --> 00:01:34,600
+e rodar em navegadores. Isso é incrível, você consegue pegar o trabalho realizado por
+
+33
+00:01:34,601 --> 00:01:37,140
+outras comunidades, adaptá-lo adicionar mais dados se quiser,
+
+34
+00:01:37,280 --> 00:01:39,780
+criar novas classes de objetos e executar direto no navegador.
+
+35
+00:01:39,900 --> 00:01:42,400
+Coisa que só JavaScript faz. Vamos entender a lógica que eu usei aqui.
+
+36
+00:01:42,480 --> 00:01:45,560
+O Duck Hunt tem patos voando e vários objetos. Não podemos atirar em áreas
+
+37
+00:01:45,561 --> 00:01:48,340
+que não contenham patos, como árvores, ou fundo, a grama e etc.
+
+38
+00:01:48,540 --> 00:01:50,320
+Então a primeira coisa que o Hugo fez quando eu falei pra ele desse
+
+39
+00:01:50,321 --> 00:01:52,680
+projeto, foi tirar um print do cenário e mandar ele dar para algum modelo
+
+40
+00:01:52,681 --> 00:01:55,480
+de detecção de objetos, e esse aí foi o resultado. O modelo reconheceu os
+
+41
+00:01:55,481 --> 00:01:58,660
+patos como kite, ou pipa em português, não é necessariamente uma pipa,
+
+42
+00:01:58,760 --> 00:02:00,980
+mas ele conseguiu identificar todos os albos como se fossem pipas,
+
+43
+00:02:01,080 --> 00:02:03,400
+o que pra nós é o suficiente. Uma vez que o modelo detecta um
+
+44
+00:02:03,401 --> 00:02:05,440
+objeto, ele devolve as coordenadas do que ele previu,
+
+45
+00:02:05,520 --> 00:02:07,980
+eu envio essas coordenadas de volta pro jogo e efetuo o despacho.
+
+46
+00:02:08,000 --> 00:02:10,600
+Isso aqui, mano, ficou fenomenal. Então, é exatamente isso que você vai fazer.
+
+47
+00:02:10,740 --> 00:02:13,820
+Enviar imagens para o modelo, detectar as pipas e disparar contra elas.
+
+48
+00:02:13,900 --> 00:02:16,320
+Assim, o nosso algoritmo joga sozinho e ainda zera o game.
+
+49
+00:02:16,460 --> 00:02:18,240
+O mais legal dessa demo é que é anos luz mais simples do que
+
+50
+00:02:18,241 --> 00:02:20,280
+o exemplo dos módulos anteriores. E é isso que eu quero seguir aqui no
+
+51
+00:02:20,281 --> 00:02:22,780
+treinamento. Te mostrar a base das ferramentas, depois de simplificando,
+
+52
+00:02:22,860 --> 00:02:25,600
+usando o que tem pronto, mas com gosto. você entendendo perfeitamente o que tá
+
+53
+00:02:25,601 --> 00:02:27,940
+rolando. Bom, acho que tá na hora de cair no código, né? Pra esse
+
+54
+00:02:27,941 --> 00:02:30,440
+projeto, eu fiz um fork do projeto do Matt. Ele recriou o jogo usando
+
+55
+00:02:30,441 --> 00:02:33,120
+JavaScript e agora ele roda inteiramente no navegador.
+
+56
+00:02:33,220 --> 00:02:35,340
+No momento em que eu gravo esse vídeo, o projeto só pode ser executado
+
+57
+00:02:35,341 --> 00:02:37,680
+em versões antigas do Node.js, como o Node.js 8.
+
+58
+00:02:37,760 --> 00:02:39,980
+Isso porque a última vez que ele mexeu no projeto, fazem mais de cinco
+
+59
+00:02:40,340 --> 00:02:42,900
+Eu fui lá como todo usuário de open source, atualizei todo o projeto,
+
+60
+00:02:43,020 --> 00:02:45,120
+ajustei tudo o que mudou nas bibliotecas de lá e já criei esse pull
+
+61
+00:02:45,121 --> 00:02:47,540
+request com uma cacetada de alterações. Mano, será que ele vai aprovar?
+
+62
+00:02:47,920 --> 00:02:51,020
+Esse jogo foi feito usando o Pixie.js, uma biblioteca bem legal para criar jogos
+
+63
+00:02:51,021 --> 00:02:54,340
+2D. Eu naveguei no código fonte, entendi as mecânicas e estendi o game para
+
+64
+00:02:54,341 --> 00:02:56,780
+ter uma mira. Assim a gente consegue ver exatamente o onde a AI tá
+
+65
+00:02:56,781 --> 00:02:59,600
+atirando. Eu já deixei tudo bem mastigado para que foquemos apenas na parte de
+
+66
+00:02:59,601 --> 00:03:02,040
+identificação de objetos. Esse template inicial já tá aqui na descrição,
+
+67
+00:03:02,140 --> 00:03:04,020
+então você baixa ele, abre no seu editor de código que eu já vou
+
+68
+00:03:04,021 --> 00:03:06,520
+te mostrar como tudo vai funcionar. Nele, eu já tomei a liberdade de baixar
+
+69
+00:03:06,521 --> 00:03:09,300
+o modelo YOLO para a detecção de objetos para facilitar também a nossa demonstração.
+
+70
+00:03:09,400 --> 00:03:11,460
+Deixa eu te mostrar então como o template funciona e o que que eu
+
+71
+00:03:11,461 --> 00:03:14,740
+já deixei pronto. Pra em seguida alterarmos e você entender o quão poderoso é
+
+72
+00:03:14,741 --> 00:03:14,880
+isso.

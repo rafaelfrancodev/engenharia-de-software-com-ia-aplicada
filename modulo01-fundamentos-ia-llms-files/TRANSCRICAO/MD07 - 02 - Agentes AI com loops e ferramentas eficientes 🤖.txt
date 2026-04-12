@@ -1,0 +1,351 @@
+1
+00:00:05,960 --> 00:00:09,000
+agente TI é sistema que usa uma LLM como motor de decisão,
+
+2
+00:00:09,100 --> 00:00:11,260
+e acopla isso a conjunto de ferramentas e loop de execução.
+
+3
+00:00:11,360 --> 00:00:14,060
+Uma LLM sozinha é ótima em completar texto, prevê os próximos tokens,
+
+4
+00:00:14,280 --> 00:00:16,520
+mas ela tem limitações óbvias. Não executa comandos de verdade,
+
+5
+00:00:16,660 --> 00:00:19,180
+ela não abre arquivos sozinhos, não sabe validar o que ela gerou,
+
+6
+00:00:19,280 --> 00:00:22,160
+não sabe quando parar ou tentar de novo. O Agente AI resolve isso criando
+
+7
+00:00:22,161 --> 00:00:24,240
+ciclo controlado, com objetivo, o que o usuário quer,
+
+8
+00:00:24,420 --> 00:00:26,580
+plano, como chegar lá, ações, rodar ferramentas,
+
+9
+00:00:26,640 --> 00:00:29,120
+buscar mais contexto, observações, ver resultados, logs,
+
+10
+00:00:29,300 --> 00:00:32,600
+testes e erros, iteração, corrigir, repetir, etc. e a entrega final com evidências e
+
+11
+00:00:32,601 --> 00:00:35,240
+relatório final. Isso é o que transforma o chat que se sugere em sistema
+
+12
+00:00:35,241 --> 00:00:37,660
+que executa. E detalhe importante, o agente não precisa estar dentro do editor,
+
+13
+00:00:37,780 --> 00:00:39,820
+tá? Você pode ter agente em qualquer lugar. Num back-end,
+
+14
+00:00:39,880 --> 00:00:42,220
+num serviço Node que recebe uma tarefa e usa ferramentas.
+
+15
+00:00:42,300 --> 00:00:45,000
+Num CI, agente que roda testes, sugere correções. Num bot interno,
+
+16
+00:00:45,100 --> 00:00:48,000
+suporte técnico que lê documentação, consulta base. em observabilidade,
+
+17
+00:00:48,060 --> 00:00:50,160
+agente que investiga incidentes com dados de grafana,
+
+18
+00:00:50,200 --> 00:00:53,420
+por exemplo. A diferença é só o ambiente e as ferramentas disponíveis.
+
+19
+00:00:53,540 --> 00:00:56,280
+Como você já sabe como funciona a geração de tokens, você já tá ligado
+
+20
+00:00:56,281 --> 00:00:59,860
+que uma NLM é cérebro linguístico. Ela sugere o próximo passo em linguagem natural.
+
+21
+00:01:00,060 --> 00:01:02,480
+Mas o agente precisa transformar isso em decisões operacionais. O modelo mental que a
+
+22
+00:01:02,500 --> 00:01:05,220
+funciona muito bem pra dev e agente. Planejamento, quebrar em etapas pequenas.
+
+23
+00:01:05,340 --> 00:01:07,780
+agente bom não tenta fazer tudo de uma vez, ele faz como dev experiente,
+
+24
+00:01:07,920 --> 00:01:10,480
+cria plano com passos aplicáveis, define o que é pronto,
+
+25
+00:01:10,600 --> 00:01:13,320
+critérios de aceito e escolhe a ordem de execução. O exemplo de uma tarefa
+
+26
+00:01:13,321 --> 00:01:16,100
+simples de agente seria criar endpoint, implementar uma página web,
+
+27
+00:01:16,280 --> 00:01:18,840
+mandar testes end-to-end, validar que o dado foi feito. salvo no Banco de Dados.
+
+28
+00:01:18,940 --> 00:01:21,840
+O ganho disso é gigante. Quando dá erro, ele sabe em qual etapa ele
+
+29
+00:01:21,841 --> 00:01:24,220
+está e não entra em loop acabando com seus tokens. Como aconteceu comigo!
+
+30
+00:01:24,580 --> 00:01:27,040
+2. Seleção de ferramentas. Qual action resolve isso?
+
+31
+00:01:27,140 --> 00:01:29,620
+A parte mais importante do agente é decidir a ferramenta. Se a tarefa é,
+
+32
+00:01:29,700 --> 00:01:32,560
+eu preciso saber a estrutura do repositório. Então, é uma ferramenta de busca de
+
+33
+00:01:32,561 --> 00:01:35,180
+arquivos no diretório local. Preciso validar, se compila,
+
+34
+00:01:35,320 --> 00:01:37,580
+então é uma ferramenta de terminal. Eu preciso entender se a API está atualizada,
+
+35
+00:01:37,640 --> 00:01:40,100
+qual é a API atualizada? Então é uma ferramenta de documentação. Eu preciso garantir
+
+36
+00:01:40,101 --> 00:01:42,820
+o padrão, então é uma ferramenta para rodar scripts de linter e formatação.
+
+37
+00:01:42,920 --> 00:01:45,420
+Aí eu preciso responder com banco de dados, então é uma ferramenta de integração
+
+38
+00:01:45,421 --> 00:01:48,060
+com banco de dados. Na prática, é o mesmo raciocínio que você faz no
+
+39
+00:01:48,061 --> 00:01:49,920
+dia a dia. Isso eu resolvo no leio do código, isso eu resolvo no
+
+40
+00:01:50,720 --> 00:01:53,120
+3. Observação e iteração.
+
+41
+00:01:53,220 --> 00:01:55,540
+A LHM pode gerar código bonito, só que o que manda é se ele
+
+42
+00:01:55,541 --> 00:01:58,080
+realmente funciona e ele tem esse feedback rodando testes,
+
+43
+00:01:58,180 --> 00:02:00,660
+o build, se os dados estão conforme o descrito e mais. Assim você não
+
+44
+00:02:00,661 --> 00:02:03,820
+precisa ficar repetindo o prompt toda hora pra que ele corrija pedaços que esqueceu.
+
+45
+00:02:03,880 --> 00:02:06,540
+agente de verdade aprende muito na mapa. Ele age e observa.
+
+46
+00:02:06,620 --> 00:02:09,140
+Se falha, ele corrige. Isso é o que dá sensação de autonomia.
+
+47
+00:02:09,280 --> 00:02:11,500
+Ele não só escreve, ele fecha o loop. E é assim que nos dá
+
+48
+00:02:11,501 --> 00:02:13,420
+aquela sensação de que, com o prompt, a AI fez tudo o que eu
+
+49
+00:02:13,421 --> 00:02:16,040
+pedi e acertou de primeira. Uma forma bem prática de explicar é,
+
+50
+00:02:16,160 --> 00:02:18,980
+agentes são papéis. Você pode ter sistema com vários agentes,
+
+51
+00:02:19,060 --> 00:02:21,400
+cada com uma missão e permissões. Só planeja,
+
+52
+00:02:21,460 --> 00:02:24,220
+não edita nada. Implementer, edita código e roda testes.
+
+53
+00:02:24,320 --> 00:02:26,440
+Reviewer, ele lê a diferença do código e aponta riscos.
+
+54
+00:02:26,720 --> 00:02:28,780
+O QA, valida o contrato e o fluxo de ponta a ponta.
+
+55
+00:02:28,880 --> 00:02:30,900
+Docs Agent, que escreve o readme e o changelog.
+
+56
+00:02:31,040 --> 00:02:33,700
+agente de operações que consulta a observabilidade e sugere a mitigação.
+
+57
+00:02:33,840 --> 00:02:35,980
+Isso é útil porque você reduz o erro por permissão e foco.
+
+58
+00:02:36,100 --> 00:02:39,060
+agente, O que pode rodar deploy sem querer é uma receita para o desastre.
+
+59
+00:02:39,180 --> 00:02:42,220
+E como evitar o agente inventar o que ele falou? dos maiores motivos de
+
+60
+00:02:42,221 --> 00:02:44,560
+erro com agentes não é a LLN ser ruim, é você dar uma tarefa
+
+61
+00:02:44,561 --> 00:02:46,780
+vaga. Quando o pedido tem buracos, alguém vai preencher.
+
+62
+00:02:46,980 --> 00:02:49,660
+E é aqui que entra o Spec Driven Development. Antes de implementar,
+
+63
+00:02:49,720 --> 00:02:52,220
+você define uma especificação clara, com critérios de aceite.
+
+64
+00:02:52,340 --> 00:02:55,000
+Tá, então você tá se perguntando, o que é uma spec boa então? Contexto,
+
+65
+00:02:55,020 --> 00:02:57,340
+onde isso roda, a stack, as regras, requisito,
+
+66
+00:02:57,540 --> 00:03:00,080
+o que deve existir no projeto, não requisito, o que deve evitar,
+
+67
+00:03:00,220 --> 00:03:02,500
+critérios de aceite, como validar que ele terminou certinho,
+
+68
+00:03:02,720 --> 00:03:04,880
+o contrato, que é o shape da API, os formatos de resposta,
+
+69
+00:03:04,980 --> 00:03:07,660
+e claro, o plano de testes, como verificar que tá tudo certo.
+
+70
+00:03:07,820 --> 00:03:10,300
+Isso é ouro pra gente. porque vira uma bússola, o agente sabe o que
+
+71
+00:03:10,301 --> 00:03:13,780
+entregar, sabe quando parar e consegue validar contra regras objetivas o agente deixa de
+
+72
+00:03:13,781 --> 00:03:16,820
+improvisar e você reduz o espaço de interpretação juntando tudo,
+
+73
+00:03:17,040 --> 00:03:20,420
+fluxo profissional de agentes, pensa num fluxo simples que você pode ensinar primeiro,
+
+74
+00:03:20,580 --> 00:03:23,680
+a especificação, então define o contrato da pain, define a interface do usuário mínima,
+
+75
+00:03:23,860 --> 00:03:26,780
+define a valididade e os agentes tem papéis, então o back-end implementa a API,
+
+76
+00:03:26,920 --> 00:03:29,720
+o front-end implementa a UI, e o QA valida e gera o checklist.
+
+77
+00:03:29,960 --> 00:03:32,700
+E por fim, o agente de integração pode rodar testes e validar tudo como
+
+78
+00:03:32,701 --> 00:03:34,820
+todo. O resultado é uma experiência que parece time trabalhando,
+
+79
+00:03:35,040 --> 00:03:37,860
+sem caos. Trabalhar com tarefas bem definidas é a chave pra ter sucesso em
+
+80
+00:03:37,861 --> 00:03:40,220
+aplicações com AI, e como eu já disse, isso é Repito,
+
+81
+00:03:40,420 --> 00:03:43,060
+você precisa ser mestre em engenharia de prompt. É isso que vai mudar o
+
+82
+00:03:43,061 --> 00:03:45,080
+jogo na hora de não só entregar APIs externas,
+
+83
+00:03:45,160 --> 00:03:47,220
+mas também usar no dia-a-dia. Agora fica a direção de casa,
+
+84
+00:03:47,300 --> 00:03:49,780
+que você leia os links complementares que eu deixei na descrição e tenha claro
+
+85
+00:03:49,781 --> 00:03:53,020
+como criar seus próprios agentes customizados de AI, que na prática são só arquivos
+
+86
+00:03:53,021 --> 00:03:55,940
+de prompt separados, mas com regras, limites e objetivos claros.
+
+87
+00:03:55,960 --> 00:03:58,560
+nos movimentos de uma tarefa. Espero que essa aula tenha superado suas expectativas,
+
+88
+00:03:58,720 --> 00:04:00,060
+eu sou o Eric Leander e te vejo na próxima aula.

@@ -1,0 +1,911 @@
+1
+00:00:08,270 --> 00:00:10,950
+Quando você usa LLM no dia-a-dia, é fácil cair na ilusão de que ela
+
+2
+00:00:10,951 --> 00:00:13,930
+sabe tudo. Mas tem detalhe bem importante, o modelo não aprende em tempo real.
+
+3
+00:00:14,030 --> 00:00:16,580
+Ele foi treinado até uma certa data, e a partir dali, O mundo continua
+
+4
+00:00:16,581 --> 00:00:20,200
+mudando. APIs mudam, guias mudam, bibliotecas mudam e a AI começa a te sugerir
+
+5
+00:00:20,201 --> 00:00:22,580
+coisa antiga. Esse é dos maiores motivos de bugging em Web Coding.
+
+6
+00:00:22,680 --> 00:00:25,220
+Você pede, faz código X, o modelo responde com exemplo que parece certo,
+
+7
+00:00:25,340 --> 00:00:28,200
+mas está defasado. E é exatamente para resolver isso que entra o Context-7.
+
+8
+00:00:28,800 --> 00:00:31,040
+O Context-7 é servidor MCP focado em uma coisa.
+
+9
+00:00:31,180 --> 00:00:34,060
+Trazer a documentação que a documentação atual e versionada direto da fonte e injetar
+
+10
+00:00:34,061 --> 00:00:36,880
+isso no seu prompt automaticamente. A própria descrição do projeto é bem objetiva.
+
+11
+00:00:37,020 --> 00:00:40,020
+Ela puxa a documentação e exemplos atualizados e coloca dentro do prompt no momento
+
+12
+00:00:40,021 --> 00:00:43,100
+da geração. Pra dar mais contexto, eu peguei a doc do Node.js atualizada há
+
+13
+00:00:43,101 --> 00:00:46,860
+seis dias. A doc completa tem 1.3 milhões de tokens e o Context-7 indexa
+
+14
+00:00:46,861 --> 00:00:49,100
+a documentação inteira, mas não Mas na hora de responder, ele retorna somente os
+
+15
+00:00:49,101 --> 00:00:51,740
+textos mais relevantes para a sua pergunta, como snippets e explicações curtas,
+
+16
+00:00:51,840 --> 00:00:54,600
+justamente pra evitar acabar com a sua janela de contexto. Sem Context 7,
+
+17
+00:00:54,780 --> 00:00:57,960
+você cola blocos enormes de docking no prompt, manda links e pede eu use
+
+18
+00:00:57,961 --> 00:01:00,020
+isso. E reexplica o setup inteiro a cada nova tentativa.
+
+19
+00:01:00,120 --> 00:01:02,920
+Resultado, o prompt fica grande, mais token, mais custo e ainda assim pode ficar
+
+20
+00:01:02,921 --> 00:01:04,960
+incompleto. Mas com o Context 7, Você manda a intenção,
+
+21
+00:01:05,060 --> 00:01:08,160
+cria CRUD em Node.js, integre o Prisma e o Postgres e use o Context-7.
+
+22
+00:01:08,240 --> 00:01:11,460
+O agent chama o Context-7, traz os trechos curtos e precisos e só então
+
+23
+00:01:11,461 --> 00:01:14,280
+gera o código com base na dock atual. Resultado, menos tokens no prompt inicial
+
+24
+00:01:14,281 --> 00:01:17,860
+e principalmente menos tentativas e correções, porque o código nasce alinhado na versão correta.
+
+25
+00:01:18,080 --> 00:01:20,580
+Nessa aula eu vou te mostrar exemplo de gerar uma, aplicação completa,
+
+26
+00:01:20,720 --> 00:01:23,560
+apenas com prompt. E nele eu vou usar o Next.js e o BetterOff.
+
+27
+00:01:23,660 --> 00:01:26,160
+Next.js é o framework React mais usado para construir aplicações full-stack.
+
+28
+00:01:26,280 --> 00:01:29,600
+Rotas, server components, API routes, deploy fácil e tudo no mesmo projeto.
+
+29
+00:01:29,760 --> 00:01:33,000
+O BetterOff é uma solução moderna de autenticação que tem documentação oficial bem direta
+
+30
+00:01:33,001 --> 00:01:36,060
+e integração com frameworks populares. E ele também tem suporte a o Sqlite,
+
+31
+00:01:36,240 --> 00:01:38,360
+o que é perfeito pra nossa demo, porque eu não quero ter problemas de
+
+32
+00:01:38,361 --> 00:01:41,940
+ambiente. Nós vamos persistir usuários ou sessões num arquivo .sqlite local e dali.
+
+33
+00:01:42,060 --> 00:01:44,040
+Eu vou te mostrar agora como fazer o editor do VS Code usar o
+
+34
+00:01:44,041 --> 00:01:46,360
+Context 7 pra consultar a documentação atual do BetterOff,
+
+35
+00:01:46,500 --> 00:01:49,280
+o Next.js e várias ferramentas pra construir uma aplicação completa do zero,
+
+36
+00:01:49,480 --> 00:01:52,240
+tudo guiado por prompt. Isso é VibeCoding do jeito sério! Você deixa o agente
+
+37
+00:01:52,241 --> 00:01:55,040
+codar, mas obriga a ele não confiar na memória, ele precisa consultar a documentação.
+
+38
+00:01:55,160 --> 00:01:57,620
+Então, bora ver essa brincadeira funcionando na prática. Ah, aqui na descrição eu já
+
+39
+00:01:57,621 --> 00:02:00,200
+deixei o prompt que eu vou usar pra essa demonstração, se você quiser acompanhar.
+
+40
+00:02:00,340 --> 00:02:02,680
+Então, fica aqui comigo que eu vou te mostrar como configurar tudo isso. Bom,
+
+41
+00:02:02,860 --> 00:02:04,840
+essa aqui é a cara do Context Serve, né? Eu tô aqui usando o
+
+42
+00:02:04,841 --> 00:02:07,280
+plano gratuito pra fazer tudo isso. De cara, a gente já pode ver,
+
+43
+00:02:07,320 --> 00:02:10,060
+ó. O projeto que foi atualizado recentemente foi o próprio Next.js que a gente
+
+44
+00:02:10,061 --> 00:02:12,300
+vai usar, o exemplo, e o BetterOff também, quatro dias atrás,
+
+45
+00:02:12,560 --> 00:02:14,580
+e existem várias e várias outras bibliotecas.
+
+46
+00:02:14,800 --> 00:02:16,840
+Vamos dar uma olhada aqui primeiro, como que funciona tudo isso, né?
+
+47
+00:02:17,080 --> 00:02:19,540
+Então, se eu clicar no Next.js, ele já vem aqui pra gente a quantidade
+
+48
+00:02:19,541 --> 00:02:23,220
+de tokens, então ele usa meio milhão de tokens pra indexar essa documentação inteira.
+
+49
+00:02:23,260 --> 00:02:25,040
+Lembrando que Lembrando que a gente não pega toda ela num prompt só, a
+
+50
+00:02:25,041 --> 00:02:28,040
+gente tá com ela, dependendo da pergunta da pessoa, o MCP resolve ele diferente.
+
+51
+00:02:28,260 --> 00:02:30,440
+Então se a gente vir aqui ó, tem uma breve introdução, e tem vários
+
+52
+00:02:30,441 --> 00:02:33,100
+e vários exemplos pra facilitar a vida da AI na hora de gerar.
+
+53
+00:02:33,140 --> 00:02:35,280
+Então tem todo o exemplo aqui que a gente vai precisar, e tem benchmark
+
+54
+00:02:35,281 --> 00:02:37,340
+também, tem chat que você pode fazer perguntas pra ele,
+
+55
+00:02:37,420 --> 00:02:39,360
+e assim por diante. Bom, se a gente for aqui pro dashboard, de maneira
+
+56
+00:02:39,380 --> 00:02:42,560
+A gente tem aqui as API Keys, então a API Key aqui você precisa
+
+57
+00:02:42,561 --> 00:02:45,580
+criar uma pra você poder usar no seu editor. Aqui existem uns exemplos,
+
+58
+00:02:45,660 --> 00:02:47,780
+lembra do exemplo que eu mostrei do meu próprio MCP? Mesma ideia. Então eu
+
+59
+00:02:47,781 --> 00:02:49,820
+vou usar o do VS Code, eu vou copiar esse cara aqui ó, então
+
+60
+00:02:49,821 --> 00:02:51,900
+eu vou copiar aqui até o final da chave e eu vou gerar uma
+
+61
+00:02:51,901 --> 00:02:54,840
+API Key aqui pra colocar no nosso projeto. Então abre o próprio projeto do
+
+62
+00:02:54,841 --> 00:02:57,160
+nosso curso. aí e a gente vai fazer parecido com o que eu tinha
+
+63
+00:02:57,161 --> 00:03:00,560
+mostrado aí pra gerar a minha própria. A gente vai simplesmente apertar ctrl shift
+
+64
+00:03:00,561 --> 00:03:02,960
+p, vou dar mcp, open user configuration,
+
+65
+00:03:03,140 --> 00:03:05,300
+certo? Então o meu já tinha mcp aqui configurado dele,
+
+66
+00:03:05,380 --> 00:03:07,440
+eu vou matar ele pra gente ver como que ele aparece sem, né? Se
+
+67
+00:03:07,441 --> 00:03:09,520
+eu clicar aqui embaixo agora ele não aparece mais, ó,
+
+68
+00:03:09,620 --> 00:03:11,800
+tá só os do próprio VS Code e alguns outros que que eu próprio
+
+69
+00:03:11,801 --> 00:03:14,480
+instalei. Então, eu vou fazer o seguinte, depois de todo mundo,
+
+70
+00:03:14,520 --> 00:03:18,620
+eu vou simplesmente reduzir isso aqui, e depois aqui do nosso arq.contributions,
+
+71
+00:03:18,800 --> 00:03:21,180
+eu vou simplesmente colar ele, dar uma formatadinha aí só pra ficar bonitinho,
+
+72
+00:03:21,400 --> 00:03:23,540
+e a gente precisa colocar o API Key. Então, eu vou lá e vou
+
+73
+00:03:23,541 --> 00:03:26,060
+gerar API Key aqui pra gente. Então, eu vou colocar, sei lá, demo,
+
+74
+00:03:26,240 --> 00:03:27,060
+pause, dá create aqui.
+
+75
+00:03:43,080 --> 00:03:47,000
+aparentemente é isso. Beleza, eu vou nomear aqui como exemplo mcp,
+
+76
+00:03:47,160 --> 00:03:50,740
+exemplo context-7 e eu vou criar arquivo aqui que eu já criei o nosso
+
+77
+00:03:50,741 --> 00:03:52,820
+prompt para facilitar e a gente ler. Então,
+
+78
+00:03:52,980 --> 00:03:55,700
+o prompt que eu criei foi baseado no que a gente viu da teoria
+
+79
+00:03:55,701 --> 00:03:58,700
+da própria Antropic, né? Lembra que tinha cada dos pontos de como que a
+
+80
+00:03:58,701 --> 00:04:00,600
+gente escreveu? Jere, tô com o Luan Tuíga lá. O cara, você, Dá role
+
+81
+00:04:00,601 --> 00:04:03,080
+primeiro, né? Você é o Fostex Senior, a sua missão é gerar uma demo
+
+82
+00:04:03,081 --> 00:04:05,560
+simples com o Next.js. O que vai ter em cada uma das etapas?
+
+83
+00:04:05,840 --> 00:04:08,540
+Você precisa ser didático, direto, Eu nem falei padrão de código aqui,
+
+84
+00:04:08,640 --> 00:04:10,660
+eu quis realmente ser o mais simples possível. Mas, ó, você tem acesso a
+
+85
+00:04:10,661 --> 00:04:13,120
+MCPs no VS Code e você deve usar o Context 7.
+
+86
+00:04:13,280 --> 00:04:15,780
+Se o Context 7 não estiver disponível, você para o processo imediatamente.
+
+87
+00:04:15,900 --> 00:04:18,180
+Então, se ele não conseguir pegar a documentação atualizada, é pra parar.
+
+88
+00:04:18,340 --> 00:04:21,140
+Beleza, regras, lembra lá do ponto 3. Então, tem que usar o context-7,
+
+89
+00:04:21,420 --> 00:04:23,920
+faz a integração, e aí o objetivo aqui é basicamente gerar uma aplicação,
+
+90
+00:04:24,080 --> 00:04:26,320
+e a gente vai fazer login com o GitHub, e é isso. Perfeito,
+
+91
+00:04:26,440 --> 00:04:28,680
+descrição detalhada. Então, como eu já fiz esse prompt algumas vezes,
+
+92
+00:04:28,740 --> 00:04:30,860
+eu percebi que ele, o próprio Vascoge tinha se perdido, então eu eu já
+
+93
+00:04:30,861 --> 00:04:33,440
+adicionei algumas regras, né? Então, ó, use o New Database aqui diretamente,
+
+94
+00:04:33,540 --> 00:04:36,060
+não uma URL, execute a migração, né? Então, ele vai gerar banco de dados,
+
+95
+00:04:36,120 --> 00:04:38,500
+ele tem que gerar o Migrate pra gente também pra inicializar e verificar que
+
+96
+00:04:38,501 --> 00:04:40,780
+tá funcionando, e o que mais? Pense no passo a passo,
+
+97
+00:04:40,980 --> 00:04:43,000
+respire fundo, e formatação disso aí. Então,
+
+98
+00:04:43,020 --> 00:04:45,060
+no final, eu quero que ele faça o checklist pra gente,
+
+99
+00:04:45,180 --> 00:04:47,200
+verifique que ele conseguiu fazer toda a instalação, e mova mostrar pra gente como
+
+100
+00:04:47,201 --> 00:04:49,180
+que a gente vai configurar também a API do GitHub, porque eu quero fazer
+
+101
+00:04:49,181 --> 00:04:51,320
+login com o GitHub. Perfeito! Então eu vou dar CTRL A,
+
+102
+00:04:51,560 --> 00:04:54,320
+vou falar pra ele criar nessa pasta, né? Então eu vou colar aqui e
+
+103
+00:04:54,321 --> 00:04:57,800
+eu vou falar no final, ó, cria o projeto na pasta do prompt.md.
+
+104
+00:04:58,020 --> 00:05:01,080
+Beleza? Só pra ele não gerar a pastinha fora. Então eu estou usando aqui
+
+105
+00:05:01,081 --> 00:05:03,840
+o Cloud SONET, pra mim é o dos melhores modelos aí para código também,
+
+106
+00:05:03,880 --> 00:05:06,080
+mas você pode testar com outros. A gente verifica antes de rodar se o
+
+107
+00:05:06,081 --> 00:05:08,560
+MCP já está configurado, então eu vejo ele aqui,
+
+108
+00:05:08,640 --> 00:05:10,920
+tá vendo que ele está checado? Significa que ele já está funcionando e as
+
+109
+00:05:10,921 --> 00:05:13,820
+tools que ele tem é o query.docs e para resolver a library também.
+
+110
+00:05:13,940 --> 00:05:16,300
+Então é isso que a gente precisa. Se você quiser desabilitar outros também para
+
+111
+00:05:16,301 --> 00:05:18,580
+ele não pensar demais, você pode fazer também, mas eu nem quero fazer isso.
+
+112
+00:05:18,600 --> 00:05:21,280
+fazer nada. Beleza, vou dar ok e vou dar enter.
+
+113
+00:05:21,560 --> 00:05:23,640
+Então, nesse momento, ele vai trabalhar bastante aí, né?
+
+114
+00:05:23,641 --> 00:05:26,160
+Ele vai criar projeto completo pra gente usando o Next.js, vai bater lá na
+
+115
+00:05:26,161 --> 00:05:28,540
+documentação e vai gastar uns tokens, né? Aqui embaixo,
+
+116
+00:05:28,640 --> 00:05:30,440
+ó, eu descobri que tem ícone também, ó, que a gente consegue ver quanto
+
+117
+00:05:30,441 --> 00:05:32,920
+que tá sendo usado, ó. Então, o meu primeiro request aqui tá em 39%,
+
+118
+00:05:32,921 --> 00:05:34,960
+né? Que ele já vai expirar em 3 em breve. Mas ó,
+
+119
+00:05:35,040 --> 00:05:37,080
+a gente pode ver como que ele tá fazendo lá. Então, Library ó, ele
+
+120
+00:05:37,081 --> 00:05:39,360
+viu as Libraries, Query, que Query que ele gerou,
+
+121
+00:05:39,480 --> 00:05:41,560
+ó, então ele pediu o Better Off, como que foi o Output,
+
+122
+00:05:41,620 --> 00:05:43,600
+ó, os exemplos que ele retornou também, ó. Repara que os tokens não são
+
+123
+00:05:43,601 --> 00:05:45,740
+tão grandes, né? Então não vai gastar tanto token assim,
+
+124
+00:05:45,820 --> 00:05:48,120
+ó. Vai mostrando lá o Schema pra gente e aí ele vai pensando.
+
+125
+00:05:48,260 --> 00:05:50,900
+Ó, gerou na pasta certinha, aparentemente. Podia ter falado mais, para ele criar uma
+
+126
+00:05:50,901 --> 00:05:52,920
+pasta melhor, não dentro daqui direto,
+
+127
+00:05:52,960 --> 00:05:55,260
+mas dentro de uma pasta com o nome do projeto. Beleza, ele está criando
+
+128
+00:05:55,261 --> 00:05:57,560
+aí o projeto inteiro, vamos ver se ele vai pedir alguma instrução.
+
+129
+00:05:57,620 --> 00:06:00,520
+Repara aqui, ele não executou nenhuma ferramenta local, ele simplesmente teve que bater em
+
+130
+00:06:00,521 --> 00:06:02,860
+uma ferramenta online que é o Context-7, ele não pediu autorização,
+
+131
+00:06:03,000 --> 00:06:06,120
+então acho que ele mais pede autorização para a gente se a gente fizer
+
+132
+00:06:06,121 --> 00:06:08,340
+o alguma manipulação de arquivos local. Se a gente ver os todos aqui, já
+
+133
+00:06:08,341 --> 00:06:10,860
+está em 4 de 8, então está resolvendo tudo isso, a gente pode ver,
+
+134
+00:06:11,100 --> 00:06:13,240
+mas vamos ver ao final se isso vai funcionar de primeira.
+
+135
+00:06:13,400 --> 00:06:15,640
+Ah, Eric, por que você não usou o JSON Prompt aqui para esse caso?
+
+136
+00:06:15,740 --> 00:06:18,280
+Porque o JSON Prompt é uma opção, você pode usar o Prompt no formato
+
+137
+00:06:18,281 --> 00:06:20,420
+da Antropic, né, da ideia que ela falou dos passos e tudo mais,
+
+138
+00:06:20,600 --> 00:06:22,840
+que eu fiz nesse modelo, mas você também pode usar. como json prompt,
+
+139
+00:06:22,980 --> 00:06:25,000
+eu vou usar o json prompt em outros exemplos aqui também, mas é que
+
+140
+00:06:25,001 --> 00:06:27,340
+a gente ainda não tinha feito prompt inteiro usando ele, então já deixei aqui
+
+141
+00:06:27,341 --> 00:06:30,000
+na descrição pra você, pra gente entender como faria esse cara.
+
+142
+00:06:30,060 --> 00:06:33,140
+Beleza, ó, tá entrando agora dentro do projeto, já criou os arquivos de configuração,
+
+143
+00:06:33,300 --> 00:06:36,680
+ó, ele deu algum erro ali, editou o package.json e vai trabalhando,
+
+144
+00:06:36,760 --> 00:06:39,440
+né mano, essa é a chave do VibeTracks. é mandar AI gerar o projeto
+
+145
+00:06:39,441 --> 00:06:42,060
+inteiro e a gente só vai analisando. Lembrando que eu fiz prompt só,
+
+146
+00:06:42,160 --> 00:06:45,160
+né? Esse prompt eu, claro, refinei bastante, pensei bem, mas a ideia é que
+
+147
+00:06:45,161 --> 00:06:47,720
+ele funcione de primeira. Agora, vamos ver se a gente vai conseguir isso funcionar
+
+148
+00:06:47,721 --> 00:06:50,760
+de primeira. Então, ele tá no passo 7 de 8, perguntando se pode continuar.
+
+149
+00:06:50,860 --> 00:06:53,660
+Cara, pode continuar, vai embora. Gerou ali a num de módulos,
+
+150
+00:06:53,700 --> 00:06:56,100
+então ele Ele está restaurando as dependências, gerou o Migrate agora,
+
+151
+00:06:56,300 --> 00:06:58,360
+para ele fazer a migração, criar as tabelas, criar tudo o que ele precisa
+
+152
+00:06:58,361 --> 00:07:00,600
+no nosso banco de dados. Lembrando que o banco de dados vai ser local,
+
+153
+00:07:00,800 --> 00:07:03,180
+dá allow aí também. E eu vou esperando, ele está gastando Token,
+
+154
+00:07:03,260 --> 00:07:05,600
+é claro, nesse caso. Mas eu quero que ele faça projeto do zero,
+
+155
+00:07:05,720 --> 00:07:08,440
+como se fosse, Aí seria a gente repetindo como se fosse o processo do
+
+156
+00:07:08,441 --> 00:07:10,520
+próprio Lovable, né? Vamos ver. O que ele faz?
+
+157
+00:07:10,660 --> 00:07:14,120
+Rodou o Migrate, aparentemente terminou o Migrate e vamos ver se ele termina.
+
+158
+00:07:14,240 --> 00:07:17,460
+Olha lá, agora ele vai instalar o servidor, aparentemente ele tá na pasta errada
+
+159
+00:07:17,461 --> 00:07:19,400
+ou ele não conseguiu validar. Ah, e eu acho que eu falei pra ele
+
+160
+00:07:19,401 --> 00:07:22,240
+colocar, é ó, aqui tem o processo pra ele inicializar e validar com o
+
+161
+00:07:22,241 --> 00:07:25,400
+Playwright MCP também, né? Então, ele vai abrir o navegador aí e validar que
+
+162
+00:07:25,401 --> 00:07:27,720
+ele tá funcionando. Vamos ver se ele funciona bem,
+
+163
+00:07:27,840 --> 00:07:30,020
+a gente vai integrando cada dos passos para a gente mostrar que pode usar
+
+164
+00:07:30,021 --> 00:07:32,180
+mais de MCP É a gente integrar vários adaptadores,
+
+165
+00:07:32,300 --> 00:07:34,780
+várias ferramentas ao mesmo tempo e a parada vai funcionar para a gente Beleza,
+
+166
+00:07:34,860 --> 00:07:37,640
+aparentemente agora ele vai rodar o MCP server do Playwright para validar que o
+
+167
+00:07:37,641 --> 00:07:40,220
+sistema está funcionando como deveria Então é sempre legal quando a gente está fazendo
+
+168
+00:07:40,221 --> 00:07:42,600
+WebCode, a gente pedir para a a gente fazer, ah lá ó,
+
+169
+00:07:42,680 --> 00:07:45,100
+ele perguntando se a gente pode rodar o playwright, vou dar uma lá ó,
+
+170
+00:07:45,220 --> 00:07:47,540
+e vamos ver se ele vai abrir aí, ó, tirou snapshot,
+
+171
+00:07:48,200 --> 00:07:51,000
+ele até fechou o dele aqui, ah aqui a gente pode ver que ele
+
+172
+00:07:51,001 --> 00:07:54,260
+já abriu né, então aqui do ladinho, aparentemente já criou,
+
+173
+00:07:54,740 --> 00:07:56,980
+mas vamos esperar ele terminar, agora ele vai fechar a pasta.
+
+174
+00:07:57,000 --> 00:08:00,180
+vai fechar o editor, a conexão com o editor e aparentemente é isso,
+
+175
+00:08:00,340 --> 00:08:03,300
+ele conseguiu gerar o projeto inteiro colocou aqui as informações de como a gente
+
+176
+00:08:03,301 --> 00:08:06,780
+pode rodar falou do env.local, então o servidor tá rodando entrar com o GitHub
+
+177
+00:08:06,781 --> 00:08:09,260
+e vamos abrir o readme pra ver se o readme tem alguma instrução de
+
+178
+00:08:09,261 --> 00:08:11,460
+como a gente pode fazer vou dar keep aqui, pra aceitar se a gente
+
+179
+00:08:11,461 --> 00:08:14,140
+vê e a primeira informação que a gente pode a precisa é a gente
+
+180
+00:08:14,141 --> 00:08:16,020
+precisa de uma API key aqui ó para gerar API para a gente poder
+
+181
+00:08:16,021 --> 00:08:18,360
+fazer login com o github mas eu vou fazer o seguinte vamos entrar nesse
+
+182
+00:08:18,361 --> 00:08:22,360
+exemplo é tá como em português né exemplo .h7 eu vou dar vamos ver
+
+183
+00:08:22,361 --> 00:08:24,500
+qual que é o arquivo que ele pediu para rodar aqui ó o dev
+
+184
+00:08:24,501 --> 00:08:27,560
+então npm run dev ó ele falou que a porta já estava em uso
+
+185
+00:08:27,561 --> 00:08:29,300
+então acho que ele não fechou o que estava lá Então eu acho que
+
+186
+00:08:29,301 --> 00:08:33,020
+a gente pode dar kill nessa porta. Então eu uso esse LS OFF aí
+
+187
+00:08:33,021 --> 00:08:35,260
+pra ele fazer o kill na minha porta. O editor aparentemente tava segurando.
+
+188
+00:08:35,600 --> 00:08:38,440
+Vou rodar de novo, vai rodar na 3000 e eu vou abrir aqui de
+
+189
+00:08:38,441 --> 00:08:41,460
+novo. Vamos ver lá, local host 3000. Aparentemente ele falou,
+
+190
+00:08:41,540 --> 00:08:43,660
+ó, você não tá logado. Então a gente precisa pegar a chave, né?
+
+191
+00:08:43,760 --> 00:08:46,380
+Então vamos lá pro nosso regime. Vou clicar nesse link que a própria AI
+
+192
+00:08:46,381 --> 00:08:49,740
+falou, vou dar new-auth-app, sei lá, demo-pos Pode colocar,
+
+193
+00:08:49,741 --> 00:08:51,960
+acho que nem precisa da URL, né? Não, na verdade ele tem instrução aqui,
+
+194
+00:08:51,961 --> 00:08:55,480
+né? Application name, você pode colocar qualquer coisa O nosso page-url,
+
+195
+00:08:55,560 --> 00:09:00,240
+coloca localhost 3000 Então page-url localhost 3000 E o callback URL
+
+196
+00:09:00,680 --> 00:09:03,140
+a gente vai colocar esse GitHub aí, certo? Então,
+
+197
+00:09:03,220 --> 00:09:05,480
+coloquei aí, vou dar registrar e aí,
+
+198
+00:09:05,540 --> 00:09:08,120
+repara, tem Client ID, então esse Client ID a gente precisa copiar ele e
+
+199
+00:09:08,121 --> 00:09:10,540
+ele falou pra gente colocar no arquivo env.local, né? Então,
+
+200
+00:09:10,600 --> 00:09:14,040
+vamos lá, env.local, GitHub ID, coloquei lá e o GitHub Secret,
+
+201
+00:09:14,120 --> 00:09:16,460
+né? Então, pra gerar o Secret a gente clica aqui, entra aí com o
+
+202
+00:09:16,461 --> 00:09:18,800
+seu, com seus dados, entra aí com seus dados,
+
+203
+00:09:18,940 --> 00:09:21,260
+então coloquei aqui, então aqui ó, gerou a minha secret,
+
+204
+00:09:21,580 --> 00:09:25,320
+posso copiar ela, volto para o meu editor e coloco esta secret aí,
+
+205
+00:09:25,580 --> 00:09:28,360
+então coloquei a secret aí, não sei se precisa reiniciar o servidor,
+
+206
+00:09:28,540 --> 00:09:31,060
+ó, não falou mais nada, eu vou reiniciar só por,
+
+207
+00:09:31,061 --> 00:09:32,740
+é, na verdade ele falou que já deu o reload, aparentemente não, é isso.
+
+208
+00:09:32,920 --> 00:09:35,140
+Então eu posso vir lá na nossa aplicação, entrar com o GitHub,
+
+209
+00:09:35,640 --> 00:09:37,700
+olha lá, perguntou se eu quero atualizar ou autorizar com o GitHub,
+
+210
+00:09:38,140 --> 00:09:40,700
+cliquei, redirecionando, você está logado.
+
+211
+00:09:41,400 --> 00:09:44,360
+Incrível, né? Então, com prompt, ele já gerou tudo e ele já testou.
+
+212
+00:09:44,580 --> 00:09:47,180
+Demorou bastante tempo para poder gerar essa aplicação, porque eu quis que ele fizesse
+
+213
+00:09:47,181 --> 00:09:49,380
+tudo. Migração de banco de dados, que ele criasse a aplicação,
+
+214
+00:09:49,520 --> 00:09:52,040
+que ele criasse padrão que a gente conseguisse reutilizar, criou o arquivo de env,
+
+215
+00:09:52,100 --> 00:09:54,460
+verificou o banco de dados e já explicou pra gente como criar tudo isso.
+
+216
+00:09:54,520 --> 00:09:57,120
+Então, isso é a base do VibeCoding. Toda vez que a gente for criar
+
+217
+00:09:57,121 --> 00:09:59,800
+alguma aplicação do zero e a gente queira que a AI faça tudo pra
+
+218
+00:09:59,801 --> 00:10:02,520
+gente, usando realmente o contexto da documentação mais atualizada,
+
+219
+00:10:02,640 --> 00:10:04,660
+é sempre importante usar o Context Servers. pra isso.
+
+220
+00:10:05,080 --> 00:10:07,160
+Beleza? Então, o prompt está aqui na descrição também.
+
+221
+00:10:07,380 --> 00:10:10,640
+Te convido também a usar outras, né? Tentar usar outros prompts pra fazer funcionar,
+
+222
+00:10:10,740 --> 00:10:13,320
+que vai funcionar legal no seu caso. Belezura!
+
+223
+00:10:13,700 --> 00:10:16,620
+Se você não usava servidores MCP antes, eu tenho certeza que você vai usar
+
+224
+00:10:16,621 --> 00:10:18,760
+o máximo por agora. É poder confiar no dado atualizado,
+
+225
+00:10:18,900 --> 00:10:21,020
+é garantir que a AI não vai tentar chamar a foto, função inexistente e
+
+226
+00:10:21,021 --> 00:10:23,100
+ficar em loop na tentativa e erro, corrigindo problemas.
+
+227
+00:10:23,280 --> 00:10:25,760
+Por hoje é tudo isso, eu sou o Eric Mendes e te vejo no
+
+228
+00:10:25,761 --> 00:10:26,120
+próximo vídeo.

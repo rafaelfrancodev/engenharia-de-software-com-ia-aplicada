@@ -1,0 +1,403 @@
+1
+00:00:06,420 --> 00:00:10,220
+De volta ao nosso código, já vamos criar uma pastinha aqui chamada exemplo02.
+
+2
+00:00:10,540 --> 00:00:13,000
+E aí você baixa o nosso arquivinho zip e já cola ele aqui pra
+
+3
+00:00:13,001 --> 00:00:15,560
+dentro do projeto. Então eu vou colar aqui. Então beleza,
+
+4
+00:00:15,660 --> 00:00:17,220
+a primeira coisa que A coisa que a gente precisa fazer antes de trabalhar
+
+5
+00:00:17,221 --> 00:00:19,720
+com o projeto é certificar que está com a versão correta do Node.js Então
+
+6
+00:00:19,721 --> 00:00:22,180
+eu estou aqui com a versão corrente LTS que a gente tem e eu
+
+7
+00:00:22,181 --> 00:00:26,140
+vou rodar o npm-ci Que vai basicamente restaurar as nossas dependências aí pra gente
+
+8
+00:00:26,141 --> 00:00:28,520
+conseguir trabalhar Lembrando que isso aqui também já está no meu GitHub, eu deixei
+
+9
+00:00:28,521 --> 00:00:31,580
+numa branch específica, vou deixar o link na descrição Mas pode pegar do zip
+
+10
+00:00:31,581 --> 00:00:34,200
+aí que eu acho que vai ficar legal mais fácil. Perfeito! No package de
+
+11
+00:00:34,201 --> 00:00:35,880
+Jason, a gente vai ver que tem um monte de scripts aqui, mas eu
+
+12
+00:00:35,881 --> 00:00:38,300
+quero só usar o nosso start. Perfeito? Então vamos lá!
+
+13
+00:00:38,540 --> 00:00:40,400
+Então aqui você pode ver já o nosso joguinho e você pode ver que
+
+14
+00:00:40,401 --> 00:00:42,560
+ele tá disparando de tiro a milhão, né? Olha lá, ele tá errando todos
+
+15
+00:00:42,561 --> 00:00:44,840
+os tiros. Por quê? Porque eu só deixei a estrutura pra gente atirar nele
+
+16
+00:00:44,841 --> 00:00:47,080
+automaticamente. Aqui em cima você pode ver as predições,
+
+17
+00:00:47,200 --> 00:00:49,300
+então toda vez que a AI identifica, onde que esse patinho tá, a gente
+
+18
+00:00:49,301 --> 00:00:51,780
+vai marcar ele aqui também e atualizar o nosso score,
+
+19
+00:00:51,940 --> 00:00:53,920
+perfeito? Eu vou fazer o seguinte, eu vou fechar ele aqui pra ele não
+
+20
+00:00:53,921 --> 00:00:57,180
+ficar consumindo recursos, vou ficar brilhando aqui e não atrapalhar a gente.
+
+21
+00:00:57,460 --> 00:01:00,780
+Perfeito, então o que que eu alterei neste projeto pra nossa aula aí desse
+
+22
+00:01:00,781 --> 00:01:03,760
+módulo funcionar bem? Bom, primeiro eu criei esse nosso arquivinho aqui do layout.
+
+23
+00:01:04,000 --> 00:01:06,200
+E o layout basicamente é aquele do score que a gente viu em cima,
+
+24
+00:01:06,800 --> 00:01:08,980
+atualizar as predições e simplesmente posicionar ele ali.
+
+25
+00:01:09,040 --> 00:01:11,120
+Então, não fiz muita coisa aqui dentro desse código. O que mais?
+
+26
+00:01:11,360 --> 00:01:13,640
+Bom, aqui eu falei pra você que eu já coloquei o modelo do YOLO,
+
+27
+00:01:13,700 --> 00:01:15,860
+então, eu simplesmente baixei ele aqui. Se a gente abrir, cara, a gente pode
+
+28
+00:01:15,861 --> 00:01:17,860
+ver até que ele é bem pequenininho, ó. Então, ó, se a gente for
+
+29
+00:01:17,861 --> 00:01:19,980
+ver o modelo aqui, ó, ele tem 8 megabytes, cara, é bem pequenininho.
+
+30
+00:01:20,000 --> 00:01:22,140
+pequenininho mesmo, então vai trabalhar bem legal nele.
+
+31
+00:01:22,180 --> 00:01:23,860
+Depois eu deixo o link aqui também da onde que eu peguei esse cara,
+
+32
+00:01:24,140 --> 00:01:26,340
+mas eu quero adiantar o máximo com a gente. Então, temos um modelo por
+
+33
+00:01:26,341 --> 00:01:27,980
+aqui, o que mais que a gente vai ter? A gente vai ter o
+
+34
+00:01:27,981 --> 00:01:31,760
+nosso arquivo main, então esse arquivo main é somente relacionado ao nosso código.
+
+35
+00:01:32,060 --> 00:01:34,400
+Então, lá na main do próprio jogo, a única coisa que eu fiz foi
+
+36
+00:01:34,401 --> 00:01:37,380
+chamar a nossa função main, mandar e usar. objeto do game e trabalhar com
+
+37
+00:01:37,381 --> 00:01:39,400
+ele a partir das nossas pastinhas, assim a gente não tem que entender a
+
+38
+00:01:39,401 --> 00:01:41,480
+lógica do jogo por baixo dos panos. Perfeito, na main,
+
+39
+00:01:41,580 --> 00:01:43,660
+o que eu fiz? Eu já criei aqui o nosso worker, certo?
+
+40
+00:01:43,760 --> 00:01:46,620
+Então, igual nas aulas anteriores, a gente vai criar uma thread separada no navegador
+
+41
+00:01:46,621 --> 00:01:48,860
+pra executar este projeto. Que mais?
+
+42
+00:01:49,280 --> 00:01:51,720
+Bom, como a gente tá recebendo game, eu já adicionei lá a nossa mirinha,
+
+43
+00:01:51,800 --> 00:01:53,760
+aquela que você tá vendo no meio da tela, e eu já ativo ela
+
+44
+00:01:53,761 --> 00:01:57,140
+como invisível pra começar o projeto, mas assim que a gente receber uma mensagem
+
+45
+00:01:57,141 --> 00:01:59,500
+dessa segunda TED, né, do processo tá rodando as coisas pesadas,
+
+46
+00:01:59,800 --> 00:02:02,060
+a gente vai simplesmente pegar as coordenadas X e Y,
+
+47
+00:02:02,120 --> 00:02:04,560
+que a AI retornou, a gente vai mudar a posição aí da mira,
+
+48
+00:02:04,620 --> 00:02:07,040
+né, pra ela apontar pra onde que tá fazendo, e disparar o clique.
+
+49
+00:02:07,180 --> 00:02:10,000
+Por que disparar o clique? Obrigado! Se eu simplesmente comentar essa área aqui,
+
+50
+00:02:10,040 --> 00:02:11,880
+ó, do nosso time-out, e vou abrir ele aqui de novo, ó, a gente
+
+51
+00:02:11,881 --> 00:02:13,960
+vai ver que não vai acontecer nada, certo? Temos os patos,
+
+52
+00:02:14,000 --> 00:02:16,380
+mas eu posso clicar neles, ó. Então, o que eu tô fazendo é simulando
+
+53
+00:02:16,381 --> 00:02:18,680
+como se fosse um jogador normal, certo? Só tô estendendo aqui,
+
+54
+00:02:18,860 --> 00:02:21,160
+porque a nossa AI vai clicar e vai trabalhar como se fosse um jogador
+
+55
+00:02:21,161 --> 00:02:23,200
+normal aí pra gente. Perfeito!
+
+56
+00:02:23,300 --> 00:02:25,420
+Então, o que a gente vai fazer? Vou descomentar isso aqui e já te
+
+57
+00:02:25,421 --> 00:02:28,060
+explico o que tá acontecendo. Então, o Pixie.js, por baixo dos panos,
+
+58
+00:02:28,100 --> 00:02:30,520
+tá executando um canvas, né? Todo aquele objeto ali é um objeto canvas do
+
+59
+00:02:30,521 --> 00:02:32,680
+HTML e eu quero simplesmente tirar um print dele. Então,
+
+60
+00:02:32,820 --> 00:02:36,400
+eu pego o canvas que a gente existe nessa página, crio esse ImageBitmap,
+
+61
+00:02:36,460 --> 00:02:38,560
+né? Que já é padrão do próprio JavaScript, a gente passa uma imagem pra
+
+62
+00:02:38,561 --> 00:02:41,460
+ele, ele simplesmente volta um print pra mim. gente e eu envio aí pro
+
+63
+00:02:41,461 --> 00:02:44,680
+nosso worker, né, pra nossa thread secundária e vai processar esses dados.
+
+64
+00:02:44,760 --> 00:02:47,460
+Então pensa o seguinte, na thread principal a gente nunca processa nada.
+
+65
+00:02:47,680 --> 00:02:49,700
+A thread principal simplesmente extrai os dados que a gente precisa,
+
+66
+00:02:50,060 --> 00:02:52,420
+manda lá pra thread secundária e quando a thread secundária estiver pronta,
+
+67
+00:02:52,540 --> 00:02:55,980
+ela só atualiza a nossa tela, disparando eventos e assim por diante.
+
+68
+00:02:56,280 --> 00:02:58,660
+Perfeito, vamos dar uma olhada no worker então, como ele ficou. Então, a única
+
+69
+00:02:58,661 --> 00:03:01,080
+coisa que eu fiz foi importar o TensorFlow.js aqui em cima,
+
+70
+00:03:01,140 --> 00:03:04,180
+então o TensorFlow.js já tá bonitão, coloquei aonde está o modelo pra gente trabalhar,
+
+71
+00:03:04,260 --> 00:03:06,440
+mas repara que eu não carreguei o modelo, não fiz nada com ele.
+
+72
+00:03:06,500 --> 00:03:08,780
+A única coisa que a gente precisa ver é que ele está disparando.
+
+73
+00:03:08,860 --> 00:03:11,620
+Então, dado que chegou a mensagem predict aí, que é o tipo do evento
+
+74
+00:03:11,621 --> 00:03:14,900
+que a gente quer, ele vai aí processar os dados e enviar nesse formato.
+
+75
+00:03:14,980 --> 00:03:16,720
+Então, o que a gente precisa? A gente precisa do x, a gente precisa
+
+76
+00:03:16,721 --> 00:03:18,740
+do y, e o score, que é a confiança aí de quanto que o
+
+77
+00:03:18,741 --> 00:03:21,320
+modelo realmente acha que tem uma pipa, né? Lembra que a gente tá fazendo
+
+78
+00:03:21,321 --> 00:03:23,700
+aqui com o formato de pipas. Uma outra coisa que você pode olhar aqui,
+
+79
+00:03:23,760 --> 00:03:25,900
+interessante, é que tem esse arquivo labels.json. Então,
+
+80
+00:03:25,960 --> 00:03:27,980
+aqui no modelo, a gente tem esse labels. E aí, você pode ver tudo.
+
+81
+00:03:28,000 --> 00:03:30,940
+o Dwayne que o modelo identificaria, então você pode testar com várias outras imagens
+
+82
+00:03:30,941 --> 00:03:33,140
+ou jogos diferentes que ele detecta cada um desses.
+
+83
+00:03:33,300 --> 00:03:35,700
+Mas como eu falei, se você quiser criar uma classe que não existe aqui
+
+84
+00:03:35,701 --> 00:03:37,640
+e quiser treinar o modelo tem um link aí do Hugo de como que
+
+85
+00:03:37,641 --> 00:03:40,560
+ele fez todo esse processo, é um pouco mais complicado, mas vale muito a
+
+86
+00:03:40,561 --> 00:03:43,020
+pena. Perfeito, então se o projeto tá funcionando, vamos voltar lá.
+
+87
+00:03:43,220 --> 00:03:45,360
+Se tem a Miria no meio, Se ele está atirando em tudo,
+
+88
+00:03:45,720 --> 00:03:47,960
+se não tem nenhum erro aqui, significa que funcionou.
+
+89
+00:03:48,040 --> 00:03:50,880
+O que eu notei? Tem algumas configurações do navegador que impede o jogo carregar.
+
+90
+00:03:51,120 --> 00:03:53,220
+Então, já vou te mostrar como você pode corrigir isso, se você estiver passando
+
+91
+00:03:53,221 --> 00:03:55,800
+por esse problema. Então, lá no Chrome, a gente pode ir no Chrome Settings
+
+92
+00:03:55,801 --> 00:03:57,740
+System, aí você pode dar uma olhada em outro navegador, se você estiver usando.
+
+93
+00:03:58,040 --> 00:04:00,600
+Mas, o que a gente precisa fazer? A gente precisa só manter, esse Use
+
+94
+00:04:00,601 --> 00:04:02,620
+Graphics Acceleration When Available habilitado,
+
+95
+00:04:02,621 --> 00:04:05,240
+beleza? Porque ele vai usar isso aí pra poder otimizar o jogo,
+
+96
+00:04:05,380 --> 00:04:08,220
+imprimir as coisas na tela. Se tiver desabilitado, ó, vou desabilitar só pra gente
+
+97
+00:04:08,221 --> 00:04:10,920
+ver o que que acontece. Então, ó, desabilitei, o jogo já começa a dar
+
+98
+00:04:10,921 --> 00:04:14,220
+problema, perfeito? Então lembra que tem que estar com essa flagzinha aqui habilitada,
+
+99
+00:04:14,400 --> 00:04:16,240
+senão não vai funcionar. Me conta aí nos comentários se você se o projeto
+
+100
+00:04:16,241 --> 00:04:18,560
+tá rodando, se tá tudo funcional, se você tá pronto pra próxima aula,
+
+101
+00:04:18,820 --> 00:04:19,660
+que a gente já vai começar.

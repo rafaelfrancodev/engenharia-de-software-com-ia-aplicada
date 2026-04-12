@@ -1,0 +1,591 @@
+1
+00:00:09,340 --> 00:00:11,920
+Se você sente que, de repente, todo editor virou editor de AI,
+
+2
+00:00:12,100 --> 00:00:14,660
+não é impressão sua. A gente entrou numa fase em que o editor deixou
+
+3
+00:00:14,661 --> 00:00:17,420
+de ser só o lugar de digitar código. e virou ambiente de execução de
+
+4
+00:00:17,421 --> 00:00:21,140
+agentes de inteligência artificial. Hoje, três nomes dominam essa conversa.
+
+5
+00:00:21,200 --> 00:00:23,320
+O VS Code, que é a base de tudo, o ecossistema.
+
+6
+00:00:23,460 --> 00:00:26,260
+O Cursor, o fork que nasceu AI First e virou fenômeno.
+
+7
+00:00:26,500 --> 00:00:29,120
+E o Windsurf, outro fork do VS Code, AI First,
+
+8
+00:00:29,260 --> 00:00:31,780
+concorrente forte também do Cursor. E o ponto comum que explica,
+
+9
+00:00:31,800 --> 00:00:34,500
+muita coisa, todos beberam da mesma fonte,
+
+10
+00:00:34,740 --> 00:00:37,900
+o VS Code como plataforma. Por que que todo mundo fez fork do VS
+
+11
+00:00:37,901 --> 00:00:40,380
+Code, mano? O VS Code virou o Chromium dos editores,
+
+12
+00:00:40,520 --> 00:00:43,300
+por motivo simples, ecossistema e familiaridade. Você já tem os atalhos na mão,
+
+13
+00:00:43,380 --> 00:00:45,740
+já tem o sistema de extensões, temas, debugger,
+
+14
+00:00:45,820 --> 00:00:48,440
+terminal, integração com Git e o editor já é uma plataforma plugável.
+
+15
+00:00:48,600 --> 00:00:51,220
+Então, em vez de inventar uma ideia do zero, essas empresas fizeram movimento óbvio,
+
+16
+00:00:51,300 --> 00:00:53,640
+pegar uma base sólida e colocar a AI como principal camada.
+
+17
+00:00:53,740 --> 00:00:56,240
+Tem esse podcast, inclusive, de dos fundadores do Cursor, o Aman Sanger,
+
+18
+00:00:56,520 --> 00:00:58,980
+em que ele conta toda essa história. Ele descreve o Cursor como editor que
+
+19
+00:00:58,981 --> 00:01:01,200
+compete diretamente com o VS Code, o que pra mim é curioso.
+
+20
+00:01:01,300 --> 00:01:04,020
+É fork que veio pra aterrorizar a visão do original. Já o Cursor é
+
+21
+00:01:04,021 --> 00:01:06,400
+produto da Hemisphere, fundado em 2022, e mano,
+
+22
+00:01:06,580 --> 00:01:11,340
+o volume de investimento virou notícia no mundo inteiro. O Cursor levantou sozinho 2.3
+
+23
+00:01:11,341 --> 00:01:15,740
+bilhões de dólares numa rodada, com valor de mercado reportado de 29.3 bilhões de
+
+24
+00:01:15,741 --> 00:01:18,520
+dólares. Além disso, ele já tinha chegado à marca de 9.9 bilhões de dólares
+
+25
+00:01:18,521 --> 00:01:21,180
+depois de levantar 900 milhões. E aí a gente fica doido,
+
+26
+00:01:21,280 --> 00:01:23,640
+né? Por que o investidor ama isso, né? Porque o IDE, mais agente,
+
+27
+00:01:23,760 --> 00:01:26,540
+mexe diretamente no custo mais caro da indústria, o tempo de DEV.
+
+28
+00:01:26,940 --> 00:01:29,680
+No caso do Windsurf, ele veio de plugin bastante conhecido chamado Coding,
+
+29
+00:01:29,760 --> 00:01:32,040
+alternativa ao autocomplete com o AI do GitHub e o CodePalette, e isso é
+
+30
+00:01:32,041 --> 00:01:34,820
+uma loucura. Mano, forte esse projeto open source, valendo bilhões de dólares,
+
+31
+00:01:34,940 --> 00:01:37,420
+até a onda de AI, eu pessoalmente nunca tinha visto isso. A mudança de
+
+32
+00:01:37,421 --> 00:01:40,980
+chave foi sair do autocomplete e chat para o editor que executa tarefas.
+
+33
+00:01:41,100 --> 00:01:43,880
+E falando em investimento, mano, o windsurf também tem números bem sólidos.
+
+34
+00:01:44,000 --> 00:01:47,860
+Se liga só, o Codium anunciou 150 milhões de dólares em captação a 1.2
+
+35
+00:01:47,861 --> 00:01:50,540
+bilhões de dólares em valor de mercado. Uma curiosidade legal sobre é que a
+
+36
+00:01:50,541 --> 00:01:53,320
+OpenAI quase comprou o Windsurf por 3 bilhões de dólares,
+
+37
+00:01:53,560 --> 00:01:55,740
+mas depois saiu a notícia de que o acordo não foi pra frente.
+
+38
+00:01:56,000 --> 00:01:58,800
+Eu não sei você, mano, mas com mais de uma década trabalhando em software,
+
+39
+00:01:59,000 --> 00:02:01,140
+eu nunca vi projeto a pensar se valer tanto.
+
+40
+00:02:01,360 --> 00:02:03,480
+É o que sempre levanta a nossa dúvida se é a bolha ou a
+
+41
+00:02:03,481 --> 00:02:06,720
+evolução na nossa área acontecendo mesmo. O VS Code é o pioneiro e hoje
+
+42
+00:02:06,721 --> 00:02:08,860
+eu trabalho Eu trabalho diretamente com windsurf, trabalho na gringa,
+
+43
+00:02:09,020 --> 00:02:11,600
+e o VS Code pra coisas da IW Academy e, claro, da nossa posse.
+
+44
+00:02:11,680 --> 00:02:13,660
+E eu vou te falar que, pra mim, mano, eu não sinto muita diferença
+
+45
+00:02:13,661 --> 00:02:15,500
+entre e o outro. Eu não sei se é porque eu não fui ao
+
+46
+00:02:15,501 --> 00:02:17,920
+fundo, é porque cada tem diferencial, mas na prática, pra mim, é a mesma
+
+47
+00:02:17,921 --> 00:02:21,360
+coisa. Hoje, o chat do VS Code tem três agências de AI nativos.
+
+48
+00:02:21,500 --> 00:02:23,740
+Ele tem o ASCII, que são pra perguntas rápidas. se tirar dúvidas, explicar o
+
+49
+00:02:23,741 --> 00:02:26,020
+código. Tem o edit, que você quer mudanças controladas,
+
+50
+00:02:26,100 --> 00:02:29,320
+né, pode seguir guias. O plan é interessante porque ele existe justamente para reduzir
+
+51
+00:02:29,321 --> 00:02:31,680
+o caos em tarefa grande. Ele cria plano, você aprova,
+
+52
+00:02:31,800 --> 00:02:33,860
+e só depois vai pra execução. Eu, aqui no meu dia a dia,
+
+53
+00:02:33,960 --> 00:02:36,200
+eu tento discutir o plano com a AI antes de pedir pra ela implementar
+
+54
+00:02:36,201 --> 00:02:38,380
+algo novo. Ela olha o arquivo da minha pasta, busca a documentação,
+
+55
+00:02:38,460 --> 00:02:40,700
+me fala, faça perguntas e só quando eu estou satisfeito é que eu vou
+
+56
+00:02:40,701 --> 00:02:42,980
+para a próxima etapa que é a implementação. E o Agent é modo que
+
+57
+00:02:42,981 --> 00:02:45,100
+faz acontecer. Ele pode operar de forma mais autônoma,
+
+58
+00:02:45,220 --> 00:02:48,200
+iterando e usando ferramentas. É ele que de fato executa plano e provavelmente o
+
+59
+00:02:48,201 --> 00:02:50,760
+lugar que eu mais passo tempo no meu dia trabalhando. Para algumas aulas é
+
+60
+00:02:50,761 --> 00:02:53,560
+ideal que você tenha editor que tenha AI integrada com o VS Code para
+
+61
+00:02:53,561 --> 00:02:56,020
+conseguir acompanhar o os exemplos de AI que eu vou mostrar ao longo do
+
+62
+00:02:56,021 --> 00:02:58,920
+módulo. Olhando para o GitHub Copilot, existe plano gratuito que eu acredito ser suficiente
+
+63
+00:02:58,921 --> 00:03:01,340
+para você seguir o curso. Mas eu, Eric, uso o Copilot Pro,
+
+64
+00:03:01,420 --> 00:03:04,100
+que deve me custar uns 200 reais por mês, mais ou menos para mim.
+
+65
+00:03:04,280 --> 00:03:07,580
+É investimento que vem valendo cada centavo, mas fica por sua conta escolher qual
+
+66
+00:03:07,581 --> 00:03:09,540
+que é o melhor caminho para você. Ao longo do curso, eu vou te
+
+67
+00:03:09,541 --> 00:03:12,100
+mostrar vários exemplos. várias alternativas gratuitas também, mas nesse momento,
+
+68
+00:03:12,280 --> 00:03:15,100
+você muito provavelmente já deve ter acesso a alguma ferramenta similar,
+
+69
+00:03:15,180 --> 00:03:17,660
+algum editor com AI, então bora seguir. Uma das coisas que mais me chamaram
+
+70
+00:03:17,661 --> 00:03:20,380
+atenção no VS Code é que ele te permite criar agentes customizáveis,
+
+71
+00:03:20,520 --> 00:03:22,760
+que são personas configuráveis como esse aí da imagem.
+
+72
+00:03:22,860 --> 00:03:26,280
+Na prática, são arquivos de configuração com prontes específicos que você pode pensar como
+
+73
+00:03:26,281 --> 00:03:28,680
+identidades diferentes, que são tarefas repetitivas,
+
+74
+00:03:28,900 --> 00:03:31,800
+que você ou seu time sempre fazem antes de lançar uma nova funcionalidade.
+
+75
+00:03:31,900 --> 00:03:33,920
+Você pode definir quais ferramentas ele pode ter acesso,
+
+76
+00:03:34,160 --> 00:03:36,240
+qual é o modelo que ele deve usar e toda uma instrução para uma
+
+77
+00:03:36,241 --> 00:03:39,160
+tarefa granular. Eu vou me aprofundar no uso de agentes customizados em outro módulo,
+
+78
+00:03:39,260 --> 00:03:41,300
+mas é você pensar que podem existir vários subprontos por padrão,
+
+79
+00:03:41,460 --> 00:03:43,600
+aí o seu editor de consultoria que podem validar as regras que você definiu,
+
+80
+00:03:43,880 --> 00:03:46,180
+ver se os testes estão passando, se está de acordo com as boas práticas
+
+81
+00:03:46,181 --> 00:03:49,080
+de código e muito mais. Se você quiser já avançar no assunto,
+
+82
+00:03:49,200 --> 00:03:52,260
+tem a própria página do VS Code explicando como fazer multiagentes funcionarem no seu
+
+83
+00:03:52,261 --> 00:03:54,300
+editor. É só chegar aqui na descrição que tem link. Em conclusão,
+
+84
+00:03:54,400 --> 00:03:56,800
+é pensar que no dia a dia você pode ter pequenos robôs trabalhando lado
+
+85
+00:03:56,801 --> 00:03:59,660
+a lado de você, fazendo diferentes coisas. tarefas e tendo certeza que o projeto
+
+86
+00:03:59,661 --> 00:04:04,020
+faz sentido. Eu vejo que tem muita gente criando apps completos em plataformas de
+
+87
+00:04:04,021 --> 00:04:06,240
+criação de apps na base do VibeCoding, na base do Prompt,
+
+88
+00:04:06,460 --> 00:04:09,880
+sem sequer olhar o código gerado e ao longo do tempo acabam sendo penalizados
+
+89
+00:04:09,881 --> 00:04:13,160
+com o software impossível de manter. A diferença entre programar no editor como VS
+
+90
+00:04:13,161 --> 00:04:15,480
+Code e programar por Por prompt, numa plataforma tipo Lovable,
+
+91
+00:04:15,780 --> 00:04:18,540
+não é só preferência, mano, é controle. Quando você usa editor de código,
+
+92
+00:04:18,600 --> 00:04:22,060
+VS Code, JetBrains, Windsurf, você tem a visibilidade de governança que tá indo pra
+
+93
+00:04:22,061 --> 00:04:25,140
+produção. Você consegue ler, testar, versionar, revisar e auditar cada linha.
+
+94
+00:04:25,240 --> 00:04:27,280
+Já tem plataformas que geram o app inteiro a partir de prompt.
+
+95
+00:04:27,480 --> 00:04:29,740
+E é fácil cair na armadilha do Tá bonito, mano? Então tá certo.
+
+96
+00:04:29,760 --> 00:04:32,260
+E eu vou te contar negócio, mano, software raramente quebra por aparência,
+
+97
+00:04:32,380 --> 00:04:34,800
+ele quebra por lógica, segurança, estado, permissões e dados.
+
+98
+00:04:34,960 --> 00:04:37,700
+AI acelera muito, mas o output precisa ser tratado como se fosse pull request
+
+99
+00:04:37,701 --> 00:04:40,300
+de alguém que você não conhece. Pode vir com atalhos perigosos,
+
+100
+00:04:40,380 --> 00:04:42,700
+como autenticação falha, validação inexistentes,
+
+101
+00:04:42,940 --> 00:04:45,420
+permissões adertas. Pode vir com padrões ruins, então auto-acreditação.
+
+102
+00:04:45,440 --> 00:04:47,800
+complemento, duplicação de código e gambiarra pra funcionar.
+
+103
+00:04:47,880 --> 00:04:50,520
+Pode vir também com lógicas incompletas né, o cliente escreve texto onde era pra
+
+104
+00:04:50,521 --> 00:04:53,680
+ser número e quebra o sistema inteiro. Em editor você naturalmente encaixa isso num
+
+105
+00:04:53,681 --> 00:04:56,020
+processo com code review, linters, testes automatizados,
+
+106
+00:04:56,120 --> 00:04:59,020
+CICG, auditoria de dependências, observabilidade e logs de C.
+
+107
+00:04:59,100 --> 00:05:01,120
+O Prompt-to-App tende a esconder o essencial.
+
+108
+00:05:01,220 --> 00:05:03,520
+Limites e contratos. Em Apps Reais, o que salva o seu projeto é o
+
+109
+00:05:03,521 --> 00:05:06,040
+contrato de API, as regras de atualização, validação consistente,
+
+110
+00:05:06,300 --> 00:05:09,380
+limites de acesso ao banco, migrações ou versões de schema, testes automatizadas e por
+
+111
+00:05:09,381 --> 00:05:12,200
+aí vai. Plataformas que abstraem tudo pra você ir mais rápido,
+
+112
+00:05:12,360 --> 00:05:14,760
+mas também deixam você não ver quando o app está sendo montado com cola
+
+113
+00:05:14,761 --> 00:05:17,200
+quente. Se você vai usar AI, sempre defina a receita.
+
+114
+00:05:17,640 --> 00:05:19,780
+como nunca acessar o banco de dados direto do front-end,
+
+115
+00:05:20,100 --> 00:05:23,260
+toda rota exige autorização customizada, toda entrada do usuário é validada,
+
+116
+00:05:23,320 --> 00:05:26,500
+tem esquema por trás sem secrets ou acesso direto ao banco de dados no
+
+117
+00:05:26,501 --> 00:05:30,200
+client, sem concatenar SQL, sem permissões amplas por padrão caso completo da minha experiência
+
+118
+00:05:30,201 --> 00:05:33,000
+né, eu tava criando software completo no lovable na primeira semana Mano,
+
+119
+00:05:33,040 --> 00:05:35,260
+eu vou te falar que saiu perfeito, ele saiu bonito, tava rado, parecia pronto
+
+120
+00:05:35,261 --> 00:05:37,960
+pra vender Só que depois começou o bug em cima de bug Eu gastava
+
+121
+00:05:37,961 --> 00:05:41,320
+mais tempo corrigindo regressão do que evoluindo o produto Até bater o limite do
+
+122
+00:05:41,321 --> 00:05:43,880
+plano O que era velocidade virou loop de retrabalho E eu decidi clonar o
+
+123
+00:05:43,881 --> 00:05:46,120
+projeto no VS Code e encarar como se fosse projeto de verdade Foi aí,
+
+124
+00:05:46,200 --> 00:05:48,400
+meus amigos, que eu vi o tamanho do problema Eu tive que reescrever grande
+
+125
+00:05:48,401 --> 00:05:50,480
+parte do parte do código, porque ele não tinha o mínimo de segurança.
+
+126
+00:05:50,620 --> 00:05:53,060
+O front-end tinha acesso irrestrito ao banco de dados.
+
+127
+00:05:53,220 --> 00:05:55,620
+Se alguém mal-intencionado descobrisse como aquilo estava funcionando,
+
+128
+00:05:55,800 --> 00:05:58,120
+poderia simplesmente injetar valores, apagar registros,
+
+129
+00:05:58,240 --> 00:06:01,340
+remover todos os itens do banco e pior, fazer isso sem muita dificuldade,
+
+130
+00:06:01,420 --> 00:06:03,520
+porque as camadas de proteção praticamente não existiam.
+
+131
+00:06:03,600 --> 00:06:05,980
+Foi aí que caiu a ficha, mano. Não? não basta gerar app. Esse tipo
+
+132
+00:06:05,981 --> 00:06:08,820
+de falha é exatamente o tipo de coisa que fluxo de trabalho tradicional pega
+
+133
+00:06:08,821 --> 00:06:11,800
+rápido com review, testes e políticas. Por isso, temos que usar AI unida a
+
+134
+00:06:11,801 --> 00:06:13,980
+todos os cintos de utilidades que já estamos acostumados,
+
+135
+00:06:14,140 --> 00:06:17,120
+assim como os processos como code review, testes automatizados e mais.
+
+136
+00:06:17,340 --> 00:06:20,160
+Existem muitos relatos de cagadas em projetos de Vibecode e esse aqui foi dos
+
+137
+00:06:20,161 --> 00:06:23,600
+que mais repercutiu por todo mundo. agente de AI de Coding deletou banco de
+
+138
+00:06:23,601 --> 00:06:26,360
+dados em produção. Esse é exemplo do risco de dar o poder de execução
+
+139
+00:06:26,361 --> 00:06:28,580
+sem escopo e sem trava de segurança. AI ajuda,
+
+140
+00:06:28,680 --> 00:06:32,320
+mas não é inteligente no sentido humano. Ela prediz próximos tokens e aprende a
+
+141
+00:06:32,321 --> 00:06:35,320
+partir de muito conteúdo público, que frequentemente não é o padrão de engenharia que
+
+142
+00:06:35,321 --> 00:06:37,500
+você quer em produção. Então, a postura correta é,
+
+143
+00:06:37,660 --> 00:06:40,380
+use a AI para acelerar, mas trate a saída como não confiável.
+
+144
+00:06:40,480 --> 00:06:42,840
+Confiar e conferir sempre. Revisão, testes,
+
+145
+00:06:42,940 --> 00:06:45,260
+políticas, escopos, segurança e observabilidade. Então, por agora,
+
+146
+00:06:45,500 --> 00:06:47,580
+escolha editor que tenha funcionalidade de AI integrada,
+
+147
+00:06:47,660 --> 00:06:50,580
+que daqui pra frente vamos usar muita inteligência artificial para os nossos projetos.
+
+148
+00:06:50,660 --> 00:06:52,020
+Então, bora pra nossa próxima aula!

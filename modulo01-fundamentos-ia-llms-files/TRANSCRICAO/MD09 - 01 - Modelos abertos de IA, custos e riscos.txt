@@ -1,0 +1,383 @@
+1
+00:00:04,300 --> 00:00:06,900
+E esses dias eu tive uma dúvida. Como será que se faz emulador de
+
+2
+00:00:06,901 --> 00:00:09,720
+videogame antigo? E eu vi esse projeto há muitos anos. emulador de Game Boy
+
+3
+00:00:09,721 --> 00:00:13,040
+feito em WebAssembly e roda no navegador. E eu sempre tive essa curiosidade de
+
+4
+00:00:13,041 --> 00:00:15,400
+saber como são feitos. E eu perguntei pro chat do EPT e pra minha
+
+5
+00:00:15,401 --> 00:00:17,940
+surpresa, Ele mandou algo como, não posso te ajudar a piratear jogos,
+
+6
+00:00:18,200 --> 00:00:21,120
+compre uma cópia legal e se vire. Eu não tava pensando em piratear nada,
+
+7
+00:00:21,220 --> 00:00:24,000
+eu tava apenas curioso e pensei, putz, é verdade, existem regras de censura nos
+
+8
+00:00:24,001 --> 00:00:26,980
+modelos de LLMs populares. E nem tudo você pode perguntar ou mencionar,
+
+9
+00:00:27,060 --> 00:00:29,720
+porque pode dar problemas até com a justiça, dependendo do país em que atua.
+
+10
+00:00:29,800 --> 00:00:31,840
+Eu pensei, bom, eu já vi gente gerando imagem com concorrentes,
+
+11
+00:00:31,860 --> 00:00:34,540
+o conteúdo dos outros. Então deve ter uma forma de não ser bloqueado pela
+
+12
+00:00:34,541 --> 00:00:36,940
+AI. E foi aí que eu conheci os modelos de LLM open source e
+
+13
+00:00:36,941 --> 00:00:39,360
+sem censura. Quando falamos modelo open source,
+
+14
+00:00:39,460 --> 00:00:41,980
+muita gente imagina Linux, Node.js, bibliotecas de código aberto,
+
+15
+00:00:42,020 --> 00:00:43,880
+em que você abre o GitHub e consegue ver linha a linha do que
+
+16
+00:00:43,881 --> 00:00:46,240
+foi usado para gerar o produto final. Mas no mundo de LLM,
+
+17
+00:00:46,400 --> 00:00:49,780
+quase sempre o que existe é os openworks. você consegue baixar os pesos do
+
+18
+00:00:49,781 --> 00:00:51,940
+modelo e rodar onde quiser, mas nem sempre tem acesso a base de dados
+
+19
+00:00:51,941 --> 00:00:54,100
+usada no treinamento ou pipeline de treino. Ou seja,
+
+20
+00:00:54,380 --> 00:00:57,340
+aberto aqui é mais o downloadável ou rodável do que reproduzível,
+
+21
+00:00:57,440 --> 00:01:00,200
+como projeto no JS que você pode baixar e reproduzir o programa do zero
+
+22
+00:01:00,201 --> 00:01:03,280
+na sua máquina. Inclusive, tem esse site bem legal sobre modelos de LLNs abertos
+
+23
+00:01:03,281 --> 00:01:05,460
+para uso comercial. E você pode simplesmente rodar na sua máquina,
+
+24
+00:01:05,620 --> 00:01:07,880
+se tiver recursos de CPU, GPU e RAM suficientes.
+
+25
+00:01:07,980 --> 00:01:10,420
+Eu uso aqui para os meus testes o site do olhama.com, que vou falar
+
+26
+00:01:10,421 --> 00:01:12,720
+pouco melhor sobre ele mais pra frente. Mas funciona como comando docker.
+
+27
+00:01:12,840 --> 00:01:14,980
+Rodou o olhama, pula no nome do modelo, ele baixa. Rodou o olhama,
+
+28
+00:01:15,080 --> 00:01:17,800
+serve. Ele executa e você pode acessar o modelo via API REST ou até
+
+29
+00:01:17,801 --> 00:01:19,960
+via a interface do olhama. E lá você encontra os recursos. os modelos mais
+
+30
+00:01:19,961 --> 00:01:22,340
+poderosos, também como o Llama 3.0 da Meta,
+
+31
+00:01:22,440 --> 00:01:24,480
+o Gemma do Google e o GPT OSS da OpenAI,
+
+32
+00:01:24,580 --> 00:01:26,780
+que podem suportar bilhões de parâmetros no contexto de próprio.
+
+33
+00:01:26,940 --> 00:01:29,660
+Ah, e quer modelo sem censura pra perguntar o que quiser 100% offline e
+
+34
+00:01:29,661 --> 00:01:31,780
+sem risco? Só pesquisar pela tag direto no site do Llama,
+
+35
+00:01:31,880 --> 00:01:35,480
+baixar e rodar. Simples assim. Existem várias vantagens e desvantagens em rodar modelos abertos.
+
+36
+00:01:35,500 --> 00:01:38,640
+abertos como esses que eu mencionei. Principalmente se você tá prototipando em casa.
+
+37
+00:01:38,780 --> 00:01:41,120
+O custo pode cair muito ao invés de pagar provedor se você tem,
+
+38
+00:01:41,160 --> 00:01:44,380
+por exemplo, PC game. Você monta uma startup usando apenas os recursos que você
+
+39
+00:01:44,381 --> 00:01:47,120
+já tem. Outra grande vantagem é a privacidade de controle. Se você roda local,
+
+40
+00:01:47,340 --> 00:01:51,080
+você controla logs, retenção de dados sensíveis e não precisa enviar prompts pra ter
+
+41
+00:01:51,081 --> 00:01:53,820
+save. Hoje, por mais que as empresas nos digam que não usam os nossos
+
+42
+00:01:53,821 --> 00:01:56,560
+dados pra treinamento, eu não sei bem disso, mano. Afinal, tudo é registrado,
+
+43
+00:01:56,760 --> 00:01:59,740
+tudo tem rastro e, hoje em dia, modelos GI estão acessando a nossa máquina.
+
+44
+00:02:00,000 --> 00:02:03,280
+Nossas variáveis de ambiente, nossos repositórios, tudo sem qualquer tipo de restrição nossa.
+
+45
+00:02:03,420 --> 00:02:06,840
+E, claro, customização. Você consegue fazer processos como criar modelos especialistas,
+
+46
+00:02:06,980 --> 00:02:10,900
+refinar o modelo. treinando com diferentes contextos e embutir produtos sem depender de limites
+
+47
+00:02:10,901 --> 00:02:15,140
+de API. A OpenAI, inclusive, descreve o GPT-OSS como Open Weight para customizar e
+
+48
+00:02:15,141 --> 00:02:17,600
+rodar em qualquer lugar. Eu te mostrei que o futuro das grandes empresas que
+
+49
+00:02:17,601 --> 00:02:20,720
+fornecem modelos de LLM, em sua grande maioria, ainda não são sustentáveis e,
+
+50
+00:02:20,760 --> 00:02:23,300
+muito provavelmente, preços podem mudar muito em breve. Modelo de negócio?
+
+51
+00:02:23,320 --> 00:02:25,860
+e mais. Se amanhã o provedor muda o preço, rate limit ou remove o
+
+52
+00:02:25,861 --> 00:02:28,980
+modelo, você e seu produto não param. Mas nem tudo são flores.
+
+53
+00:02:29,160 --> 00:02:32,020
+É aqui onde muita gente se engana. Eu fiz uma grande pesquisa pra montar
+
+54
+00:02:32,021 --> 00:02:34,840
+laboratório de AI aqui em casa. Compraram umas placas de vídeo parrudas e todo
+
+55
+00:02:34,841 --> 00:02:36,960
+o kit. E eu quase caí da cadeira quando eu vi o preço.
+
+56
+00:02:37,080 --> 00:02:39,240
+Quando você lê sem pagar por token, não significa de graça.
+
+57
+00:02:39,260 --> 00:02:41,360
+Você paga com GPUs, energia,
+
+58
+00:02:41,680 --> 00:02:43,980
+refrigeração, manutenção, observabilidade,
+
+59
+00:02:44,140 --> 00:02:46,880
+escalonamento, engenharia de distribuição Ou seja,
+
+60
+00:02:47,060 --> 00:02:49,480
+uma vez que você vai usar modelos hospedados em seus próprios servidores,
+
+61
+00:02:49,680 --> 00:02:52,940
+você quer expor ao mundo Pra que clientes possam executar tarefas em paralelo,
+
+62
+00:02:53,000 --> 00:02:55,740
+e é trabalho afrontável E isso não é teoria, existem relatos bem legais inconsistente
+
+63
+00:02:55,741 --> 00:02:59,040
+de que manter toda essa infraestrutura para AI em escala queima bilhões de dólares.
+
+64
+00:02:59,220 --> 00:03:02,160
+A OpenAI é grande exemplo disso. Toda hora rola uma discussão sobre o tanto
+
+65
+00:03:02,161 --> 00:03:05,040
+de dinheiro que eles estão queimando, mostra o quão caro é sustentar isso no
+
+66
+00:03:05,041 --> 00:03:07,160
+mundo real. E por fim, algo que ninguém te fala, não é porque é
+
+67
+00:03:07,161 --> 00:03:09,480
+Open que significa use como quiser. exemplo famoso,
+
+68
+00:03:09,580 --> 00:03:11,800
+licenças do tipo Yama, da Meta, tem claro que Páusulas e restrições,
+
+69
+00:03:11,880 --> 00:03:14,120
+por exemplo, limites de uso por tamanho de organizações.
+
+70
+00:03:14,300 --> 00:03:16,320
+Tá, Eric? E os modelos sem censura, mano? Sem censura,
+
+71
+00:03:16,360 --> 00:03:19,140
+normalmente, quer dizer modelos feitos especificamente para responder sobre qualquer coisa.
+
+72
+00:03:19,280 --> 00:03:22,400
+Em modelo com filtros, você pode receber recusas até em coisas legítimas,
+
+73
+00:03:22,480 --> 00:03:25,940
+por excesso de cautela do próprio modelo. Você pode conseguir respostas sobre assuntos que
+
+74
+00:03:25,941 --> 00:03:28,940
+você não deveria automatizar. E ó, isso pode virar problema legal,
+
+75
+00:03:29,160 --> 00:03:31,600
+ético ou até de segurança. exemplo bom que eu citei no início desse vídeo,
+
+76
+00:03:31,720 --> 00:03:34,500
+que eu queria criar emulador de videogame antigo. A criação de emuladores em geral,
+
+77
+00:03:34,640 --> 00:03:37,180
+não é ilegal por si só, quando feita sem código proprietário.
+
+78
+00:03:37,280 --> 00:03:40,300
+E com engenharia reversa limpa, o problema costuma estar na distribuição ou uso indevido
+
+79
+00:03:40,301 --> 00:03:42,700
+dos jogos. E sim, alguns chats mainstream, com chats repetidos,
+
+80
+00:03:42,720 --> 00:03:45,300
+podem recusar o assunto inteiro pra evitar a zona cinzeita.
+
+81
+00:03:45,400 --> 00:03:47,780
+Já o modelo sem censura tende a responder sem feira. Só que,
+
+82
+00:03:47,840 --> 00:03:51,200
+em produto real, isso pede governança. Você não quer assistente ensinando qualquer coisa,
+
+83
+00:03:51,320 --> 00:03:53,960
+só que dá. Então, o uso de modelo sem censura mais se aplica pra
+
+84
+00:03:53,961 --> 00:03:57,260
+você em seu uso pessoal na sua máquina, mas não pra exportar pra clientes.
+
+85
+00:03:57,320 --> 00:04:00,620
+Porque pode trazer riscos legais. na sua empresa. Modelos fechados ou as APs,
+
+86
+00:04:00,700 --> 00:04:04,060
+porque ainda faz sentido, especialmente em escala. Na minha singela opinião e experiência,
+
+87
+00:04:04,260 --> 00:04:07,820
+ainda vale a pena pagar por modelos fechados quando se trata de projetos empresariais.
+
+88
+00:04:07,960 --> 00:04:10,240
+Hoje, aqui estamos usando o Hub de AIs, que eu vou te mostrar em
+
+89
+00:04:10,241 --> 00:04:13,420
+outro vídeo, em que você pode trocar o modelo. Não necessariamente pagar a OpenAI
+
+90
+00:04:13,421 --> 00:04:16,460
+ou o Google diretamente. mas pagar o HUB e aí distribuir o dinheiro para
+
+91
+00:04:16,461 --> 00:04:18,720
+essas empresas. Assim, você tem liberdade para escolher o que mais se adapta para
+
+92
+00:04:18,721 --> 00:04:21,020
+o perfil e orçamento do seu projeto. Na próxima aula,
+
+93
+00:04:21,080 --> 00:04:23,820
+eu vou te falar também sobre orquestrador de modelos que você pode usar esses
+
+94
+00:04:23,821 --> 00:04:26,820
+modelos públicos, localmente, e te explicar a diferença entre eles.
+
+95
+00:04:26,960 --> 00:04:29,500
+Espero que essa aula tenha superado suas expectativas. Eu sou o Eric Wendel e
+
+96
+00:04:29,501 --> 00:04:30,140
+te vejo na próxima aula.

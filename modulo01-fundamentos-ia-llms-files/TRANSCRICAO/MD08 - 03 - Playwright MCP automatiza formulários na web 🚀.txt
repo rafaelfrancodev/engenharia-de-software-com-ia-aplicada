@@ -1,0 +1,1315 @@
+1
+00:00:08,210 --> 00:00:11,510
+É, meus amigos, a parada ficou séria, hein. Agora com simples prompt direto do
+
+2
+00:00:11,511 --> 00:00:14,330
+seu editor de código ou cliente de LLM, pode fazer as EIAs,
+
+3
+00:00:14,490 --> 00:00:17,740
+navegar em sites, preencher em formulários clicar em elementos e muito mais.
+
+4
+00:00:17,860 --> 00:00:20,280
+A forma que você navega em sites tá mudando e nesse vídeo eu vou
+
+5
+00:00:20,281 --> 00:00:22,600
+te mostrar o quão incrível é isso. Eu vou usar o Playwright MCP do
+
+6
+00:00:22,601 --> 00:00:25,040
+ponto de vista de usuário para acessar diferentes páginas web e,
+
+7
+00:00:25,140 --> 00:00:28,120
+claro, automatizar os processos chatos, demorados e repetitivos.
+
+8
+00:00:28,240 --> 00:00:31,320
+De bônus, vou te mostrar que se você quiser, você consegue rodar IA localmente
+
+9
+00:00:31,321 --> 00:00:33,980
+na sua máquina. para executar as mesmas tarefas e de graça.
+
+10
+00:00:34,260 --> 00:00:36,620
+E o MCP é uma ferramenta que ensina as reais como o ChatGPT,
+
+11
+00:00:36,740 --> 00:00:39,600
+Gemini ou similares a como usar uma ferramenta para navegar nos sites,
+
+12
+00:00:39,820 --> 00:00:42,500
+girar código e fazer tudo o que você faria como usuário comum navegando em
+
+13
+00:00:42,501 --> 00:00:45,480
+páginas de forma automatizada. Eu usei o Playwright MCP recentemente para preencher a página
+
+14
+00:00:45,481 --> 00:00:47,600
+de software de gestão de tarefas na empresa em que eu trabalho.
+
+15
+00:00:47,880 --> 00:00:51,260
+de mais de 30 tarefas preenchidas, assinadas pra alguém e muito bem organizadas que
+
+16
+00:00:51,261 --> 00:00:54,040
+eu criei só entregando arquivo de texto. O time ficou bastante surpreso com a
+
+17
+00:00:54,041 --> 00:00:56,600
+velocidade que a parada funcionou e como isso vai tornar tudo mais produtivo.
+
+18
+00:00:56,700 --> 00:00:58,700
+Eu sei que você até tá na curiosidade pra ver a parada funcionando, então
+
+19
+00:00:58,701 --> 00:01:00,520
+eu já vou direto ao ponto. Eu vou usar o VS Code no repositório
+
+20
+00:01:00,521 --> 00:01:03,780
+vazio, vou rodar alguns prompts e automaticamente o Playwright MCP vai navegar.
+
+21
+00:01:03,800 --> 00:01:07,060
+nas páginas, entender o contexto e já preencher os formulários automaticamente pra nós.
+
+22
+00:01:07,160 --> 00:01:09,260
+Então chega de falar e bora pra demo.
+
+23
+00:01:09,580 --> 00:01:12,220
+Pra você entender o contexto então, eu sou palestrante de longa data,
+
+24
+00:01:12,300 --> 00:01:15,600
+já fiz palestras em inglês, português, espanhol e ficaram em muitos lugares aí pelo
+
+25
+00:01:15,601 --> 00:01:17,720
+mundo inteiro. E o que eu mais uso é essa plataforma bonitona aqui, que
+
+26
+00:01:17,721 --> 00:01:20,840
+basicamente agrega todos os temas em diferentes edições. que eu falo também.
+
+27
+00:01:20,880 --> 00:01:23,340
+Então eu posso vir aqui e falar, ó cara, eu quero a minha biografia
+
+28
+00:01:23,341 --> 00:01:26,120
+aqui, ó, em português, né, ó. Olha que legal, até 2023 eu ganhei uma
+
+29
+00:01:26,121 --> 00:01:28,420
+badge de dos palestrantes mais ativos do mundo, né, muito louco.
+
+30
+00:01:28,500 --> 00:01:30,760
+Bom, aqui embaixo, ó, você pode escolher também as sessões,
+
+31
+00:01:30,860 --> 00:01:33,300
+então pode escolher em inglês, pode escolher em espanhol, pode escolher em português também.
+
+32
+00:01:33,600 --> 00:01:35,900
+Então, qual que é o meu plano? Hoje dos problemas que eu tem pra
+
+33
+00:01:35,901 --> 00:01:38,440
+palestrar em eventos, por exemplo, é que os eventos mandam pra gente formulário,
+
+34
+00:01:38,480 --> 00:01:40,500
+às vezes, no Google Docs, e eu tenho que preencher esse formulário 10 vezes,
+
+35
+00:01:40,740 --> 00:01:43,340
+repetindo os meus dados pessoais e só trocando o título da palestra ou o
+
+36
+00:01:43,341 --> 00:01:46,680
+conteúdo da palestra. Então, isso aqui é uma oportunidade excelente pra demonstrar e resolver
+
+37
+00:01:46,681 --> 00:01:48,980
+o meu próprio problema e você já vê em ação o que pode acontecer.
+
+38
+00:01:49,100 --> 00:01:51,160
+Então, aqui eu vou tentar fazer negócio mais difícil. Eu vou tentar fazer,
+
+39
+00:01:51,180 --> 00:01:53,540
+Aí batei nesse site, pra ela saber qual que é os endereços né,
+
+40
+00:01:53,600 --> 00:01:56,000
+meu github, meu twitter, tá tudo aqui ó Qual é o meu título,
+
+41
+00:01:56,080 --> 00:01:58,320
+meu headline, quem que é o palestrante, se precisasse de foto ele ia pegar
+
+42
+00:01:58,321 --> 00:02:00,740
+foto daqui também E claro, escolher uma palestra aí,
+
+43
+00:02:00,920 --> 00:02:03,760
+de acordo com o que o evento está pedindo, beleza? E aqui eu tenho
+
+44
+00:02:03,761 --> 00:02:06,580
+esse formulário, então eu peguei formulário aí da Node.br, da comunidade brasileira de Node
+
+45
+00:02:06,581 --> 00:02:09,060
+aí Que eu participei Tipo, há muitos anos. Esse aqui era de 2017,
+
+46
+00:02:09,220 --> 00:02:11,000
+quando eu era dos organizadores. E esse aqui era mais ou menos o formato
+
+47
+00:02:11,001 --> 00:02:13,580
+que a gente usava. Então, você preencheia o título, a descrição, o nome,
+
+48
+00:02:13,680 --> 00:02:16,580
+o telefone e assim por diante. Então, repare. Tudo isso aqui vai se repetir,
+
+49
+00:02:16,581 --> 00:02:18,720
+se eu quiser publicar mais e mais palestras. E o que vai mudar,
+
+50
+00:02:19,060 --> 00:02:22,340
+realmente, é o título e descrição da palestra. Para que os organizadores possam,
+
+51
+00:02:22,360 --> 00:02:24,600
+realmente, validar. Então, se você viu a aula anterior,
+
+52
+00:02:24,740 --> 00:02:27,100
+você viu instalando o Playwright MCP, mas eu mostro pra você rapidinho se você
+
+53
+00:02:27,101 --> 00:02:28,960
+não viu a última aula. Então, posso vir aqui nesse link que eu já
+
+54
+00:02:28,961 --> 00:02:31,200
+deixei aqui na descrição, aqui no link fixado. E, basicamente,
+
+55
+00:02:31,240 --> 00:02:33,000
+a gente precisa instalar no seu editor. Então, no meu editor aqui, eu vou
+
+56
+00:02:33,001 --> 00:02:35,340
+usar o VS Code. Então, como que a gente pode fazer? A gente pode
+
+57
+00:02:35,341 --> 00:02:38,140
+copiar esse cara aqui, a gente vai lá no VS Code e a gente
+
+58
+00:02:38,141 --> 00:02:40,460
+clica nessa, pode ser que ele esteja colapsado né,
+
+59
+00:02:40,680 --> 00:02:43,280
+é oculto, só clicar nesse toggle bar aqui, você vai ver aqui o agente
+
+60
+00:02:43,281 --> 00:02:46,100
+de A.I. você pode configurar o seu agente, você clica nessa ferramentinha ó,
+
+61
+00:02:46,280 --> 00:02:48,100
+e aí é só ir em qualquer desses caras que aparecem aqui do lado
+
+62
+00:02:48,101 --> 00:02:50,740
+ó, como o meu já tem o playwright mcp, é só você clicar do
+
+63
+00:02:50,741 --> 00:02:54,240
+ladinho aí ó, então clica na ferramentinha e ele vai abrir este json aí,
+
+64
+00:02:54,520 --> 00:02:57,180
+então esse json Então a gente basicamente copia e cola os dados aqui.
+
+65
+00:02:57,480 --> 00:03:00,640
+Então beleza, o que eu poderia fazer? Eu simplesmente posso pegar este objeto inteiro
+
+66
+00:03:00,641 --> 00:03:03,040
+aqui ó, do Playwright, que eu já tenho alguns outros MCPs,
+
+67
+00:03:03,560 --> 00:03:08,000
+certo? Vou copiar ele e posso colar ele logo abaixo.
+
+68
+00:03:08,400 --> 00:03:11,780
+Então vai ser este cara aqui. Então,
+
+69
+00:03:11,860 --> 00:03:14,400
+salvei de lá, a gente pode dar uma olhada aqui no More,
+
+70
+00:03:14,500 --> 00:03:16,980
+a gente pode dar Start, a gente consegue ver quais ferramentas que estão ativas,
+
+71
+00:03:17,020 --> 00:03:19,820
+mas se você for agora direto nessa ferramentinha, você vai ver que o Playwright
+
+72
+00:03:19,821 --> 00:03:22,140
+já está lá e quais tarefas ele pode utilizar,
+
+73
+00:03:22,280 --> 00:03:25,740
+então ele pode navegar no site, ele pode fechar uma página, controlar detalhes da
+
+74
+00:03:25,741 --> 00:03:29,240
+página e assim por diante. que a gente pode trabalhar também com o nosso
+
+75
+00:03:29,241 --> 00:03:31,960
+Chrome, com o que está ativo no Chrome. Então a gente pode vir aqui
+
+76
+00:03:31,961 --> 00:03:35,760
+e pesquisar extension. É nessa pastinha aqui extension.
+
+77
+00:03:36,940 --> 00:03:38,560
+Aí aqui tem o readme já falando. A única coisa que a gente precisa
+
+78
+00:03:38,561 --> 00:03:41,620
+fazer diferente é copiar esse traço-traço extension. Então,
+
+79
+00:03:41,800 --> 00:03:45,360
+vou lá abrir de novo. criando a ferramentinha e agora eu só coloco abaixo
+
+80
+00:03:45,361 --> 00:03:48,540
+aqui o nosso extension, certo? Então isso vai fazer com que ele tente usar
+
+81
+00:03:48,541 --> 00:03:50,860
+a ferramenta extensão que eu já instalei no meu navegador.
+
+82
+00:03:50,960 --> 00:03:54,140
+Então você vai precisar vir aqui e lá e baixar ele e seguir aí
+
+83
+00:03:54,141 --> 00:03:56,720
+basicamente os passos que estão aqui para você baixar a extensão.
+
+84
+00:03:56,800 --> 00:03:59,140
+Uma vez que você baixar no seu Chrome, ele vai aparecer aqui ó Então,
+
+85
+00:03:59,220 --> 00:04:01,400
+você pode ver que o PlayWrite, MCP Bridge, agora tá aqui, tá vendo?
+
+86
+00:04:01,680 --> 00:04:03,720
+Então, eu vou copiar este nosso,
+
+87
+00:04:03,721 --> 00:04:05,400
+Ele vai até mostrar aqui, a gente pode até copiar e colar daqui se
+
+88
+00:04:05,401 --> 00:04:07,560
+a gente quiser. Então, eu vou selecionar tudo que tá dentro do PlayWrite.
+
+89
+00:04:08,420 --> 00:04:10,980
+E aí, essa variável de ambiente vai significar que ele vai tentar se comunicar
+
+90
+00:04:10,981 --> 00:04:14,400
+com o meu navegador. Então, eu vou selecionar todo esse PlayWrite aqui.
+
+91
+00:04:15,810 --> 00:04:18,170
+Salvei, vou dar uma formatada, e eu vou falar o seguinte,
+
+92
+00:04:18,390 --> 00:04:21,330
+antes, só pra testar se tá tudo ok, vou puxar essa linha pouquinho pro
+
+93
+00:04:21,331 --> 00:04:25,410
+lado, e vou perguntar pra ele, cara, navegue no meu site,
+
+94
+00:04:25,770 --> 00:04:30,610
+ericwendel.com, e me resuma o que existe aí.
+
+95
+00:04:31,190 --> 00:04:33,230
+Vamos ver se ele vai usar aí a ferramenta do MCP, é só isso,
+
+96
+00:04:33,290 --> 00:04:35,530
+só isso, vamos ver. E aqui embaixo eu tô usando o GPT-5,
+
+97
+00:04:35,630 --> 00:04:37,450
+né? Aqui você pode selecionar monte de modelos, eu acho que quase todos eles
+
+98
+00:04:37,451 --> 00:04:39,910
+funcionam. Tem até os modelos locais que eu vou mostrar pra você depois, mas
+
+99
+00:04:39,911 --> 00:04:42,170
+já funciona. Vamos ver aí se ele vai conseguir bater lá. Então ele tá
+
+100
+00:04:42,171 --> 00:04:44,770
+planejando, tanananã, Como eu tenho monte de ferramentas,
+
+101
+00:04:44,810 --> 00:04:46,530
+pode ser que ele não use o Playwright, ó. Mas nesse caso ele quis
+
+102
+00:04:46,531 --> 00:04:49,280
+usar. E olha que bacana, ele já abriu no meu próprio navegador,
+
+103
+00:04:49,400 --> 00:04:51,560
+repara, aqui estão as minhas abas e eu consigo fazer isso,
+
+104
+00:04:51,620 --> 00:04:53,340
+qual que é a vantagem disso? A vantagem é que se você tiver numa
+
+105
+00:04:53,341 --> 00:04:55,640
+página alugada, vamos supor que você quer rodar uma automação para ler todas as
+
+106
+00:04:55,641 --> 00:04:58,020
+suas mensagens no LinkedIn, você vai precisar alugar, passar usuário e senha,
+
+107
+00:04:58,080 --> 00:04:59,940
+nesse caso você não precisa, você só aluga uma vez, já vai ficar com
+
+108
+00:04:59,941 --> 00:05:02,520
+a seção aí e você pode falar pra ele navegar e vai funcionar legal.
+
+109
+00:05:02,600 --> 00:05:04,720
+E ele tá falando, ó, vou rodar código do Playwright, se você permite,
+
+110
+00:05:04,780 --> 00:05:08,160
+permito, dou mais outro allow aí, e aí ele vai rodando comandos aí do
+
+111
+00:05:08,161 --> 00:05:10,760
+próprio Playwright. Então, cara, qualquer página web agora,
+
+112
+00:05:10,820 --> 00:05:13,340
+ó, ele já viu páginas, textos e tudo mais,
+
+113
+00:05:13,400 --> 00:05:16,900
+vou até fechar isso aqui. Tá pensando no que vai retornar pra gente,
+
+114
+00:05:16,940 --> 00:05:19,520
+né? Vamos esperar aí. Ó,
+
+115
+00:05:19,600 --> 00:05:22,260
+ele tá pedindo pra eu dar mais comandos. Eu nem sei o que ele
+
+116
+00:05:22,261 --> 00:05:24,540
+tá fazendo. Acho que ele tá entrando página a página pra entender o que
+
+117
+00:05:24,541 --> 00:05:26,600
+que é o site, pra poder entender quais são os links.
+
+118
+00:05:26,880 --> 00:05:29,340
+E essa ferramenta é muito usada pra fazer testes automatizados, né? Mas aqui eu
+
+119
+00:05:29,341 --> 00:05:31,540
+tô usando pra navegação, ou seja, você nem precisa nem ser programador pra que
+
+120
+00:05:31,541 --> 00:05:34,020
+isso aqui funcione. Claro que tem outro, Outros também, cara, ele tá entrando num
+
+121
+00:05:34,021 --> 00:05:36,500
+monte de páginas, né? Enquanto isso,
+
+122
+00:05:36,640 --> 00:05:38,920
+ó, eu acho que dá pra gente ver Não sei se ele tá entrando
+
+123
+00:05:38,921 --> 00:05:40,980
+aqui, eu acho que ele só tá agora rodando o FAT,
+
+124
+00:05:41,000 --> 00:05:43,020
+né? Navegação, Vamos ver se ele trocou, Ah,
+
+125
+00:05:43,040 --> 00:05:46,280
+ele trocou de página, a gente pode ver de lado lá agora Bom,
+
+126
+00:05:46,360 --> 00:05:48,400
+eu vou pro para ele aqui, porque ele tá perguntando coisas demais, né,
+
+127
+00:05:48,420 --> 00:05:50,180
+porque ele tava dando monte de comando que ele quer entender o site inteiro.
+
+128
+00:05:50,300 --> 00:05:52,720
+Eu fiz pre-on-prompt aqui que poderia ter falado pra ele só entender o que
+
+129
+00:05:52,721 --> 00:05:54,500
+que era a home, né. Mas tudo bem, o que que a gente quer
+
+130
+00:05:54,501 --> 00:05:56,440
+fazer? Tudo isso aí era só pra ver se o Playwright estava funcionando. Então
+
+131
+00:05:56,441 --> 00:05:59,160
+o Playwright está funcionando, a gente viu ele navegando. Eu vou até fechar esta
+
+132
+00:05:59,161 --> 00:06:01,480
+página aqui, certo? E vou falar o seguinte,
+
+133
+00:06:01,640 --> 00:06:03,920
+ó. Agora, eu vou falar pra ele entrar naquele formulário, deixa eu ver se
+
+134
+00:06:03,921 --> 00:06:06,060
+ele, é, não vou falar que ele pode abrir outra aba,
+
+135
+00:06:06,120 --> 00:06:08,500
+né, pra gente não dificultar, mas ele vai abrir esse formulário, vai verificar quais
+
+136
+00:06:08,501 --> 00:06:11,060
+são os campos necessários para o preenchimento e depois ele vai lá na página
+
+137
+00:06:11,061 --> 00:06:14,720
+dos sessionais e vê os dados do perfil e vê uma palestra em português
+
+138
+00:06:14,721 --> 00:06:17,800
+que tenha, ó, não aperte submit porque eu quero validar o processo.
+
+139
+00:06:18,340 --> 00:06:22,940
+Obrigado. Garanta que todas as informações são em
+
+140
+00:06:22,941 --> 00:06:26,800
+português do site Sessionize. Quero ver se ele vai conseguir clicar ali pra trocar
+
+141
+00:06:26,801 --> 00:06:28,820
+os idiomas, né? Eu vou abrir uma nova sessão.
+
+142
+00:06:29,820 --> 00:06:31,940
+E vou basicamente copiar e colar. Repara, não tem nem código,
+
+143
+00:06:32,020 --> 00:06:34,920
+né cara? Vou simplesmente copiar e copiar e colar, e aí ele já vai
+
+144
+00:06:34,921 --> 00:06:37,580
+tentar usar o nosso Playwright aí pra poder fazer todos os objetos.
+
+145
+00:06:37,660 --> 00:06:39,880
+Agora que você viu que eu posso cadenar lá nos comandos, quando ele me
+
+146
+00:06:39,881 --> 00:06:42,000
+perguntar aí o que que ele pode executar de comando,
+
+147
+00:06:42,060 --> 00:06:44,460
+eu vou falar, cara, agora eu vou permitir qualquer coisa dentro desse Workspace,
+
+148
+00:06:44,540 --> 00:06:46,040
+e aí ele nem vai me perguntar mais, ele já vai fazendo tudo isso.
+
+149
+00:06:46,760 --> 00:06:48,640
+Então bora lá, vamos ver como é que vai ser. Uma coisa legal que
+
+150
+00:06:48,641 --> 00:06:51,020
+eu fiz com isso aqui, cara, foi pra preencher realmente todas as tarefas aí
+
+151
+00:06:51,021 --> 00:06:53,880
+de projetos grandes da própria empresa. Olha lá, abriu o formulario sozinho,
+
+152
+00:06:54,780 --> 00:06:57,000
+vai ler com as comandos, né, e repare, não precisa ficar nele,
+
+153
+00:06:57,060 --> 00:06:59,340
+né. Ó, agora eu vou falar o seguinte, eu vou dar allow, ó,
+
+154
+00:06:59,380 --> 00:07:01,760
+vou dar always allow nesse workspace,
+
+155
+00:07:01,920 --> 00:07:04,000
+ó. Então, falei pra ele, cara,
+
+156
+00:07:04,040 --> 00:07:06,700
+agora você pode executar o que você quiser. do playwright específico,
+
+157
+00:07:06,760 --> 00:07:08,820
+eu não vou ficar perguntando, né? Se a gente quiser ficar olhando o que
+
+158
+00:07:08,821 --> 00:07:12,440
+ele faz, a gente pode olhar também. Entrou no sessionize sozinho.
+
+159
+00:07:12,960 --> 00:07:15,200
+E você pode pensar pra tudo, cara. Tudo que é automatizado agora, tudo que
+
+160
+00:07:15,201 --> 00:07:18,420
+é ferramenta repetitiva que você faz no trabalho, de repente consulta os pull requests
+
+161
+00:07:18,421 --> 00:07:22,040
+que estão abertos, consulta se a galera está, faz que as pessoas não preenchem
+
+162
+00:07:22,041 --> 00:07:24,740
+os formulários ou se todo mundo mandou os seus status e assim por diante,
+
+163
+00:07:24,860 --> 00:07:27,120
+cara, você pode fazer tudo isso lá. Olha, ele pediu de novo,
+
+164
+00:07:27,200 --> 00:07:29,240
+vou dar uma lá pra esse workspace,
+
+165
+00:07:30,660 --> 00:07:32,740
+acho que ele vai perguntar pra cada comando, né? Aí ele perguntou pra rodar
+
+166
+00:07:32,741 --> 00:07:34,740
+o clique, deixa eu ver se tem mais alguma coisa que ele quer ver
+
+167
+00:07:34,741 --> 00:07:36,800
+lá. Ah, ele trocou pra português, ó. Aqui tá português,
+
+168
+00:07:36,801 --> 00:07:38,860
+ó. agora. Eu não tô nem analisando o que ele tá fazendo, né?
+
+169
+00:07:38,960 --> 00:07:41,060
+Mas, aparentemente, ele já trocou, já pegou as palestras em português.
+
+170
+00:07:41,700 --> 00:07:44,200
+Isso sem dar contexto algum. Eu não dei nenhum tipo de contexto do que
+
+171
+00:07:44,201 --> 00:07:46,220
+tem na página web, né? Pra gente que é desenvolvedor web há muito tempo,
+
+172
+00:07:46,260 --> 00:07:47,740
+a gente tem que fazer, às vezes, testes end-to-end, cara. A gente tem que
+
+173
+00:07:47,741 --> 00:07:50,500
+ir lá, preencher item em item, e fica bem difícil da gente fazer,
+
+174
+00:07:50,580 --> 00:07:52,800
+né? Mas vamos ver, ó. Ele tá pensando, vamos ver o que ele vai,
+
+175
+00:07:53,140 --> 00:07:55,260
+retornar desse objeto, vou esperar pouquinho pra ver se ele termina.
+
+176
+00:07:56,900 --> 00:07:58,840
+Olha lá, ele identificou todos os campos, agora ele vai voltar para o formulario
+
+177
+00:07:58,841 --> 00:08:01,060
+e vai tentar preencher o formulario. Vamos ver se ele consegue.
+
+178
+00:08:02,060 --> 00:08:05,520
+Olha lá, ele está planejando, Olha lá,
+
+179
+00:08:05,820 --> 00:08:07,920
+olha lá, Mudar os,
+
+180
+00:08:07,940 --> 00:08:10,160
+alau em tudo aqui, alau sem review,
+
+181
+00:08:11,060 --> 00:08:13,820
+alau já começou a preencher, algumas coisas deram erro aqui né,
+
+182
+00:08:14,780 --> 00:08:17,220
+não sei o que que ele tentou fazer, mas beleza,
+
+183
+00:08:17,920 --> 00:08:20,040
+já colocou o que, título e só né,
+
+184
+00:08:20,120 --> 00:08:22,440
+por enquanto só, e eu fiz caca,
+
+185
+00:08:22,800 --> 00:08:25,140
+preenchi alguma coisa aqui, vamos ver se ele vai se perder. O que que
+
+186
+00:08:25,141 --> 00:08:27,640
+aconteceu? Deixa eu ver se ele render,
+
+187
+00:08:27,820 --> 00:08:31,120
+não, modelo não existe, título da palestra,
+
+188
+00:08:31,220 --> 00:08:33,460
+segredo para processar, não sei,
+
+189
+00:08:33,560 --> 00:08:36,480
+vou perguntar pra ele, cara, deu erro, veja o que falta.
+
+190
+00:08:37,180 --> 00:08:38,740
+As vezes é assim, as vezes a gente vai criando monte de prompt e
+
+191
+00:08:38,741 --> 00:08:40,800
+vai perguntando. Nos meus testes funcionaram,
+
+192
+00:08:40,920 --> 00:08:44,800
+de primeira, mas claro, depende de como você tá fazendo o seu prompt,
+
+193
+00:08:44,880 --> 00:08:46,960
+né? Quanto mais refinado e quanto mais a tarefa for granular,
+
+194
+00:08:47,340 --> 00:08:49,960
+fica melhor, né? Vamos ver o que que ele vai tentar encontrar aí.
+
+195
+00:08:50,540 --> 00:08:52,900
+Ó, ele tá tentando entender a limitação,
+
+196
+00:08:52,901 --> 00:08:54,680
+O bom é que aqui a gente tá usando o GPT, né, cara? A
+
+197
+00:08:54,681 --> 00:08:56,580
+gente tá usando o estado da arte de modelo, ó. Ou seja, muita coisa
+
+198
+00:08:56,581 --> 00:08:59,120
+que já rodou dentro desse chat, ele já está guardando em memória e ele
+
+199
+00:08:59,121 --> 00:09:01,340
+pode executar sem necessariamente ter que bater no site tudo de novo,
+
+200
+00:09:01,380 --> 00:09:03,520
+né? Ele vai fazendo ali o depar do que ele já executou.
+
+201
+00:09:03,580 --> 00:09:06,280
+Vamos esperar ele terminar, então. E, aparentemente, ele só conseguiu colocar o texto,
+
+202
+00:09:06,380 --> 00:09:08,320
+né? Só o título, por enquanto. Mas ele foi lá no Sessionize e pegou
+
+203
+00:09:08,321 --> 00:09:10,380
+o título do Sessionize em português. Então, ó,
+
+204
+00:09:10,500 --> 00:09:13,000
+não sei se ele vai fazer o fazer tudo de novo, ó,
+
+205
+00:09:13,340 --> 00:09:16,080
+allow in this workspace, allow to approve,
+
+206
+00:09:16,140 --> 00:09:18,760
+agora sim, agora parece que ele começou a preencher melhor,
+
+207
+00:09:18,900 --> 00:09:21,480
+ó, sem ter que fazer tudo de novo, né, ó, ele tá trabalhando ainda,
+
+208
+00:09:21,620 --> 00:09:24,540
+ó, colocou o blog, deixa eu ver se ele vai perguntar mais alguma coisa,
+
+209
+00:09:24,680 --> 00:09:26,720
+acho que agora ele tá tudo pré-aprovando porque eu já selecionei tudo, né,
+
+210
+00:09:27,540 --> 00:09:30,400
+ó, ele Olha, e olha, repara, tem uma pegadinha que eu deixei pra trás,
+
+211
+00:09:30,440 --> 00:09:32,460
+né? Tem informações lá do Sessionize que não tem daqui,
+
+212
+00:09:32,520 --> 00:09:34,640
+por exemplo, como meu telefone, meu e-mail, não estão aqui,
+
+213
+00:09:35,120 --> 00:09:37,180
+né? Mas eu vou falar pra ele, cara, que informação que você precisa pra
+
+214
+00:09:37,181 --> 00:09:39,320
+você preencher, e você me fala. Então, aqui, provavelmente,
+
+215
+00:09:39,400 --> 00:09:41,700
+ele vai perguntar pra gente o que que tem, ó. Então, olha, já atualizou
+
+216
+00:09:41,701 --> 00:09:47,220
+tudo, Valeu pelo, o toque fiz o preenchimento e não clicou
+
+217
+00:09:47,221 --> 00:09:49,400
+no submete. Está faltando o que? Telefone,
+
+218
+00:09:49,560 --> 00:09:51,600
+e-mail e se eu participei da aula de BR.
+
+219
+00:09:51,740 --> 00:09:55,240
+Vou colocar aqui meu telefone 11 99999 e-mail,
+
+220
+00:09:55,480 --> 00:09:59,680
+vou falar que é o erik.com e sim.
+
+221
+00:10:00,060 --> 00:10:02,460
+Só que eu percebi que, se eu já, sim,
+
+222
+00:10:02,720 --> 00:10:06,220
+já como participante, né, sim, como participante.
+
+223
+00:10:06,880 --> 00:10:08,640
+E aí o que ele vai fazer? Ele vai continuar, cara, isso que é
+
+224
+00:10:08,641 --> 00:10:10,440
+o mais legal, né, aqui ele já manteve tudo na memória. Só que aí
+
+225
+00:10:10,441 --> 00:10:12,380
+você pode pensar o seguinte, tá vendo que ele tá fazendo essas perguntas, ele
+
+226
+00:10:12,381 --> 00:10:14,180
+tá rodando os comandos? É a primeira vez, é até ele gerar uma base
+
+227
+00:10:14,181 --> 00:10:16,480
+de conhecimento. A gente podia falar pra ele o seguinte, Agora, de tudo isso
+
+228
+00:10:16,481 --> 00:10:18,660
+que você fez, gera script pra mim pra eu repetir isso pra várias e
+
+229
+00:10:18,661 --> 00:10:21,220
+várias palestras. Pra gente bater em todos os sites lá, todas as palestras que
+
+230
+00:10:21,221 --> 00:10:23,960
+eu tiver no Sessionize e ele atualizar automagicamente,
+
+231
+00:10:24,000 --> 00:10:26,440
+né? Vamos ver o que ele vai fazer agora, ó. Preencher o nome, telefone
+
+232
+00:10:26,441 --> 00:10:28,880
+e, ó, depois, ó, depois que ele terminar,
+
+233
+00:10:29,020 --> 00:10:32,680
+acho que agora ele vai ter que colocar outro formulário, ó. Vamos validar agora,
+
+234
+00:10:32,780 --> 00:10:35,420
+né? Vamos ver se funcionou. Então, o segredo,
+
+235
+00:10:36,080 --> 00:10:38,260
+Parece que é o mesmo título, hein? Nome, telefone,
+
+236
+00:10:38,340 --> 00:10:40,900
+minigrafia, blog, E olha que bacana,
+
+237
+00:10:41,000 --> 00:10:43,020
+né? Você repara que ele me perguntou se eu já era palestrante ou não.
+
+238
+00:10:43,240 --> 00:10:45,240
+Ou se eu já tinha participado ou não, mas quantas vezes eu já palestrei?
+
+239
+00:10:45,560 --> 00:10:48,040
+Ele já contou pela quantidade de palestras que eu tinha tinha salvo no Sessionize,
+
+240
+00:10:48,140 --> 00:10:50,700
+ele já entendeu automaticamente que foi mais de 3. Então, isso é uma sacada
+
+241
+00:10:50,701 --> 00:10:53,620
+muito legal. Ele perguntou, quer que eu troque a talk por outra em português,
+
+242
+00:10:53,660 --> 00:10:58,420
+como JavaScript? Então, eu vou falar assim, sim, limpe o formulário e tente preencher
+
+243
+00:10:58,421 --> 00:11:00,480
+todos os campos, padrões,
+
+244
+00:11:00,880 --> 00:11:02,840
+em comando só. E aí, eu vou falar pra ele pegar uma outra palestra,
+
+245
+00:11:02,900 --> 00:11:05,180
+só que eu quero que ele preenche todos os outros, passa o mais rápido
+
+246
+00:11:05,181 --> 00:11:08,480
+possível, vamos ver o que puder. Bom, agora ele vai selecionar outra palestra e
+
+247
+00:11:08,481 --> 00:11:10,560
+eu quero que ele preenche o mais rápido possível, né? Vamos ver se ele
+
+248
+00:11:10,561 --> 00:11:12,840
+vai conseguir. Ah lá, acho que ele já guardou os dados e tal,
+
+249
+00:11:13,340 --> 00:11:15,320
+e dá pra gente já ver aí, ó. Tem botão Clear Form, eu acho
+
+250
+00:11:15,321 --> 00:11:17,140
+que ele vai clicar pelo que ele tá falando aqui do lado, ó. Então,
+
+251
+00:11:17,200 --> 00:11:20,440
+o título ali tem que mudar, vamos ver se ele vai conseguir mudar. e
+
+252
+00:11:20,441 --> 00:11:23,920
+vamos ver se ele vai conseguir preencher essas coisas mais rápido para a gente,
+
+253
+00:11:23,980 --> 00:11:26,580
+né? E agora, terminando aqui,
+
+254
+00:11:26,640 --> 00:11:29,100
+eu já vou te mostrar uma outra, Uma outra forma de fazer isso também
+
+255
+00:11:29,101 --> 00:11:31,780
+de forma gratuita, né? Agora a gente vai testar se o processamento da máquina
+
+256
+00:11:31,781 --> 00:11:34,740
+tá legal, né? Na real, mano, ele vai ficar pensando aqui tempinho,
+
+257
+00:11:34,780 --> 00:11:37,080
+a gente já provou, ó. Ó, ele já preencheu. Nossa!
+
+258
+00:11:37,860 --> 00:11:40,760
+É, aparentemente tá com os mesmos dados, né? Chegou ali e tá preenchendo o
+
+259
+00:11:40,761 --> 00:11:42,800
+outro. Acho que como tinha dado erro.
+
+260
+00:11:43,180 --> 00:11:45,800
+Check your file. Beleza, não vou ficar tentando muito aqui,
+
+261
+00:11:46,100 --> 00:11:48,940
+mas pra eu ver o ponto pra você. Você consegue basicamente enviar formulário,
+
+262
+00:11:49,020 --> 00:11:51,100
+link arbitrário, ele entender que campus tem ali.
+
+263
+00:11:51,320 --> 00:11:54,000
+Você mandar outro site e falar assim, cara, este site precisa de dado que
+
+264
+00:11:54,001 --> 00:11:56,600
+pode estar nesse outro site. Cara, se vira pra poder entender como que você
+
+265
+00:11:56,601 --> 00:11:58,760
+pode fazer as coisas. Então, isso é incrível, porque,
+
+266
+00:11:58,780 --> 00:12:01,020
+Uma vez que ele entendeu como automatizar, você pode até pedir pra ele gerar
+
+267
+00:12:01,021 --> 00:12:04,040
+o código aí pra você, pra você usar via Node.js e sair executando tudo
+
+268
+00:12:04,041 --> 00:12:06,080
+isso sem precisar gastar Token. Bom,
+
+269
+00:12:06,200 --> 00:12:08,240
+beleza. Uma última coisa que eu quero te mostrar é essa ferramenta que eu
+
+270
+00:12:08,241 --> 00:12:10,860
+descobri essa semana, né, não faz nem muito tempo. O que que eu fiz
+
+271
+00:12:10,861 --> 00:12:13,120
+aqui? Eu tô usando basicamente o Olyama, né, o Olyama é uma ferramenta pra
+
+272
+00:12:13,121 --> 00:12:15,480
+gente poder baixar os modelos open source e executar o tá na nossa máquina.
+
+273
+00:12:15,900 --> 00:12:18,140
+Então, aqui eu baixei o modelo do GPT Open Source,
+
+274
+00:12:18,240 --> 00:12:20,860
+né, tem 20 bilhões de parâmetros e tem esse Client Coder aí que é
+
+275
+00:12:20,861 --> 00:12:23,260
+30 bilhões de parâmetros. Então, o Client Coder eu poderia usar aí no meu
+
+276
+00:12:23,261 --> 00:12:25,660
+próprio Visual Studio Code, se eu quisesse, aí posso pedir pra ele gerar código
+
+277
+00:12:25,661 --> 00:12:28,260
+JavaScript, sem gastar nem toque, né, ele vai usar os recursos da minha máquina
+
+278
+00:12:28,261 --> 00:12:30,700
+pra poder executar. E aí, esse, o nome dessa aplicação é,
+
+279
+00:12:30,720 --> 00:12:33,100
+que é até engraçado, chama Tommi, aqui ó,
+
+280
+00:12:33,440 --> 00:12:36,060
+Tommi que é nome viking aparentemente pelas runas aqui,
+
+281
+00:12:36,480 --> 00:12:38,720
+mas ele é uma ferramenta open source também, que você pode usar vários modelos
+
+282
+00:12:38,721 --> 00:12:41,620
+e você pode também usar os modelos mcp né, os servidores mcp,
+
+283
+00:12:41,680 --> 00:12:44,100
+então eu fiz a mesma coisa, eu peguei o mcp aqui, agora a gente
+
+284
+00:12:44,101 --> 00:12:46,500
+vai precisar trocar só esse token, então o token é aquele múltiplo,
+
+285
+00:12:46,501 --> 00:12:48,820
+então Então eu vou pegar esse token novo aqui, deixa eu dar uma atualizada
+
+286
+00:12:48,821 --> 00:12:53,340
+nele, vou pegar esse token, e vou tentar ver se de graça
+
+287
+00:12:53,341 --> 00:12:55,760
+eu consigo executar modelo na minha máquina que vai fazer algo similar ao que
+
+288
+00:12:55,761 --> 00:12:57,900
+o GPT-5 está fazendo, só que de graça, né. Claro,
+
+289
+00:12:57,980 --> 00:12:59,900
+tem que lembrar que a minha máquina é uma máquina limitada, eu estou usando
+
+290
+00:12:59,901 --> 00:13:02,780
+aqui deixa eu, o meu é Mac M2 com 3 32GB de RAM,
+
+291
+00:13:02,900 --> 00:13:05,480
+então não é super computador, mas pra rodar AI tá funcionando bem legal.
+
+292
+00:13:05,720 --> 00:13:08,740
+Então eu vou falar o seguinte ó, eu acho que ele funciona em português
+
+293
+00:13:08,741 --> 00:13:10,800
+também, então eu vou falar, deixa eu ver se consigo puxar zoomzinho aqui,
+
+294
+00:13:10,860 --> 00:13:14,420
+e traga o resumo de palestras em países.
+
+295
+00:13:15,040 --> 00:13:17,560
+O que a gente espera que ele faça nesse caso? Ele tente bater lá,
+
+296
+00:13:17,660 --> 00:13:20,100
+usar o computador. Playwright, o MCP, igual a gente está fazendo no GPT-5,
+
+297
+00:13:20,440 --> 00:13:23,040
+para acessar sites e navegar em páginas automaticamente.
+
+298
+00:13:23,140 --> 00:13:25,280
+Vamos ver se isso vai funcionar. Olha lá,
+
+299
+00:13:25,540 --> 00:13:28,220
+acessou. Repara, como eu usei o nosso extension lá,
+
+300
+00:13:28,340 --> 00:13:30,180
+ele vai também fazer a mesma ideia que o Visual Studio Code estava fazendo.
+
+301
+00:13:30,440 --> 00:13:32,400
+Então ele navegou nesse site, acho que se a gente clicar a gente consegue
+
+302
+00:13:32,401 --> 00:13:35,000
+ver o que que ele executou, então você vai reparar que é pouco diferente,
+
+303
+00:13:35,140 --> 00:13:37,660
+esse cara aqui não é editor de código, ele foi feito para pessoas normais,
+
+304
+00:13:37,760 --> 00:13:41,220
+não para programadores, então, ele conseguiu bater lá no meu site e conseguiu verificar
+
+305
+00:13:41,221 --> 00:13:44,680
+os dados, conseguiu trazer quantas palestras eu tive de cada país e assim por
+
+306
+00:13:44,681 --> 00:13:47,360
+diante, claro que esse é modelo menor, é modelo de 20 bilhões de parâmetros,
+
+307
+00:13:47,520 --> 00:13:49,580
+o chat.pt deve ser modelo de 4 bilhões 400 bilhões de parâmetros, então,
+
+308
+00:13:49,860 --> 00:13:52,060
+significa que esse aqui pode alucinar muito mais vezes,
+
+309
+00:13:52,240 --> 00:13:54,580
+mas repara, eu consegui fazer quase a mesma tarefa Claro,
+
+310
+00:13:54,860 --> 00:13:57,120
+refinando melhor o texto, refinando melhor como a gente faz os prompts,
+
+311
+00:13:57,360 --> 00:13:59,960
+mas a gente chega no mesmo resultado A gente consegue chegar e fazer perguntas,
+
+312
+00:14:00,080 --> 00:14:02,340
+isso usando uma máquina relativamente ok, usando,
+
+313
+00:14:02,480 --> 00:14:04,500
+pensando que eu tô gravando vídeo, tô com monte de aba do navegador monte
+
+314
+00:14:04,501 --> 00:14:07,440
+de editor de código rodando e rodando o modelo de AR ao mesmo tempo
+
+315
+00:14:07,441 --> 00:14:10,120
+de forma local. Eu tô muito animado para o que vem pro futuro,
+
+316
+00:14:10,420 --> 00:14:12,500
+eu quero que você participe o máximo desse tipo de ferramenta porque,
+
+317
+00:14:12,640 --> 00:14:15,400
+cara, isso pode mudar a forma com que todos trabalham na web e claro,
+
+318
+00:14:15,460 --> 00:14:18,620
+vai automatizar montão a sua vida. Me conta nos comentários o que você achou
+
+319
+00:14:18,621 --> 00:14:21,360
+de tudo isso, mano. Eu realmente tô impressionado. Se você usa editores como VS
+
+320
+00:14:21,361 --> 00:14:23,440
+Code, Cursor, Winsurf ou similares,
+
+321
+00:14:23,520 --> 00:14:26,440
+mano, comece a utilizar o Playwright agora mesmo. É incrível o trabalho que fizeram
+
+322
+00:14:26,441 --> 00:14:28,680
+nele. E como você viu, né, mano, pode usar o Tommy aí pra poder
+
+323
+00:14:28,681 --> 00:14:32,040
+navegar como se fosse cloud desktop direto da sua máquina sem gastar nenhum centavo.
+
+324
+00:14:32,120 --> 00:14:35,480
+É importante lembrar que você não necessariamente precisa do Playwright pra navegar em suas
+
+325
+00:14:35,481 --> 00:14:37,780
+páginas. Mas a vantagem é que você pode pedir para a AI gerar código
+
+326
+00:14:37,781 --> 00:14:39,860
+para você reproduzir tudo novamente. Assim,
+
+327
+00:14:40,000 --> 00:14:43,080
+você sequer gasta tokens de LLMs para executar uma tarefa mais uma vez.
+
+328
+00:14:43,240 --> 00:14:45,300
+Espero que esse vídeo tenha superado as suas expectativas.
+
+329
+00:14:45,600 --> 00:14:47,160
+Eu sou o Erick Wendel e te vejo no próximo vídeo.

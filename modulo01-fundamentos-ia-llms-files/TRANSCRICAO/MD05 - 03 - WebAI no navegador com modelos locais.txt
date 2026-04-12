@@ -1,0 +1,1471 @@
+1
+00:00:06,280 --> 00:00:08,480
+Sim, agora é possível usar modelos de LLM direto no navegador, e usar a
+
+2
+00:00:08,481 --> 00:00:10,040
+máquina do cliente final pra processar os dados, e é isso que eu vou
+
+3
+00:00:10,041 --> 00:00:12,120
+ensinar nessa aula. Aqui também eu vou te mostrar como os parâmetros Temperature e
+
+4
+00:00:12,121 --> 00:00:15,260
+TopKey funcionam, porque pra mim, prática é a melhor forma de entender algo.
+
+5
+00:00:15,880 --> 00:00:18,380
+E é Eu venho falando há muito tempo que o sistema operacional do futuro
+
+6
+00:00:18,381 --> 00:00:21,820
+serão os navegadores e a cada notícia isso se torna cada vez mais próximo
+
+7
+00:00:21,821 --> 00:00:23,960
+e com o mundo de inteligência artificial a parada tá insana.
+
+8
+00:00:24,100 --> 00:00:25,840
+Pra usar a AI hoje em dia nas suas aplicações é natural pagar pros
+
+9
+00:00:25,841 --> 00:00:28,240
+serviços da OpenAI ou Google pra integrar essas APIs em seus projetos.
+
+10
+00:00:28,300 --> 00:00:31,140
+O grande problema nisso hoje em dia é que estamos enviando informações de nossos
+
+11
+00:00:31,141 --> 00:00:34,560
+clientes pra empresas terem que Estamos pagando pelo uso e não fica muito claro
+
+12
+00:00:34,561 --> 00:00:36,980
+o que essas empresas estão fazendo com os nossos dados. Mas e se tivesse
+
+13
+00:00:36,981 --> 00:00:40,220
+uma forma de rodar modelos de AI direto nos navegadores dos clientes?
+
+14
+00:00:40,320 --> 00:00:42,720
+E se conseguisse baixar o modelo DeepSeek ou Gema do Google,
+
+15
+00:00:42,840 --> 00:00:45,020
+para que os clientes possam navegar em páginas de forma gratuita,
+
+16
+00:00:45,060 --> 00:00:47,940
+sem precisar se crer de servidor, onde todo o processamento é executado direto?
+
+17
+00:00:47,960 --> 00:00:50,180
+direto na máquina dos clientes? Sim! Bem-vindo ao futuro,
+
+18
+00:00:50,380 --> 00:00:54,240
+bem-vindo ao Web 4.0. O Web 4.0 é a quarta geração da internet que
+
+19
+00:00:54,241 --> 00:00:57,040
+se caracteriza por uma abordagem mais interativa e colaborativa.
+
+20
+00:00:57,140 --> 00:00:59,580
+É também conhecido como uma web inteligente, ou seja, é uma ideia de usar
+
+21
+00:00:59,581 --> 00:01:02,960
+AI diretamente nos navegadores para facilitar a vida de nós humanos como usuários.
+
+22
+00:01:03,060 --> 00:01:05,340
+E claro, isso já é possível. e nem o ápice desse vídeo,
+
+23
+00:01:05,400 --> 00:01:08,320
+mas deixa eu te mostrar. O Jason Meyers é dever hiper famoso que trabalha
+
+24
+00:01:08,321 --> 00:01:11,300
+no time de Web AI do Google e que vem criando várias demonstrações incríveis,
+
+25
+00:01:11,460 --> 00:01:14,320
+exemplificando possibilidades que até pouco tempo atrás achávamos impossíveis.
+
+26
+00:01:14,400 --> 00:01:16,240
+Eu vou te mostrar texto do vídeo dele. Para demonstrar o uso do modelo
+
+27
+00:01:16,241 --> 00:01:19,200
+Gemma, o modelo do Google, ele criou agente de viagens e por comando de
+
+28
+00:01:19,201 --> 00:01:21,920
+voz a AI Aí navega na página, busca por resultados e acelera toda a
+
+29
+00:01:21,921 --> 00:01:23,540
+tarefa do Clash final. Mano, olha que incrível isso.
+
+30
+00:01:39,640 --> 00:01:41,240
+O que é o seu budget para esta viagem?
+
+31
+00:01:51,940 --> 00:01:54,660
+E tudo acontece localmente nas máquinas usando WebAI. E, certamente, em voos europeus,
+
+32
+00:01:54,780 --> 00:01:55,220
+o que faz muito sentido.
+
+33
+00:02:07,640 --> 00:02:10,140
+Mas ainda em inglês Life is like a box of chocolates,
+
+34
+00:02:10,420 --> 00:02:12,720
+you never know what you're gonna get Olha isso mano,
+
+35
+00:02:12,760 --> 00:02:15,860
+incrível né? E assim como o Diema do Google, você pode validar outros,
+
+36
+00:02:15,960 --> 00:02:18,100
+como por exemplo, o próprio DeepSeek Para fazerem perguntas,
+
+37
+00:02:18,240 --> 00:02:22,540
+usarem linguagem natural, processar imagens, gerar vídeos e muito mais Por mais impressionante que
+
+38
+00:02:22,541 --> 00:02:24,980
+isso seja, existem alguns problemas que que acabam comprometendo todo o jogo.
+
+39
+00:02:25,120 --> 00:02:28,560
+Olha esse. O modelo de LLM Gemma que eu mostrei tem 2.5 GB.
+
+40
+00:02:28,800 --> 00:02:31,300
+O modelo mais básico do DeepSeek tem 1.3 GB.
+
+41
+00:02:31,580 --> 00:02:34,380
+Fazer os clientes esperarem o download desses modelos terminarem de baixar pra só então
+
+42
+00:02:34,381 --> 00:02:37,040
+começarem a usar o site parece ser algo bem distante. Principalmente falando de aplicações
+
+43
+00:02:37,041 --> 00:02:40,240
+mobile. Hoje cada vez mais queremos diminuir o tamanho dos arquivos para aumentar a
+
+44
+00:02:40,241 --> 00:02:42,760
+velocidade de carregamento da página. E por mais rápido que o download seja,
+
+45
+00:02:43,060 --> 00:02:46,340
+não é aceitável, em tempos atuais, que cliente aguarde seus 20 segundos ou mais
+
+46
+00:02:46,341 --> 00:02:49,280
+para começar a interagir com o software. Tá, mas e qual é a solução
+
+47
+00:02:49,281 --> 00:02:52,620
+para tudo isso, meu irmão? Embutir modelos GI nativamente nos navegadores.
+
+48
+00:02:52,780 --> 00:02:54,920
+É isso que o Google vem trabalhando nesse exato momento. E,
+
+49
+00:02:54,960 --> 00:02:57,000
+mano, isso aqui pra quê? caminho de cair o queixo. É você poder rodar
+
+50
+00:02:57,001 --> 00:03:00,900
+modelo GI sem precisar instalar qualquer coisa adicional e ganhar todo o potencial das
+
+51
+00:03:00,901 --> 00:03:03,740
+aplicações que eu te mostrei, sem precisar aguardar download para cada site que você
+
+52
+00:03:03,741 --> 00:03:06,400
+entrar. A Google tá desenvolvendo uma pancada de APIs que nesse momento que eu
+
+53
+00:03:06,401 --> 00:03:08,840
+gravo o vídeo estão em modo experimental, mas que eu já usei para demonstração
+
+54
+00:03:08,841 --> 00:03:11,160
+que eu vou te mostrar em seguida ainda nessa aula. Hoje você já consegue
+
+55
+00:03:11,161 --> 00:03:13,600
+usar os modelos GI. de tradução, identificação de idiomas, de resumo de texto,
+
+56
+00:03:13,720 --> 00:03:15,780
+e o que eu mais curti até agora, o modelo de prompt, que você
+
+57
+00:03:15,781 --> 00:03:17,840
+interage com os GPTs da vida e várias outras.
+
+58
+00:03:17,940 --> 00:03:20,740
+Tudo isso de graça, na máquina dos clientes, e com uma performance aceitável.
+
+59
+00:03:20,860 --> 00:03:23,760
+Dá pra acreditar? Não? Então deixa eu te mostrar o projeto que eu criei
+
+60
+00:03:23,761 --> 00:03:26,020
+fazendo tudo isso, e claro, como você pode inicializar em tudo isso. Bom,
+
+61
+00:03:26,160 --> 00:03:27,900
+primeiro de tudo, você precisa ir nesse Chrome Flags. Você ainda tem que usar
+
+62
+00:03:27,901 --> 00:03:30,220
+o Google Chrome ou o Google Canary, pelo tempo que eu tô gravando essa
+
+63
+00:03:30,221 --> 00:03:33,420
+aula, e você vai poder aí ligar as ferramentas experimentais,
+
+64
+00:03:33,480 --> 00:03:35,460
+né? Então, tem várias coisas aqui que a gente pode ver, mas o que
+
+65
+00:03:35,461 --> 00:03:37,480
+a gente tá mais interessado é o Gemini Nano,
+
+66
+00:03:37,540 --> 00:03:39,000
+né? Vou até dar zoom aqui, ó, pra ficar mais fácil de ver. Só
+
+67
+00:03:39,001 --> 00:03:41,680
+que você pode dar Gemini, e aqui, no meu caso, já está habilitado por
+
+68
+00:03:41,681 --> 00:03:43,980
+default, né? Acho que é porque eu já habilitei pra fazer várias demonstrações. mas
+
+69
+00:03:43,981 --> 00:03:47,980
+mano, simplesmente clica em habilitado você pode clicar aqui em habilitado e simplesmente vai
+
+70
+00:03:47,981 --> 00:03:50,580
+pedir pra você reiniciar o seu navegador pra poder fazer, mas você pode ver
+
+71
+00:03:50,581 --> 00:03:54,420
+também que tem de sumarização né, sumarização não é mano é resumo de texto
+
+72
+00:03:54,421 --> 00:03:56,400
+né, tem aqui também no meu caso eu deixei default, acho que o default
+
+73
+00:03:56,401 --> 00:04:00,380
+é desativado você tem writer pra escrever texto tem monte de outros que,
+
+74
+00:04:00,480 --> 00:04:02,600
+claro, eu quero que você dê uma olhada depois em cada uma delas, mas
+
+75
+00:04:02,601 --> 00:04:04,740
+eu quero te mostrar hoje o quão simples está essa parada. Então,
+
+76
+00:04:04,780 --> 00:04:07,360
+beleza, o que a gente precisa fazer? Primeiro de tudo, vem aqui e habilita
+
+77
+00:04:07,361 --> 00:04:10,680
+ele. Perfeito. Eu vou te mostrar o modelo mais simples pra gente criar do
+
+78
+00:04:10,681 --> 00:04:12,780
+zero, mas ele vai depender aí de alguns requisitos que eu vou deixar aqui
+
+79
+00:04:12,781 --> 00:04:15,120
+na descrição pra saber se a sua máquina funciona ou não. Mas se não
+
+80
+00:04:15,121 --> 00:04:17,120
+funcionar, você vai funcionar, não tem problema, acompanha comigo que eu já te mostro
+
+81
+00:04:17,121 --> 00:04:19,220
+uma outra demonstração que com certeza vai funcionar na sua máquina também.
+
+82
+00:04:19,500 --> 00:04:21,800
+Então bora lá! Então antes de começar, é importante dar uma olhada aqui nessa
+
+83
+00:04:21,801 --> 00:04:24,360
+parte de requisitos, né? Então ele fala aqui ó, pra usar a IA integrada
+
+84
+00:04:24,361 --> 00:04:26,460
+tem os requisitos, né? Que você tem que ter aqui ó, pra rodar esse
+
+85
+00:04:26,461 --> 00:04:28,780
+modelo que é o Gemini Nano atualmente. Então você tem que ter o Chrome
+
+86
+00:04:28,781 --> 00:04:31,140
+pelo menos no 140, então atualiza o seu Chrome aí pra última versão.
+
+87
+00:04:31,240 --> 00:04:33,320
+Ele fala que oferece inglês, espanhol e japonês,
+
+88
+00:04:33,460 --> 00:04:36,120
+mas oferece português também, eu vou mostrar pra você aí em seguida nessa aula.
+
+89
+00:04:36,420 --> 00:04:39,140
+E tem algumas coisas de hardware aqui também. Então, ele fala que o sistema
+
+90
+00:04:39,141 --> 00:04:42,020
+operacional aí, eu acho que funciona em todos os sistemas operacionais em desktop,
+
+91
+00:04:42,540 --> 00:04:44,780
+mas, infelizmente, pra mobile ainda não funciona isso aqui,
+
+92
+00:04:44,820 --> 00:04:46,860
+né, o embarcado ainda não funciona pra ele. Ele fala pra você ter 22
+
+93
+00:04:46,861 --> 00:04:48,840
+GB de RAM. Faça o livre no volume, eu acho que não precisa de
+
+94
+00:04:48,841 --> 00:04:50,920
+tudo isso, mas se tá dizendo aqui, né? E claro,
+
+95
+00:04:50,980 --> 00:04:55,300
+a parte mais importante, ter pelo menos 4GB de GPU e 16GB de RAM.
+
+96
+00:04:55,460 --> 00:04:57,540
+E aí dados, né? Vai baixar as coisas e tudo mais. É,
+
+97
+00:04:57,620 --> 00:04:59,740
+ele diz aqui também que você pode ver o tamanho dele, né? Então eu
+
+98
+00:04:59,741 --> 00:05:02,480
+posso entrar nesse mesmo texto aqui, ó. Eu acho que em algum lugar aqui,
+
+99
+00:05:02,520 --> 00:05:05,000
+acho que em Model Status, né? Eu consigo ver o tamanho dele, então aqui
+
+100
+00:05:05,001 --> 00:05:07,420
+eu posso ver, o meu tá dando 4GB de tamanho,
+
+101
+00:05:07,520 --> 00:05:08,900
+ele fala que ele precisa de 22GB, eu não sei se é porque ele
+
+102
+00:05:08,901 --> 00:05:11,200
+precisa descompactar por algum motivo, mas ele tá me dizendo aqui,
+
+103
+00:05:11,340 --> 00:05:13,600
+então pra saber se funciona, é importante que o seu esteja com tudo True
+
+104
+00:05:13,601 --> 00:05:16,160
+aqui, acho que só esse Out.Retention aqui tem que ficar FALSE, mas entra nesse
+
+105
+00:05:16,161 --> 00:05:18,880
+OnDeviceInternals aí e verifica se tá tudo True, se tiver, significa que você vai
+
+106
+00:05:18,881 --> 00:05:21,260
+conseguir rolar. e vai funcionar legal pra você também.
+
+107
+00:05:21,400 --> 00:05:23,060
+De qualquer forma, eu vou te mostrar a demo, se não der certo ela
+
+108
+00:05:23,061 --> 00:05:25,200
+vai falar pra você o que tá faltando, você vai baixar e já vai
+
+109
+00:05:25,201 --> 00:05:27,600
+funcionar legal pra você. Quando você estiver acessando a API,
+
+110
+00:05:27,740 --> 00:05:30,200
+né, você pode verificar aí se ela precisa ser baixada ou não.
+
+111
+00:05:30,260 --> 00:05:33,440
+Então, primeira vez que ela é executada, ela vai aí demorar tempinho pra executar,
+
+112
+00:05:33,460 --> 00:05:35,380
+né. Acho que vai demorar esses 4GB pra fazer o download. É só a
+
+113
+00:05:35,381 --> 00:05:38,240
+primeira vez e acredito também que nos próximos anos,
+
+114
+00:05:38,320 --> 00:05:40,580
+acredito, quando isso aqui for consenso, quando você baixar o navegador o modelo já
+
+115
+00:05:40,581 --> 00:05:42,900
+vai estar lá. Pra mim não faz sentido ele baixar na primeira vez que
+
+116
+00:05:42,901 --> 00:05:45,060
+a pessoa for utilizá-lo. Mas você vai ver que é uma vez na vida,
+
+117
+00:05:45,140 --> 00:05:47,920
+né, não precisa ficar baixando toda vez. Mas ele já entrega os status,
+
+118
+00:05:48,000 --> 00:05:50,080
+então se está disponível o download, se está baixando,
+
+119
+00:05:50,320 --> 00:05:52,940
+se está disponível, Então, uma vez que baixou, ele vai estar sempre disponível e
+
+120
+00:05:52,941 --> 00:05:54,960
+você consegue ver com essas funcionalidades. Beleza?
+
+121
+00:05:55,180 --> 00:05:57,240
+Mas não se preocupe agora, vamos ver se funciona com isso aqui. Se não
+
+122
+00:05:57,241 --> 00:05:59,680
+funcionar, você manda aqui na descrição também. Então, bora continuar adentro.
+
+123
+00:05:59,840 --> 00:06:02,060
+Indo para o nosso bom e velho Visual Studio Code, né? Eu vou criar
+
+124
+00:06:02,061 --> 00:06:04,080
+aqui como exemplo 03 e vou dar nome pra ele.
+
+125
+00:06:04,140 --> 00:06:06,260
+Vou dar WebAI01. A melhor da gente entender.
+
+126
+00:06:06,640 --> 00:06:08,620
+O que a gente precisa fazer? a gente só precisa de índex HTML, só
+
+127
+00:06:08,621 --> 00:06:13,140
+isso, só isso. Eu vou simplesmente copiar o nosso output aqui e
+
+128
+00:06:13,141 --> 00:06:15,340
+essa biblioteca de markdown, só isso, mano, só isso,
+
+129
+00:06:15,360 --> 00:06:17,920
+eu não vou nem criar a tag HTML, em seguida embaixo eu vou criar
+
+130
+00:06:17,921 --> 00:06:20,280
+uma tag script, então perfeito, vou pegar esse cara,
+
+131
+00:06:20,400 --> 00:06:23,700
+eu vou abrir já uma aba de navegador e vou simplesmente e arrastar esse
+
+132
+00:06:23,701 --> 00:06:25,720
+índice HTML para este navegador.
+
+133
+00:06:26,080 --> 00:06:28,880
+Então, arrastei aqui, tá lá, não tem nada, né? Pode deixar até o nosso
+
+134
+00:06:28,881 --> 00:06:31,260
+inspecionamento aberto, dá F12 aí e abre ele.
+
+135
+00:06:31,560 --> 00:06:32,840
+Mas o que a gente vai fazer? Então, primeiro de tudo, eu já vou
+
+136
+00:06:32,841 --> 00:06:35,120
+pegar esse output aqui, ó, pra gente colocar todo o texto nele.
+
+137
+00:06:35,220 --> 00:06:38,320
+Então, eu vou colocar output, undocument, get.
+
+138
+00:06:38,880 --> 00:06:43,300
+o elemento vai é de output certo perfeito então agora tudo que eu vou
+
+139
+00:06:43,301 --> 00:06:46,140
+fazer eu quero executar dentro de uma função assíncrona então vou criar uma função
+
+140
+00:06:46,141 --> 00:06:49,520
+que se auto executa eu vou criar ela aqui eu sempre coloco ponto e
+
+141
+00:06:49,521 --> 00:06:52,120
+vírgula antes né só pra ele entender que é da linha de cima né
+
+142
+00:06:52,121 --> 00:06:54,420
+que já que tinha essas coisas aí o nosso ponto e vírgula delimita quando
+
+143
+00:06:54,421 --> 00:06:56,940
+a linha Então olha que fácil cara,
+
+144
+00:06:57,040 --> 00:07:00,300
+primeiro eu vou pegar o params do nosso await e eu vou pegar aqui
+
+145
+00:07:00,301 --> 00:07:03,080
+uma parábola global language model.params,
+
+146
+00:07:03,400 --> 00:07:05,660
+vou dar console.log no params, só isso, só isso mano,
+
+147
+00:07:05,740 --> 00:07:08,600
+já vou pro navegador, vou atualizar e olha que bacana, aqui embaixo a gente
+
+148
+00:07:08,601 --> 00:07:11,440
+já pode ver esse modelo do Chrome né cara, essas aparências aqui Olha o
+
+149
+00:07:11,441 --> 00:07:13,800
+que já vem aqui ó, já vem o objeto Temperature pra gente, certo?
+
+150
+00:07:13,920 --> 00:07:15,980
+Então já vem o padrão de temperatura que ele vem, lembra que a gente
+
+151
+00:07:15,981 --> 00:07:18,560
+falou aí, quanto mais próximo do zero melhor? Aqui o nosso Temperature,
+
+152
+00:07:18,600 --> 00:07:21,260
+ele vai de 0 a 2, então ele tá deixando ali a temperatura mais
+
+153
+00:07:21,261 --> 00:07:23,660
+ou menos na metade. Top Key, ele vai sempre pegar aí os primeiros Top
+
+154
+00:07:23,661 --> 00:07:26,620
+3 resultados e ele pode chegar aí a pegar 128 resultados.
+
+155
+00:07:26,640 --> 00:07:29,320
+nesse modelo. Lembrando que, cara, tudo isso que eu estou usando no meu navegador
+
+156
+00:07:29,321 --> 00:07:31,740
+tem nada a ver com a internet, cara, muito legal mesmo. Perfeito.
+
+157
+00:07:31,840 --> 00:07:35,060
+Então, eu tenho esses parâmetros aí. Posso até deixar console log bonitão aí,
+
+158
+00:07:35,140 --> 00:07:37,340
+só se você quiser mesmo. Na primeira vez que você executar esse código,
+
+159
+00:07:37,400 --> 00:07:39,480
+ele vai perguntar se você quer baixar o modelo do Chrome, né? Ainda esse
+
+160
+00:07:39,481 --> 00:07:41,500
+modelo, ele não se baixa sozinho quando a gente clica em Enable lá. Ele
+
+161
+00:07:41,501 --> 00:07:43,420
+vai baixar a primeira vez que que a gente tem que interagir com uma
+
+162
+00:07:43,421 --> 00:07:46,040
+biblioteca aqui, mas eu vou deixar para a próxima demonstração. Vamos acompanhando aqui para
+
+163
+00:07:46,041 --> 00:07:48,080
+a gente entender o quão simples é este processo.
+
+164
+00:07:48,340 --> 00:07:50,820
+Então, já sabe, né? Eu vou pegar aqui const temperature, vai ser o nosso
+
+165
+00:07:50,821 --> 00:07:53,740
+parâmetros, default temperature. Vou pegar também o nosso topK,
+
+166
+00:07:53,960 --> 00:07:57,080
+topK parâmetros, default topK.
+
+167
+00:07:57,220 --> 00:07:59,860
+É isso? Está escrito lá? Default topK. Esse max a gente não vai precisar
+
+168
+00:07:59,861 --> 00:08:01,300
+usar aqui, porque a gente não vai ter range ainda, eu deixei de fazer
+
+169
+00:08:01,301 --> 00:08:03,880
+o range na próxima demo. Beleza, o que mais? A gente sempre fala pra
+
+170
+00:08:03,881 --> 00:08:06,040
+nossa AI qual que é o nosso contexto inicial,
+
+171
+00:08:06,180 --> 00:08:08,160
+né cara? Então eu vou falar assim, qual que é o prompt inicial? Então
+
+172
+00:08:08,161 --> 00:08:10,560
+sei lá, initial prompt vai ser igual, vai ser sempre array,
+
+173
+00:08:10,800 --> 00:08:13,060
+dentro dele eu vou ter objeto e eu vou chamar de row. Então a
+
+174
+00:08:13,061 --> 00:08:14,860
+row a gente sempre define, lembra que a gente tinha lá? qual que é
+
+175
+00:08:14,861 --> 00:08:17,240
+o objetivo dele, então nossa role, a gente tem geralmente duas nesse caso,
+
+176
+00:08:17,340 --> 00:08:18,920
+a gente tem de sistema e usuário, então o sistema é onde a gente
+
+177
+00:08:18,921 --> 00:08:21,040
+dá todas as coordenadas para a AI, para saber o que ela tem que
+
+178
+00:08:21,041 --> 00:08:23,420
+fazer antes e depois a gente passa uma role user com a pergunta do
+
+179
+00:08:23,421 --> 00:08:25,820
+usuário final. E eu vou falar o content, então content, sei lá mano,
+
+180
+00:08:25,980 --> 00:08:28,100
+vou colocar texto bem genérico aqui, vou colocar aqui ó, você,
+
+181
+00:08:28,380 --> 00:08:30,540
+peraí deixa eu dar uma formatadinha nisso aqui, você é Você é assistente de
+
+182
+00:08:30,541 --> 00:08:33,060
+AI que responde de forma clara e objetiva, por falta de criatividade,
+
+183
+00:08:33,220 --> 00:08:35,440
+a gente usa esse prompt aí. Beleza?
+
+184
+00:08:35,460 --> 00:08:37,620
+Mas aqui você poderia criar todo o nosso prompt lá, que a gente já
+
+185
+00:08:37,621 --> 00:08:39,980
+aprendeu Engenharia de Prompts. Perfeito, então o que mais? Bom,
+
+186
+00:08:40,220 --> 00:08:41,800
+uma vez que eu tenho esse Engenharia de Prompts, eu poderia perguntar para o
+
+187
+00:08:41,801 --> 00:08:43,620
+meu cliente qual é a pergunta dele, mas, Sei lá, mano, eu vou colocar
+
+188
+00:08:43,621 --> 00:08:45,840
+uma questão aqui direto, só pra gente ver ela funcionando.
+
+189
+00:08:46,020 --> 00:08:48,320
+Então, eu vou colocar aqui quem inventou o Javascript,
+
+190
+00:08:48,540 --> 00:08:51,120
+certo? Então, a gente tem os parâmetros, a gente já tem as temperaturas,
+
+191
+00:08:51,220 --> 00:08:53,980
+o topK, né ó, topK, o temperature também,
+
+192
+00:08:54,140 --> 00:08:56,100
+já tem os modelos padrões aí pra gente usar, e agora a gente só
+
+193
+00:08:56,101 --> 00:08:58,420
+tem que acionar esta API, cara. Então, como é que a gente aciona esta
+
+194
+00:08:58,421 --> 00:09:01,060
+API? Eu vou criar objeto chamado session, que ele vai ser igual ao int,
+
+195
+00:09:01,280 --> 00:09:04,220
+language, Model, então é o mesmo LanguageModel que a gente está usando aqui E
+
+196
+00:09:04,221 --> 00:09:06,680
+eu vou dar ponto Create Então, nesse momento, quando você não tem esse modelo
+
+197
+00:09:06,681 --> 00:09:09,480
+baixado, né Quando ele não baixou a primeira vez, ele vai baixar Nesse momento
+
+198
+00:09:09,481 --> 00:09:11,560
+aqui, ele pode mostrar os logs pra você Mas não se preocupe por enquanto,
+
+199
+00:09:11,620 --> 00:09:13,540
+mano Vamos fazendo aqui pra gente entender o quanto é fácil Então, primeiro a
+
+200
+00:09:13,541 --> 00:09:15,320
+gente precisa falar qual é o idioma que a gente vai trabalhar Então, ó,
+
+201
+00:09:15,380 --> 00:09:18,780
+Expected Input Languages Então, eu estou falando que ele vai trabalhar em português Normalmente
+
+202
+00:09:18,781 --> 00:09:21,440
+a gente trabalha com inglês, mas esse modelo funciona em partes para português,
+
+203
+00:09:21,480 --> 00:09:23,620
+mas eu vou mostrar pra vocês que não tá tão completo ainda pra tudo
+
+204
+00:09:23,621 --> 00:09:26,360
+em português. Mas pra esse exemplo aqui, em português funciona legal. Depois ele recebe
+
+205
+00:09:26,361 --> 00:09:29,160
+o Temperature, depois ele recebe o Top Key e depois ele recebe o Initial
+
+206
+00:09:29,161 --> 00:09:31,960
+Promise. Só isso, mano, só isso. Dá pra passar mais parâmetros também,
+
+207
+00:09:32,100 --> 00:09:34,240
+mas a princípio é isso, mano. Olha que legal, né, cara? Pra você que
+
+208
+00:09:34,241 --> 00:09:36,800
+não tá entendendo de onde esse LanguageModule veio, ele não tá vindo desse módulo
+
+209
+00:09:36,801 --> 00:09:39,460
+aqui, ele vai vir do nosso objeto Window, então seria a mesma coisa de
+
+210
+00:09:39,461 --> 00:09:41,820
+eu colocar o Window.aqui Mas, se eu omitir o Window,
+
+211
+00:09:41,920 --> 00:09:44,240
+ele vai tentar buscar esse objeto do Window do mesmo jeito Perfeito,
+
+212
+00:09:44,400 --> 00:09:47,100
+mano! Que mais, cara? Bom, posso salvar, vou atualizar a tela só pra garantir
+
+213
+00:09:47,101 --> 00:09:49,180
+que não teve problema nenhum, ó, ele falou assim ó Que não teve, é
+
+214
+00:09:49,181 --> 00:09:51,700
+só warning, né, falando que não Então, teve o output da linguagem,
+
+215
+00:09:51,840 --> 00:09:54,420
+mas não deu nenhum erro ainda, então significa que a sintaxe pode seguir.
+
+216
+00:09:54,600 --> 00:09:56,860
+Agora, uma prática que a gente sempre faz, trabalhando com JavaScript,
+
+217
+00:09:57,020 --> 00:09:59,100
+a gente sempre trabalha com objetos sob demanda. Então,
+
+218
+00:09:59,180 --> 00:10:01,400
+a gente nunca espera todos os dados chegarem à memória para a gente retornar.
+
+219
+00:10:01,500 --> 00:10:03,840
+Então, eu vou falar o seguinte, responseStream vai ser o quê?
+
+220
+00:10:05,480 --> 00:10:07,520
+awaitSessionPromptStream. Certo? E aí ele vai ser o que?
+
+221
+00:10:07,600 --> 00:10:09,640
+Vai ser array, e dentro desse array, lembra da role?
+
+222
+00:10:09,800 --> 00:10:11,920
+A gente vai ter uma role user, e aí o user vai mandar o
+
+223
+00:10:11,921 --> 00:10:14,320
+conteúdo dele, que na verdade é quem é a nossa question,
+
+224
+00:10:14,460 --> 00:10:16,640
+né? Então é a questão que a gente poderia perguntar pro cliente, ele vem
+
+225
+00:10:16,641 --> 00:10:19,120
+e manda pra cá. Então repara, primeiro eu fiz o setup com o sistema,
+
+226
+00:10:19,360 --> 00:10:21,640
+poderia falar as regras, olha, esse é meu cliente que é programador.
+
+227
+00:10:21,660 --> 00:10:23,680
+porque é uma pessoa que está desenvolvendo sites,
+
+228
+00:10:23,760 --> 00:10:25,920
+ou está aprendendo programação, auxilia ela nas perguntas dela.
+
+229
+00:10:26,140 --> 00:10:28,960
+E aí, a partir de qual pergunta ele fazer, primeiro é processado os nossos
+
+230
+00:10:28,961 --> 00:10:30,980
+prontos iniciais e depois a resposta dele.
+
+231
+00:10:31,080 --> 00:10:33,340
+Beleza? Uma coisa interessante aqui, já para lembrar para você,
+
+232
+00:10:33,460 --> 00:10:36,300
+é que eu estou usando esse módulo create a cada update da tela.
+
+233
+00:10:36,720 --> 00:10:38,860
+Normalmente, a gente cria isso aqui uma vez. e a gente guarda em memória
+
+234
+00:10:38,861 --> 00:10:41,540
+e a gente só reusa. Se o Temperature e o TopKey não mudar ou
+
+235
+00:10:41,541 --> 00:10:43,940
+o Initial Form não mudar, não precisa ficar recriando esse objeto.
+
+236
+00:10:44,120 --> 00:10:46,140
+Mas, nesse caso aqui, se você quiser mudar a temperatura do TopKey,
+
+237
+00:10:46,380 --> 00:10:48,560
+você necessariamente precisa reatualizar. Perfeito!
+
+238
+00:10:48,660 --> 00:10:50,880
+O que mais, mano? Bom, a gente já pode ver aqui agora, de uma
+
+239
+00:10:50,881 --> 00:10:53,400
+forma bonitona, se esse dado já está entrando em alguma coisa pra gente.
+
+240
+00:10:53,520 --> 00:10:55,360
+Então vamos Eu vou falar o seguinte, eu vou dar peixe aqui, eu uso
+
+241
+00:10:55,361 --> 00:10:57,760
+esse for a wait para pegar cada resposta e eu não vou nem criar
+
+242
+00:10:57,761 --> 00:11:01,040
+essas variáveis ainda. Eu simplesmente vou dar console.log no chunk.
+
+243
+00:11:01,180 --> 00:11:03,560
+Esse chunk, se você quiser chamar ele de token,
+
+244
+00:11:03,880 --> 00:11:05,560
+a gente pode chamar ele de token também, porque é a mesma coisa, token.
+
+245
+00:11:05,820 --> 00:11:08,920
+Porque a cada geração da AI, a gente vai receber esse token e a
+
+246
+00:11:08,921 --> 00:11:10,140
+gente vai ver que ele não responde nada. responde tudo de uma vez, ele
+
+247
+00:11:10,141 --> 00:11:12,680
+vai entendendo token por token, não palavra por palavra então se eu for lá
+
+248
+00:11:12,681 --> 00:11:15,660
+e atualizar a tela, ele já vai necessariamente tentar responder e olha que legal
+
+249
+00:11:15,661 --> 00:11:18,040
+né cara, você vê como que a teoria se une a prática, tá aqui
+
+250
+00:11:18,041 --> 00:11:20,380
+ó ele foi gerando, e lembra que a gente falou né, as palavras,
+
+251
+00:11:20,560 --> 00:11:22,720
+então Brandon, Brandon Haik é o nome do cara,
+
+252
+00:11:22,760 --> 00:11:25,300
+mas você vê ó, aqui ele colocou espaço, ele dividiu o nome do Brandon
+
+253
+00:11:25,301 --> 00:11:27,980
+em o ponto virou token sozinho então você pode ver né cara,
+
+254
+00:11:28,160 --> 00:11:30,180
+a prática está seguindo exatamente o que a gente viu lá então agora é
+
+255
+00:11:30,181 --> 00:11:32,240
+só renderizar, já temos aí a gente só cria então,
+
+256
+00:11:32,360 --> 00:11:34,700
+lá no nosso output né que é essa tag que a gente criou aqui
+
+257
+00:11:34,701 --> 00:11:36,820
+bonitinha deixa eu dar formatar aqui, deixa eu colocar ponto e vírgula aqui também
+
+258
+00:11:36,821 --> 00:11:38,960
+ó pra ele formatar melhor, e aí eu vou falar o seguinte antes da
+
+259
+00:11:38,961 --> 00:11:41,040
+gente girar aqui, eu vou falar pra ele que a gente tá girando a
+
+260
+00:11:41,041 --> 00:11:44,520
+rede Quando gerar a resposta, eu vou simplesmente limpar esse elemento,
+
+261
+00:11:44,660 --> 00:11:47,980
+então limpo o elemento, vou criar uma variável aqui chamada do teste inteiro,
+
+262
+00:11:48,140 --> 00:11:51,520
+então fullTest, então o fullTest aqui na verdade vai ser vazio,
+
+263
+00:11:51,760 --> 00:11:54,180
+e aí eu vou atualizando ele, e aí eu uso o markdown de html,
+
+264
+00:11:54,260 --> 00:11:57,040
+então esse markdown é dessa biblioteca aqui que eu importei aqui em cima.
+
+265
+00:11:57,520 --> 00:11:59,560
+Então ele vai retornar em HTML, traz formatadinho pra gente,
+
+266
+00:11:59,580 --> 00:12:01,560
+pra gente poder ver o resultado. Mano, só isso, só isso. Se você quiser
+
+267
+00:12:01,561 --> 00:12:04,480
+até comentar esse token aqui, a gente pode comentar ele e ver na prática
+
+268
+00:12:04,481 --> 00:12:06,520
+ele funcionando. Então se eu atualizar, tá lá gerando a resposta.
+
+269
+00:12:06,740 --> 00:12:09,100
+Opa, chunks not defined. Pera aí que eu coloquei como token.
+
+270
+00:12:10,040 --> 00:12:12,320
+Vou até aumentar esse zoom aqui pra não é ver. Então atualizei. Ah lá,
+
+271
+00:12:12,380 --> 00:12:14,580
+o JavaScript foi inventado. pelo RiderHike, funcionar,
+
+272
+00:12:14,660 --> 00:12:16,740
+etc. Se você quiser, você pode mexer nesses parâmetros,
+
+273
+00:12:16,840 --> 00:12:19,880
+mas pra mexer nesses parâmetros, eu criei uma outra aplicação pra você trabalhar.
+
+274
+00:12:19,960 --> 00:12:22,440
+Mas olha que legal, se a gente for atualizado, você pode ver que o
+
+275
+00:12:22,441 --> 00:12:24,720
+texto muda, não necessariamente ele é determinístico.
+
+276
+00:12:24,800 --> 00:12:27,920
+Determinístico significa que, dado o mesmo valor, ele sempre vai tentar retornar o resultado
+
+277
+00:12:27,921 --> 00:12:30,060
+igual, mas aqui não, sempre é retorna diferente.
+
+278
+00:12:30,180 --> 00:12:32,740
+E olha a velocidade, cara. A minha máquina nem é uma supermáquina e isso
+
+279
+00:12:32,741 --> 00:12:35,040
+aqui está executando no navegador. Eu não precisei baixar,
+
+280
+00:12:35,120 --> 00:12:37,100
+clicar em nada. Ele simplesmente baixou a primeira vez que eu executei essa API
+
+281
+00:12:37,101 --> 00:12:39,860
+na minha vida e ele tá aqui executando qualquer site que executar essa API,
+
+282
+00:12:40,040 --> 00:12:43,540
+tentar executar essa API, vai estar aí no global de tudo isso.
+
+283
+00:12:43,740 --> 00:12:45,860
+Muito legal, né? Deixa eu te mostrar, o outro pedaço disso.
+
+284
+00:12:46,020 --> 00:12:48,880
+Então tá aqui o nosso web2 aí, e deixa eu te mostrar a demo
+
+285
+00:12:48,881 --> 00:12:51,380
+mais completa de tudo isso. Então eu vou colar aqui, vou chamar ela de
+
+286
+00:12:51,381 --> 00:12:53,600
+exemplo 04, e esse aqui é o 2.
+
+287
+00:12:53,680 --> 00:12:55,320
+Então eu vou fechar o 1. Então o que eu fiz? Eu peguei a
+
+288
+00:12:55,321 --> 00:12:57,800
+mesma ideia do 1 aqui, certo? Só que agora a diferença é que eu
+
+289
+00:12:57,801 --> 00:13:00,700
+criei layout bonito em volta dele pra gente ver e poder manipular os dados
+
+290
+00:13:00,701 --> 00:13:02,780
+bastante mais baseado no que a gente já viu de teoria, perfeito? Então, se
+
+291
+00:13:02,781 --> 00:13:04,880
+a gente olhar aqui a index, pô, a index tem vários elementos do nosso
+
+292
+00:13:04,881 --> 00:13:06,980
+HTML, mas repara, é a mesma coisa, ó,
+
+293
+00:13:07,220 --> 00:13:09,300
+tem lá o nosso create, tô passando temperature,
+
+294
+00:13:09,400 --> 00:13:11,920
+tô passando topqueue, tô passando os prompts iniciais,
+
+295
+00:13:12,040 --> 00:13:14,100
+prompt stream, é a mesma ideia, mesma ideia. Aqui nesse caso,
+
+296
+00:13:14,220 --> 00:13:16,340
+eu vou colocar na descrição pra você esse projeto publicado, que aí você pode
+
+297
+00:13:16,341 --> 00:13:18,440
+acessar o link direto não precisa nem baixar e validar se funciona na sua
+
+298
+00:13:18,441 --> 00:13:21,960
+máquina, porque esse modelo, né, ele exige que você tenha algum poder computacional.
+
+299
+00:13:22,060 --> 00:13:24,180
+Se eu não me engano, são 4GB de RAM e algum tanto de storage
+
+300
+00:13:24,181 --> 00:13:27,140
+lá pra poder rodar ele. Mas eu já coloquei aqui pra checar esses requerimentos,
+
+301
+00:13:27,420 --> 00:13:29,720
+validar aí se funciona em português, algumas validações e assim por diante.
+
+302
+00:13:29,800 --> 00:13:32,140
+É pra ser o mais fácil, mais simples possível. Beleza? Vamos ver como é
+
+303
+00:13:32,141 --> 00:13:34,320
+que ele tá funcionando. Então, nesse caso, Nesse caso, eu estou usando o ECMAScript
+
+304
+00:13:34,321 --> 00:13:37,180
+em módulos. Então, necessariamente, eu preciso rodar ele como servidor.
+
+305
+00:13:37,440 --> 00:13:39,680
+Então, esse aqui vai ser o nosso exemplo 04. E se a gente dá
+
+306
+00:13:39,681 --> 00:13:42,540
+o npm start, na verdade, você aí que está executando pela primeira vez,
+
+307
+00:13:42,560 --> 00:13:44,760
+dá o npm ci, certo? Aí ele vai restaurar as dependências e você dá
+
+308
+00:13:44,761 --> 00:13:46,840
+o npm start. Com isso, ele vai falar, olha, estou rodando na 8080,
+
+309
+00:13:47,240 --> 00:13:49,780
+copiei, posso voltar no meu navegador. e lá pra 8080,
+
+310
+00:13:50,100 --> 00:13:52,160
+e a gente já vê algumas coisas aqui. Então, olha que bacana.
+
+311
+00:13:52,340 --> 00:13:54,360
+Pra que eu criei essa demonstração? É a mesma ideia da outra, só que
+
+312
+00:13:54,361 --> 00:13:57,440
+agora ela é parametrizável. Então, lembra desse exemplo,
+
+313
+00:13:57,520 --> 00:14:00,220
+né, do céu, né, cara? Vou perguntar, ó. Complete a frase,
+
+314
+00:14:00,540 --> 00:14:02,580
+é, o céu, é. Vamos ver o que que ele comporta,
+
+315
+00:14:02,640 --> 00:14:04,760
+ó. Repara, a temperatura é o padrão do navegador, o top-key é,
+
+316
+00:14:04,780 --> 00:14:08,040
+o top kill também, e eu já deixei alguma descrição aqui também pra ficar
+
+317
+00:14:08,041 --> 00:14:10,820
+mais fácil pra você, né? Então, ó, vou enviar e vamos ver o que
+
+318
+00:14:10,821 --> 00:14:13,760
+acontece. Então, ó, o céu é azul. Simplesmente retornou o céu azul.
+
+319
+00:14:13,920 --> 00:14:16,440
+Então foi o mais determinístico possível. Se a gente retornar, ó, ele tá só
+
+320
+00:14:16,441 --> 00:14:18,820
+indo no céu azul. Se eu aumentar a temperatura pra 2,
+
+321
+00:14:19,180 --> 00:14:21,360
+o que que acontece? O céu o céu ainda é azul.
+
+322
+00:14:21,540 --> 00:14:24,980
+Vamos aumentar esse top 4 aqui pra ver, aumentar pra 10,
+
+323
+00:14:25,100 --> 00:14:27,540
+vamos ver. Aí ó, aumentei pra 10, já trocou né,
+
+324
+00:14:27,640 --> 00:14:30,180
+ó. O céu é uma camada gasosa, se eu rodar de novo ó,
+
+325
+00:14:30,220 --> 00:14:32,440
+azul. Ainda assim né cara, o céu é azul,
+
+326
+00:14:32,600 --> 00:14:36,760
+eu vou tentar, já sei, vou falar pra ele, cria uma frase iniciando com,
+
+327
+00:14:36,780 --> 00:14:38,840
+pra ver o que ele retorna né, então eu vou deixar o top 3
+
+328
+00:14:38,841 --> 00:14:40,680
+de novo e vamos ver, acho que agora ele vai ser pouco melhor, então
+
+329
+00:14:40,681 --> 00:14:43,500
+ó o céu é manto azul pontilhado manda ele rodar de novo ó lá
+
+330
+00:14:43,501 --> 00:14:46,820
+ó, temperatura 2 é onde ele viaja, lembra? quanto mais longe do 0 ele
+
+331
+00:14:46,821 --> 00:14:49,100
+vai ser mais aleatório né, que a gente chama de criativo mas ele vai
+
+332
+00:14:49,101 --> 00:14:52,080
+tentar selecionar as palavras menos importantes se a gente selecionar 0,
+
+333
+00:14:52,120 --> 00:14:55,220
+0 aqui mano O que que acontece? O céu é manto azul infinito,
+
+334
+00:14:55,460 --> 00:14:58,100
+ó lá ó, o manto azul infinito ó, ele já percebeu que talvez seja
+
+335
+00:14:58,101 --> 00:15:00,720
+a frase que mais aparece em todos os textos que ele já foi trabalhado
+
+336
+00:15:00,721 --> 00:15:03,220
+até hoje ó, e a gente já viu ele também ó,
+
+337
+00:15:03,340 --> 00:15:05,840
+o céu é manto infinito, vou aumentar o top k mano, vamos tentar pegar,
+
+338
+00:15:05,940 --> 00:15:07,920
+sei lá, 20 palavras aí pra ver se ele consegue fazer alguma coisa ó,
+
+339
+00:15:08,140 --> 00:15:10,840
+mas ó, repouso, Pára, o começo, ele encasquitou e falou,
+
+340
+00:15:10,920 --> 00:15:13,240
+cara, eu acho que isso aí, mano, é o que mais aparece. Vamos aumentar
+
+341
+00:15:13,241 --> 00:15:16,080
+pouquinho, colocar 0.5, vamos ver se já muda, ó. Manto azul infinito,
+
+342
+00:15:16,540 --> 00:15:18,940
+manto azul infinito, ainda nada, né? Vou trocar pra 1.8,
+
+343
+00:15:18,980 --> 00:15:21,060
+vamos ver. Ah lá, já mudou. O céu é uma tela vasta,
+
+344
+00:15:21,080 --> 00:15:23,900
+tá, tá, tá, tá, tá. Outra coisa interessante é a gente fazer aquele texto
+
+345
+00:15:23,901 --> 00:15:26,380
+do reino. Então assim, vou tentar deixar o mais vago possível pra dar trabalho
+
+346
+00:15:26,381 --> 00:15:29,040
+pra ela. Então eu vou colocar 1, vou colocar o top 3 de novo,
+
+347
+00:15:29,240 --> 00:15:32,180
+e eu vou falar assim Se tirar o conceito de homem,
+
+348
+00:15:32,420 --> 00:15:35,140
+de rei, adicionar o conceito de mulher,
+
+349
+00:15:35,520 --> 00:15:38,380
+qual é o resultado? Vamos ver se funciona.
+
+350
+00:15:39,360 --> 00:15:41,500
+O resultado seria sistema de matrizes. a liderança não pode ser,
+
+351
+00:15:41,501 --> 00:15:43,760
+eu acho que não ficou tão legal, vamos ver se eu coloco mais próximo
+
+352
+00:15:43,761 --> 00:15:46,080
+do zero que fica melhor. Distância social,
+
+353
+00:15:46,081 --> 00:15:47,680
+não, mas não é isso que eu quero. Vamos ver se dá pra fazer
+
+354
+00:15:47,681 --> 00:15:51,860
+alguma coisa. Rei menos homem, mais mulher é igual,
+
+355
+00:15:51,861 --> 00:15:54,220
+é igual a,
+
+356
+00:15:55,200 --> 00:15:58,800
+Haha! Deu certo! Rei menos homem mais mulher é igual a rainha,
+
+357
+00:15:58,801 --> 00:16:00,480
+né, cara? Que é o nosso texto lá que a gente tá falando da
+
+358
+00:16:00,481 --> 00:16:03,180
+similaridade, ó. E ele sempre vai retornar. Agora, não sei se a gente mexer
+
+359
+00:16:03,181 --> 00:16:05,640
+na temperatura, se ele vai trocar. É, na temperatura, ó, eu mexi na temperatura
+
+360
+00:16:05,641 --> 00:16:07,600
+e ele trocou também a quantidade de tokens, né? O rei combinado com uma
+
+361
+00:16:07,601 --> 00:16:09,640
+figura de mulher resulta na rainha. Então,
+
+362
+00:16:09,720 --> 00:16:12,200
+é muito importante a gente relembrar sempre a aula anterior.
+
+363
+00:16:12,220 --> 00:16:14,980
+de como esses tokens são gerados, porque é assim que tudo funciona,
+
+364
+00:16:15,060 --> 00:16:18,280
+né cara? O máximo de vezes que ele viu essas palavras serem executadas perto
+
+365
+00:16:18,281 --> 00:16:21,140
+uma da outra é que ele vai tentar retornar. Então, use e abuse desse
+
+366
+00:16:21,141 --> 00:16:23,460
+programinha aqui que eu criei, tenta entrar nele, brinca com ele aí,
+
+367
+00:16:23,580 --> 00:16:26,500
+cara, tá bem legal e claro, né? Tenta estender, trazer nos seus projetos e
+
+368
+00:16:26,501 --> 00:16:27,900
+tentar utilizar ao máximo possível.

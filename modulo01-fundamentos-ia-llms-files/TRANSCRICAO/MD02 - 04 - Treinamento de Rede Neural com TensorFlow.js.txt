@@ -1,0 +1,1139 @@
+1
+00:00:11,150 --> 00:00:14,350
+Bom, chegou a hora de mão na massa.
+
+2
+00:00:14,570 --> 00:00:17,360
+Pro projeto, eu tô usando o Nojoca. O que na versão 22?
+
+3
+00:00:17,640 --> 00:00:21,560
+Você precisa ter instalado na mesma versão que eu pra não ter problemas aí
+
+4
+00:00:21,561 --> 00:00:24,240
+de ambiente ou problemas na biblioteca. Eu reuni essas entradas e saídas que eu
+
+5
+00:00:24,241 --> 00:00:27,440
+fui mostrando nas aulas anteriores pra que agora você foque na criação e treinamento
+
+6
+00:00:27,441 --> 00:00:29,840
+da rede neural. E eu já coloquei o arquivo aqui na descrição só pra
+
+7
+00:00:29,841 --> 00:00:32,520
+você copiar e colar e a gente continuar a partir dele. Eu vou usar
+
+8
+00:00:32,521 --> 00:00:35,640
+o TensorFlow.js no Node.js, mas pra não ter que criar um layout bonito em
+
+9
+00:00:35,641 --> 00:00:38,480
+HTML. Mas você poderia usar o mesmo código no navegador sem problemas.
+
+10
+00:00:38,620 --> 00:00:41,440
+Bom, então chega de falar e bora pra dela. Primeiro de tudo,
+
+11
+00:00:41,580 --> 00:00:44,220
+abre uma pastinha vazia aí no seu editor. E eu já vou criar uma
+
+12
+00:00:44,221 --> 00:00:46,960
+pastinha aqui chamado de exemplo 00,
+
+13
+00:00:47,340 --> 00:00:49,680
+beleza? Então a gente a gente vai entrar nesse exemplo, e eu vou instalar,
+
+14
+00:00:49,760 --> 00:00:53,500
+vou inicializar o pacote Node.js primeiro e vou instalar o TensorFlow.js,
+
+15
+00:00:53,560 --> 00:00:56,020
+então você precisa instalar da mesma versão que eu pra não ter problema se
+
+16
+00:00:56,021 --> 00:00:58,600
+você estiver assistindo essa aula no futuro, então vamos instalar o TensorFlow.js para Node.js
+
+17
+00:00:58,601 --> 00:01:01,500
+na versão 4.22 Feito isso,
+
+18
+00:01:01,540 --> 00:01:03,460
+o que a gente faz? A gente vai lá no nosso arquivo e vamos
+
+19
+00:01:03,461 --> 00:01:06,180
+copiar o arquivo que a Eu deixei aqui na descrição pra você,
+
+20
+00:01:06,260 --> 00:01:08,680
+então eu vou copiar ele, vou criar um arquivinho aqui e vou chamar ele
+
+21
+00:01:08,681 --> 00:01:12,580
+de index.js E eu simplesmente vou colá-lo pra gente entender Então o que que
+
+22
+00:01:12,581 --> 00:01:14,660
+tá pegando aqui? Eu tenho as pessoas, certo?
+
+23
+00:01:14,880 --> 00:01:17,300
+O que que eu já fiz aqui? Já deixei comentado como a gente converteu
+
+24
+00:01:17,301 --> 00:01:19,760
+ela na mão sem usar nenhum tipo de biblioteca O Professor Flow.js,
+
+25
+00:01:19,780 --> 00:01:22,080
+ele, tem funcionalidades pra ajudar a gente, mas eu quero usar o mapa mental
+
+26
+00:01:22,081 --> 00:01:23,860
+que a gente já usou na última aula pra você não se perder e
+
+27
+00:01:23,861 --> 00:01:27,120
+não ter contexto demais, beleza? Então lembra, a gente converteu eles pra 0,
+
+28
+00:01:27,160 --> 00:01:29,840
+1, de acordo com as categorias, pra cada um dos usuários a gente fez
+
+29
+00:01:29,841 --> 00:01:33,500
+o que? Normalizou as idades, então o Eric agora tá em 0.33 e a
+
+30
+00:01:33,501 --> 00:01:35,620
+gente vai ter também as labels, né, as categorias aí,
+
+31
+00:01:35,840 --> 00:01:37,860
+que elas vão, essas pessoas podem estar. Então, eu deixei os nomes aqui mais
+
+32
+00:01:37,861 --> 00:01:40,760
+pra vocês saberem. Então, Premium, Medium, o Basic. E eu vou deixar também aqui
+
+33
+00:01:40,761 --> 00:01:43,340
+como eles vão ficar dentro das categorias que a gente falou.
+
+34
+00:01:43,440 --> 00:01:45,880
+Então, vai ser 1 pra Premium, pra Eric,
+
+35
+00:01:46,080 --> 00:01:49,200
+vai ser 0, vai ser Medium pra Ana e vai ser Basic para o
+
+36
+00:01:49,201 --> 00:01:51,980
+Carlos. Beleza? No TensorFlow.js, como eu falei, já tem um monte de ferramenta que
+
+37
+00:01:51,981 --> 00:01:53,540
+a um monte de funcionalidades que a gente pode usar, mas eu já vou
+
+38
+00:01:53,541 --> 00:01:56,680
+te mostrar como vão ficar esses tensores então, eu vou simplesmente rodar esse arquivo
+
+39
+00:01:56,681 --> 00:01:58,500
+do jeito que ele está, vou até subir um pouquinho aqui pra você poder
+
+40
+00:01:58,501 --> 00:02:01,480
+ver e vou dar um node index.js opa,
+
+41
+00:02:01,500 --> 00:02:03,600
+ele falou que não pode usar fora de um módulo, eu vou vir aqui
+
+42
+00:02:03,601 --> 00:02:07,200
+e já sabe né? type módulo então,
+
+43
+00:02:07,340 --> 00:02:09,860
+salvei como type módulo o áudio aí, a gente tenta rodar novamente.
+
+44
+00:02:10,700 --> 00:02:12,480
+Ah, é que ele tá com type como um JS aqui, por algum motivo.
+
+45
+00:02:13,080 --> 00:02:15,760
+Então, vamos rodar de novo. Agora sim, ó, só que ele levantou um monte
+
+46
+00:02:15,761 --> 00:02:18,660
+de warnings aqui que a gente pode fazer. Vamos colocar um start e eu
+
+47
+00:02:18,661 --> 00:02:21,060
+vou colocar node menos menos watch na index.js.
+
+48
+00:02:21,240 --> 00:02:23,920
+E aí a gente só roda o npm start. Então, npm start e a
+
+49
+00:02:23,921 --> 00:02:25,800
+gente pode pode colocar também para ele parar de exibir esse warning, então é
+
+50
+00:02:25,801 --> 00:02:29,160
+menos, menos, no warnings e vamos rodar o start,
+
+51
+00:02:29,260 --> 00:02:31,880
+então agora qualquer alteração que a gente fizer já vai atualizar o nosso código
+
+52
+00:02:31,881 --> 00:02:34,660
+automaticamente, atualizar a execução mas aqui a gente pode ver que não mudou nada,
+
+53
+00:02:34,780 --> 00:02:37,220
+a gente transformou ele em tensor ele imprimiu como se fosse um objeto JavaScript
+
+54
+00:02:37,720 --> 00:02:40,940
+mas internamente o TensorFlow.js tem algumas funções, ele converte o nosso array de arrays,
+
+55
+00:02:41,220 --> 00:02:44,620
+o nosso vetor multidimensional para o formato que o TensorFlow.js trabalha.
+
+56
+00:02:45,100 --> 00:02:48,120
+Perfeito, vamos para os próximos passos então. Então, eu vou até remover esse finalzinho
+
+57
+00:02:48,121 --> 00:02:50,340
+aqui. Então, o que a gente vai fazer? A primeira coisa que a gente
+
+58
+00:02:50,341 --> 00:02:52,180
+tem que se ligar aqui. A gente está com pouca informação. A gente tem
+
+59
+00:02:52,181 --> 00:02:54,380
+três itens, que é a Anu, o Carlos e o Eric. E a gente
+
+60
+00:02:54,381 --> 00:02:56,620
+não tem muito mais informação aqui. Então, o módulo, o modelo não vai ser
+
+61
+00:02:56,621 --> 00:02:58,680
+tão inteligente, quanto mais dados para ele,
+
+62
+00:02:58,840 --> 00:03:01,380
+melhor, mas não tem problema, vamos executar sim, vamos ver como ele se comporta.
+
+63
+00:03:01,540 --> 00:03:03,820
+Então a gente vai na etapa de treinamento nesse momento, que é a etapa
+
+64
+00:03:03,821 --> 00:03:05,980
+que eu ensinei na última aula. Então eu vou criar aqui um const models,
+
+65
+00:03:06,340 --> 00:03:08,440
+vai ser igual aqui ao nosso train model,
+
+66
+00:03:08,500 --> 00:03:10,700
+que eu já vou criar. O que ele vai receber? Ele vai receber esse
+
+67
+00:03:10,701 --> 00:03:13,020
+input x e y, ou seja, ou seja, a entrada dos dados,
+
+68
+00:03:13,160 --> 00:03:15,280
+e eu vou colocar o output, que é o formato que ele tem que
+
+69
+00:03:15,281 --> 00:03:17,380
+sair então a gente está falando, cara, a entrada desses dados é essa aqui,
+
+70
+00:03:17,620 --> 00:03:19,260
+isso aqui é o que já existe e eu quero que você me retorne
+
+71
+00:03:19,261 --> 00:03:21,340
+essas informações, beleza? então,
+
+72
+00:03:21,500 --> 00:03:23,940
+é no singular, eu vou até fechar aqui que a gente não vai precisar
+
+73
+00:03:23,941 --> 00:03:28,240
+abrir de novo então vamos criar essa função que ainda não existe Então lá
+
+74
+00:03:28,241 --> 00:03:30,700
+em cima, eu vou colocar um async, function,
+
+75
+00:03:31,140 --> 00:03:34,980
+train model, ele vai receber o input xs e o output xs,
+
+76
+00:03:35,180 --> 00:03:37,200
+certo? Não, é ys, né?
+
+77
+00:03:37,300 --> 00:03:40,720
+É x e y. No tensorflow.js, ele se chama tensorflow porque ele tem tensores
+
+78
+00:03:40,721 --> 00:03:43,600
+e a gente adiciona fluxos, então a gente vai criar uma camada de fluxos
+
+79
+00:03:43,601 --> 00:03:48,200
+sequencialmente. Então vai se chamar de modelo, eu vou usar o tf.sequência Então
+
+80
+00:03:48,201 --> 00:03:51,060
+vamos tentar entender o que a gente precisa né A gente tem aqui 7
+
+81
+00:03:51,061 --> 00:03:53,480
+parâmetros, vamos comentar, daqui a pouco a gente cai no código né Assim fica
+
+82
+00:03:53,481 --> 00:03:58,080
+mais fácil da gente entender Então primeiro, primeira camada da rede Então
+
+83
+00:03:58,081 --> 00:04:01,060
+o que que vai ser? Ele vai receber uma entrada de 0 sete posições.
+
+84
+00:04:01,280 --> 00:04:04,100
+Por que sete posições? É idade, normalizada,
+
+85
+00:04:04,200 --> 00:04:09,060
+tem que lembrar dela normalizada, três cores e também três localizações,
+
+86
+00:04:09,440 --> 00:04:12,220
+por isso sete. Então o que eu vou fazer? Vou dar um módulo .add
+
+87
+00:04:12,221 --> 00:04:15,120
+para a gente adicionar a primeira camada, a nossa camada oculta que vai estar
+
+88
+00:04:15,121 --> 00:04:19,640
+ali, e a gente vai chamar do pin. vamos dar um tf.layers.dense e
+
+89
+00:04:19,641 --> 00:04:23,940
+aí a gente vai passar primeiro o nosso input.shape que vai ser um array
+
+90
+00:04:23,941 --> 00:04:26,360
+com sete posições, certo?
+
+91
+00:04:26,560 --> 00:04:29,260
+Por quê? Porque são sete características aí que a gente está tentando medir.
+
+92
+00:04:29,380 --> 00:04:31,680
+O que é mais, vou até baixar isso aqui pra gente ficar melhor de
+
+93
+00:04:31,681 --> 00:04:34,500
+visualizar Bom, o que mais? Agora a gente precisa setar os neurônios.
+
+94
+00:04:34,560 --> 00:04:36,580
+Lembra dos neurônios? Cada camada ali de cálculo,
+
+95
+00:04:36,640 --> 00:04:39,120
+né, pra ele entender os padrões de como tudo isso vai funcionar. Então a
+
+96
+00:04:39,121 --> 00:04:41,980
+gente vai colocar aqui 80 neurônios. Já te explico o porquê,
+
+97
+00:04:42,040 --> 00:04:45,660
+né? Neurônios. Aqui eu coloquei tudo isso,
+
+98
+00:04:46,280 --> 00:04:48,480
+porque tem pouca base de tempo. treino,
+
+99
+00:04:48,840 --> 00:04:53,380
+quanto mais neurônios, mais complexidade a rede
+
+100
+00:04:53,381 --> 00:04:57,840
+pode aprender e consequentemente mais processamento ela vai usar,
+
+101
+00:04:58,440 --> 00:05:01,060
+beleza? Então eu vou colocar aqui 80 neurônios,
+
+102
+00:05:01,120 --> 00:05:03,160
+pô, como que você chegou nesse número? Cara, eu fui subindo a quantidade dele
+
+103
+00:05:03,161 --> 00:05:05,540
+pra ver se, E ele estava retornando os dados conforme eu estava pensando,
+
+104
+00:05:05,640 --> 00:05:08,020
+a gente pode ir subindo e descendo. Então, Units, 80.
+
+105
+00:05:08,660 --> 00:05:13,640
+Perfeito, o que mais? Agora a gente vai usar um esquema chamado Ativação.
+
+106
+00:05:14,020 --> 00:05:16,300
+Então, na ativação, o que a gente vai fazer? Ele vai fazer os cálculos
+
+107
+00:05:16,301 --> 00:05:18,360
+e a gente já sabe que é de 0 a 1. Se a ativação
+
+108
+00:05:18,361 --> 00:05:20,460
+for negativa, por algum motivo, ele já descarta. Ele só vai falar assim,
+
+109
+00:05:20,500 --> 00:05:23,920
+cara, se for positivo, continua, só pra gente manter os cálculos úteis aí da
+
+110
+00:05:23,921 --> 00:05:27,780
+nossa rede. Então vamos anotar isso também, ó. Então, Halo age como um filtro.
+
+111
+00:05:27,880 --> 00:05:32,600
+É como se ela deixasse somente os dados interessantes
+
+112
+00:05:32,601 --> 00:05:35,120
+seguirem viagem na rede.
+
+113
+00:05:35,480 --> 00:05:39,400
+Se a informação, Se atuação chegou nesse neurônio é positiva,
+
+114
+00:05:39,740 --> 00:05:43,000
+passa pra frente, se for zero ou negativa,
+
+115
+00:05:43,440 --> 00:05:45,540
+pode jogar fora, não vai servir pra nada.
+
+116
+00:05:45,980 --> 00:05:48,300
+Então, a gente tá falando da etapa já dos cálculos, né? Categorização que a
+
+117
+00:05:48,301 --> 00:05:50,400
+rede vai fazer ali. Se ela já percebeu que deu um número abaixo de
+
+118
+00:05:50,401 --> 00:05:52,380
+zero, significa que ela errou alguma coisa, já descarta esse a gente não quer
+
+119
+00:05:52,381 --> 00:05:55,800
+nem usar isso. Então vamos fazer aqui ó, activation vai ser o relu.
+
+120
+00:05:56,040 --> 00:05:57,900
+Tem até um significado para esse relu que eu não lembro agora, mas a
+
+121
+00:05:57,901 --> 00:06:00,920
+gente pode procurar depois. Perfeito, então dentro da nossa primeira camada a gente está
+
+122
+00:06:00,921 --> 00:06:04,320
+falando, olha, vão entrar 7 parâmetros, você vai usar 80 neurônios para entender os
+
+123
+00:06:04,321 --> 00:06:06,960
+padrões, então a gente adiciona mais uma camada para a gente definir qual que
+
+124
+00:06:06,961 --> 00:06:09,680
+é a saída dele. Então aqui vai ser o que? Saída.
+
+125
+00:06:09,920 --> 00:06:11,940
+Então a gente precisa de 3 neurônios, certo? Por que 3?
+
+126
+00:06:12,180 --> 00:06:14,380
+Porque a gente tem 3 categorias, Premium, Medium e Basic, certo?
+
+127
+00:06:14,460 --> 00:06:16,800
+Então ele vai sempre retornar os 3 para cada pessoa que a gente enviar
+
+128
+00:06:16,801 --> 00:06:20,220
+para a nossa execução e ele vai mostrar a probabilidade que ele acredita ser
+
+129
+00:06:20,221 --> 00:06:22,800
+daquela categoria, sem muitos dados. Então vamos comentar isso também,
+
+130
+00:06:22,940 --> 00:06:25,020
+né? Então 1 para cada, cada categoria,
+
+131
+00:06:25,360 --> 00:06:27,780
+que é o premium, o medium e o basic,
+
+132
+00:06:28,300 --> 00:06:33,040
+então a gente vai lá model.add.tflayers.dense e
+
+133
+00:06:33,041 --> 00:06:35,480
+a gente vai falar o que? Vai ser units 3,
+
+134
+00:06:35,620 --> 00:06:37,860
+então a gente já tá falando de qual que vai ser a saída. E
+
+135
+00:06:37,861 --> 00:06:39,980
+aí a gente também pode usar um tipo de ativação.
+
+136
+00:06:40,360 --> 00:06:43,780
+Então vamos colocar aqui ó, activation vai ser o softmax,
+
+137
+00:06:44,060 --> 00:06:48,100
+que basicamente normaliza a saída em probabilidades.
+
+138
+00:06:48,620 --> 00:06:51,880
+Então a gente vai colocar lá, activation, softmax.
+
+139
+00:06:51,980 --> 00:06:54,100
+Você vê que até subiu aqui né cara, tem um monte de ativação. E
+
+140
+00:06:54,101 --> 00:06:55,980
+aí você pode pesquisar depois também cada uma delas, eu quero te mostrar um
+
+141
+00:06:55,981 --> 00:06:58,260
+exemplo. exemplo, porque na prática a gente não vai precisar criar tanta rede neural
+
+142
+00:06:58,261 --> 00:07:00,860
+na unha. Então vamos lá, softmax. Perfeito,
+
+143
+00:07:01,020 --> 00:07:03,780
+salva aí, garante que não tem nenhum erro aqui de digitação no seu código
+
+144
+00:07:03,781 --> 00:07:05,960
+e a gente já vai avançar. Então agora a gente precisa fazer o que
+
+145
+00:07:05,961 --> 00:07:08,560
+eles chamam de compilar o modelo. Então é preparar o modelo e falar pra
+
+146
+00:07:08,561 --> 00:07:10,520
+ele como que ele vai otimizar e qual vai ser o processo que ele
+
+147
+00:07:10,521 --> 00:07:12,880
+vai usar pra realmente aprender na prática. cima desses padrões.
+
+148
+00:07:13,260 --> 00:07:16,000
+Então vamos colocar lá depois de tudo, depois do model, vou até descer aqui,
+
+149
+00:07:16,380 --> 00:07:19,760
+vai ser o nosso model.compile, e aí a gente vai primeiro falar qual que
+
+150
+00:07:19,761 --> 00:07:22,120
+vai ser o otimizador. A gente vai utilizar o otimizador Adam, vamos comentar o
+
+151
+00:07:22,121 --> 00:07:24,480
+que ele é também. Então, compilando o modelo. Então,
+
+152
+00:07:24,740 --> 00:07:27,980
+optimizer Adam significa adaptive moment.
+
+153
+00:07:28,740 --> 00:07:31,020
+Estimation, que basicamente é como se fosse um, vamos comentar,
+
+154
+00:07:31,340 --> 00:07:35,760
+um treinador pessoal moderno para redes neurais.
+
+155
+00:07:35,980 --> 00:07:40,140
+Então, o que ele faz? Ajusta os pesos de forma eficiente e inteligente.
+
+156
+00:07:40,300 --> 00:07:42,520
+Ficou bem aberto, né? Então, o que ele vai fazer?
+
+157
+00:07:42,600 --> 00:07:45,740
+Ele vai aprender com histórico. de erros e acertos.
+
+158
+00:07:46,200 --> 00:07:48,780
+Então, nessa etapa de treinamento, né, a gente vai mandar os dados pra ele
+
+159
+00:07:48,781 --> 00:07:50,760
+pra ele treinar, e ele vai ficar rodando um algoritmo e falar assim, cara,
+
+160
+00:07:50,860 --> 00:07:53,460
+ó, isso aqui eu já sei que é uma pessoa da categoria premium,
+
+161
+00:07:53,700 --> 00:07:55,600
+e eu vou ficar mexendo nos valores aqui, e ela sempre tem que sair
+
+162
+00:07:55,601 --> 00:07:58,440
+premium. Se ela sai basic, significa que eu errei ali o algoritmo dentro do
+
+163
+00:07:58,441 --> 00:08:01,600
+neurônio, e aí o neurônio vai fazer esses cálculos até sair uma chamada legal
+
+164
+00:08:01,601 --> 00:08:04,060
+de acurácia para o nosso resultado. Então ele vai conseguir otimizar para que a
+
+165
+00:08:04,061 --> 00:08:07,220
+gente chegue mais próximo aí da predição do que aquela pessoa poderia ser ou
+
+166
+00:08:07,221 --> 00:08:10,480
+não. Perfeito, a gente vai ter mais um aí que é o Loss.
+
+167
+00:08:10,660 --> 00:08:13,180
+Então Loss, ele que vai executar aí esse nosso algoritmo,
+
+168
+00:08:13,240 --> 00:08:15,980
+né, esses cálculos para falar assim cara, dado que eu acertei, mantenha esses dados.
+
+169
+00:08:16,000 --> 00:08:18,540
+Dado que eu errei, vai tirando da frente e quanto mais eu acertar,
+
+170
+00:08:18,720 --> 00:08:21,740
+mais o modelo vai ser melhor. Então a gente vai usar um chamado Categorical
+
+171
+00:08:21,741 --> 00:08:23,800
+Cross Entropy. Que nome difícil, né?
+
+172
+00:08:24,000 --> 00:08:25,680
+Mas vamos comentar pra entender o que que é esse cara, né? Vou colocar
+
+173
+00:08:25,681 --> 00:08:28,480
+aqui então, ó. Loss. Vou até copiar pra gente não precisar escrever tudo de
+
+174
+00:08:28,481 --> 00:08:31,880
+novo. Então o que que ele faz? Ele compara o que o modelo acha,
+
+175
+00:08:32,000 --> 00:08:34,840
+Então, os scores de cada categoria,
+
+176
+00:08:35,120 --> 00:08:37,300
+com a resposta certa, vou colocar uma outra linha aqui,
+
+177
+00:08:37,860 --> 00:08:40,680
+com a resposta certa, certo?
+
+178
+00:08:40,760 --> 00:08:43,040
+Então, ele vai fazendo alguns cálculos, vai trocando os valores, ele vai falar assim,
+
+179
+00:08:43,080 --> 00:08:45,560
+a resposta certa é essa aqui, e ele vai tentando chegar o mais próximo
+
+180
+00:08:45,561 --> 00:08:47,920
+dela, entendendo os padrões, por isso que a gente faz esse treinamento,
+
+181
+00:08:47,980 --> 00:08:50,960
+tá É o aprendizado dos dados para ele sempre saber como retornar.
+
+182
+00:08:51,080 --> 00:08:54,560
+Então, por exemplo, a categoria Premium será sempre 1,
+
+183
+00:08:54,840 --> 00:08:57,060
+0 e 0, né? Porque 1, 0, 0 que é o que a gente
+
+184
+00:08:57,061 --> 00:08:59,220
+definiu aqui embaixo. Premium vai ser sempre 1, 0,
+
+185
+00:08:59,280 --> 00:09:01,780
+0. Então, ele vai ficar trocando os valores, vai fazer os cálculos para definir
+
+186
+00:09:01,781 --> 00:09:03,980
+e conseguir chegar nesse 1, 0, 0 internamente.
+
+187
+00:09:04,000 --> 00:09:06,020
+Então, tem uma coisa legal pra gente colocar aqui também,
+
+188
+00:09:06,540 --> 00:09:08,600
+que é o Matrix. Então, vamos colocar,
+
+189
+00:09:08,601 --> 00:09:10,200
+Acho que é melhor eu quebrar a linha, né? Que tá bem grande aqui.
+
+190
+00:09:10,520 --> 00:09:13,040
+Vamos colocar aqui Matrix. Então, Matrix, o que eu quero falar?
+
+191
+00:09:13,180 --> 00:09:15,280
+Ele vai mostrar pra gente aí quanto ele tá dando certo ou tá dando
+
+192
+00:09:15,281 --> 00:09:18,200
+errado, né? E a gente consegue monitorar isso quando a gente realmente mandar executar.
+
+193
+00:09:18,460 --> 00:09:23,140
+Então, vamos comentar isso aí também, mano. Então, quanto mais distante da previsão,
+
+194
+00:09:23,460 --> 00:09:26,420
+do modelo da resposta correta, maior o erro,
+
+195
+00:09:26,500 --> 00:09:29,080
+né? Então, é essa taxa de loss que a gente vai ver também em
+
+196
+00:09:29,081 --> 00:09:31,080
+vários outros exemplos daqui. Então, se a taxa de erro está muito alta, significa
+
+197
+00:09:31,081 --> 00:09:33,340
+que ele não conseguiu aprender, ele está tendo alguma dificuldade e a gente precisa
+
+198
+00:09:33,341 --> 00:09:35,780
+mexer aí nessas camadas da nossa rede.
+
+199
+00:09:36,000 --> 00:09:39,400
+E aí, pra que a gente usa esse cara, né? Esse categorical cross-entropy.
+
+200
+00:09:39,480 --> 00:09:42,420
+A gente usa bastante, né? Então, ó, exemplo clássico.
+
+201
+00:09:42,480 --> 00:09:44,840
+Vai ser aonde? Em classificação de imagens,
+
+202
+00:09:45,060 --> 00:09:48,340
+recomendação, que é o que a gente tá tentando fazer agora, e categorização de
+
+203
+00:09:48,341 --> 00:09:50,560
+usuário, que é exatamente o que a gente tá fazendo aqui. E aí vai
+
+204
+00:09:50,561 --> 00:09:53,160
+ser qualquer coisa que só pode ter uma opção. opção para os retornos.
+
+205
+00:09:53,260 --> 00:09:56,980
+Então o que seria aqui? Seria qualquer coisa em que a resposta certa é
+
+206
+00:09:56,981 --> 00:10:00,020
+apenas uma entre várias possíveis.
+
+207
+00:10:00,480 --> 00:10:02,800
+Beleza? Gosto sempre de a gente comentar porque são métodos que você não vê
+
+208
+00:10:02,801 --> 00:10:04,720
+no dia a dia e muito provavelmente não vai fazer tanto no dia a
+
+209
+00:10:04,721 --> 00:10:07,020
+dia, mas é importante a gente saber como funciona. Perfeito! Então a gente tem
+
+210
+00:10:07,021 --> 00:10:09,040
+a etapa aqui de compilar o nosso modelo, né?
+
+211
+00:10:09,120 --> 00:10:11,220
+E agora vem a etapa de treinar. Usar os dados aí que a gente
+
+212
+00:10:11,221 --> 00:10:13,320
+já tem histórico pra que quando a gente envia um dado novo,
+
+213
+00:10:13,460 --> 00:10:15,740
+ele entenda e mostre pra gente aí os resultados. Então,
+
+214
+00:10:15,800 --> 00:10:17,980
+vamos lá. Então agora, treinamento do modelo.
+
+215
+00:10:18,400 --> 00:10:22,160
+Chegou, hein, mano? Então, vamos lá. await model.fit e a gente passa aí o
+
+216
+00:10:22,161 --> 00:10:24,100
+quê? Passa lá, ó. Já tá falando, ó, o input x. Então, a o
+
+217
+00:10:24,101 --> 00:10:27,840
+input xs, o nosso input y que vai ser o ys,
+
+218
+00:10:28,040 --> 00:10:31,720
+não é o output né, o output ys e aí a gente passa algumas
+
+219
+00:10:31,721 --> 00:10:34,320
+configurações, daqui a pouco a gente já começa, então primeiro eu vou colocar o
+
+220
+00:10:34,321 --> 00:10:36,500
+verbose como 0, porque eu não quero que ele fique mostrando um monte de
+
+221
+00:10:36,501 --> 00:10:38,540
+log automaticamente, vou passar os epochs,
+
+222
+00:10:38,840 --> 00:10:41,250
+epochs E eu vou passar 100,
+
+223
+00:10:41,350 --> 00:10:43,170
+então o que isso significa? E eu vou passar mais um, pera aí, shuffle,
+
+224
+00:10:43,290 --> 00:10:45,350
+e vou colocar true Então o que ele vai fazer? Olha que doido, mano,
+
+225
+00:10:45,410 --> 00:10:47,470
+ele vai usar esses itens que a gente passou Só que ele vai, primeiro,
+
+226
+00:10:47,570 --> 00:10:50,030
+usar o shuffle, então cada treinamento que ele fizer, ele vai inverter a ordem
+
+227
+00:10:50,031 --> 00:10:52,770
+E a gente vai falar que ele vai passar 100 vezes por toda a
+
+228
+00:10:52,771 --> 00:10:54,450
+nossa base de dados que a gente tá enviando Pra quê? Pra que ele
+
+229
+00:10:54,451 --> 00:10:56,540
+realmente aprenda aí com os padrões Ele vai mudando,
+
+230
+00:10:56,620 --> 00:10:58,660
+vai trocando a ordem, porque senão ele fica com o algoritmo viciado,
+
+231
+00:10:58,700 --> 00:11:00,880
+né? Se a gente esquece de embaralhar os dados, ele pode entender que o
+
+232
+00:11:00,881 --> 00:11:03,940
+padrão é, Cara, toda pessoa que está nas primeiras duas posições do array é
+
+233
+00:11:03,941 --> 00:11:06,020
+premium e todos os do final são basic e assim por diante.
+
+234
+00:11:06,080 --> 00:11:08,160
+Então a gente sempre faz esse shuffle, né? Esse embaralhamento,
+
+235
+00:11:08,360 --> 00:11:10,780
+pra que ele não se perca. Tem um outro aqui bem legal,
+
+236
+00:11:10,860 --> 00:11:13,580
+que são os callbacks, que a gente pode, pode falar o seguinte, on epoch
+
+237
+00:11:13,581 --> 00:11:15,860
+end, aí a gente tem o epoch e a gente tem o log,
+
+238
+00:11:16,220 --> 00:11:18,560
+e aí eu vou fazer o que com ele, só vou dar um console.log,
+
+239
+00:11:18,840 --> 00:11:22,080
+voltou o tracinho aqui, os dois pontos, e aí a gente dá um logzão
+
+240
+00:11:22,081 --> 00:11:24,920
+bonito, vou colocar aqui o que então, vou colocar Epoch,
+
+241
+00:11:25,260 --> 00:11:27,800
+então Epoch vai ser o nosso Epoch, e Loss.
+
+242
+00:11:28,000 --> 00:11:31,060
+vai ser igual ao nosso log.loss e aí nesse log tem um monte de
+
+243
+00:11:31,061 --> 00:11:34,740
+outras informações como a acurácia também, a gente pode validar isso depois bom,
+
+244
+00:11:34,900 --> 00:11:37,060
+feito isso, feito tudo isso, a gente só retorna né então ó,
+
+245
+00:11:37,220 --> 00:11:40,700
+aqui fecha o parênteses e a gente retorna o model então essa etapa geralmente
+
+246
+00:11:40,701 --> 00:11:43,340
+a gente salva esse modelo em disco salva ele no navegador pra gente só
+
+247
+00:11:43,341 --> 00:11:45,360
+reutilizar e a gente só executa em cima dele,
+
+248
+00:11:45,460 --> 00:11:49,220
+então treinou tudo, tá pronto pra ser utilizado vamos só comentar aqui pra gente
+
+249
+00:11:49,221 --> 00:11:51,580
+saber o que que é, então ó verbose,
+
+250
+00:11:51,581 --> 00:11:54,360
+desabilita o log interno e usa só o callback mesmo então se a gente
+
+251
+00:11:54,361 --> 00:11:57,320
+quisesse comentar o callback a gente pode comentar epochs,
+
+252
+00:11:57,321 --> 00:12:00,760
+quantidade de vezes que vai rodar no data set,
+
+253
+00:12:00,880 --> 00:12:05,780
+na lista que a gente tem e o shuffle embaralha os dados para evitar
+
+254
+00:12:05,781 --> 00:12:07,800
+bias, né cara? Acho que viés, né?
+
+255
+00:12:08,040 --> 00:12:10,100
+Viés, né? Evitar viés. Ele não fica viciado, né?
+
+256
+00:12:10,180 --> 00:12:11,640
+Toda vez que a gente passa o mesmo dado, ele vai retornar sempre o
+
+257
+00:12:11,641 --> 00:12:14,360
+mesmo. Então, dessa forma, a gente dificulta o trabalho da rede neural. Vamos salvar,
+
+258
+00:12:14,440 --> 00:12:16,260
+então, e vamos ver o que que isso acontece. Vish, já Cadê o monte
+
+259
+00:12:16,261 --> 00:12:18,480
+de erro? Deixa eu ver a versão aí. Eu tô usando o Node 24,
+
+260
+00:12:18,620 --> 00:12:20,960
+né? Tem que ser o Node 22, porque o Node JS 22 é o
+
+261
+00:12:20,961 --> 00:12:23,260
+nosso Default, então vai ser, Ah, aliás, Default 22,
+
+262
+00:12:23,380 --> 00:12:25,660
+que é o nosso LTS, né? Aí não é LTS, tá tranquilo. Vamos rodar
+
+263
+00:12:25,661 --> 00:12:27,880
+agora, então. NPM start. Ó, que da hora!
+
+264
+00:12:28,000 --> 00:12:30,140
+Então, o que que ele fez? Ele foi retornando lá, ó, e você vê
+
+265
+00:12:30,141 --> 00:12:32,440
+que a taxa de erro dele começa a altar. Então ó,
+
+266
+00:12:32,520 --> 00:12:34,660
+ele começa errando muito, 0.1 ou 1,
+
+267
+00:12:34,760 --> 00:12:37,000
+então quer dizer que ele errou 100% da parada inteira, só que depois essa
+
+268
+00:12:37,001 --> 00:12:39,060
+taxa vai caindo ó, 80%, 78,
+
+269
+00:12:39,420 --> 00:12:41,620
+57, 32, pô já tá mais inteligente,
+
+270
+00:12:41,840 --> 00:12:44,320
+17 a taxa de erro. Pô Eric, como eu poderia diminuir mais mano?
+
+271
+00:12:44,420 --> 00:12:46,580
+Colocar mais dados, a gente pode aumentar a quantidade de neurônios, a gente pode
+
+272
+00:12:46,581 --> 00:12:48,840
+fazer algumas modificações aqui. mas por enquanto é isso,
+
+273
+00:12:48,900 --> 00:12:50,620
+a gente já tem o modelo treinado e cada vez que a gente dá
+
+274
+00:12:50,621 --> 00:12:53,120
+um CTRL-S agora, ele vai retreinar porque a gente tá executando toda hora aí
+
+275
+00:12:53,121 --> 00:12:55,480
+o que eu falei, pra não ficar aparecendo esse log toda hora, é só
+
+276
+00:12:55,481 --> 00:12:57,560
+comentar ele aí aí não vai aparecer mais nada, beleza?
+
+277
+00:12:57,660 --> 00:12:59,660
+Mas toda hora que a gente der um CTRL-S ele vai processar e vai
+
+278
+00:12:59,661 --> 00:13:01,700
+gastar o processamento da sua máquina, que não é muito pra esse caso mas
+
+279
+00:13:01,701 --> 00:13:04,940
+está funcionando perfeito, então eu vou descer tudo E agora a gente já tem
+
+280
+00:13:04,941 --> 00:13:07,440
+o modelo treinado. Então, a gente pode comentar aqui,
+
+281
+00:13:07,500 --> 00:13:09,640
+mano, pra você lembrar. Quanto mais dado,
+
+282
+00:13:09,900 --> 00:13:15,160
+melhor. Assim, o algoritmo consegue entender melhor os padrões complexos
+
+283
+00:13:15,161 --> 00:13:17,380
+dos dados, né? Então, tem que lembrar disso. Quanto mais, melhor,
+
+284
+00:13:17,460 --> 00:13:19,120
+né? Pro nosso exemplo aqui, a gente tá usando um ou outro, depois a
+
+285
+00:13:19,121 --> 00:13:20,320
+gente vai fazer uns mais complexos. É isso aí!

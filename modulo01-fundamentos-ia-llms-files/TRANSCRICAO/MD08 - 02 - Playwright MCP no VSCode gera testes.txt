@@ -1,0 +1,847 @@
+1
+00:00:06,780 --> 00:00:09,760
+Nesse vídeo eu vou te provar que não existem mais desculpas pra você não
+
+2
+00:00:09,761 --> 00:00:13,540
+entregar tudo que você desenvolve com testes automatizados usando o incrível servidor MCP do
+
+3
+00:00:13,541 --> 00:00:15,960
+Playwright direto no seu editor. Eu vou pegar uma música.
+
+4
+00:00:16,000 --> 00:00:18,700
+URL de site real, mandar para o agente de AI no VSCode e ele
+
+5
+00:00:18,701 --> 00:00:21,280
+vai navegar, entender os elementos, gerar os testes,
+
+6
+00:00:21,420 --> 00:00:23,820
+rodar no terminal e ajustar tudo sozinho até ficar verde.
+
+7
+00:00:23,980 --> 00:00:26,380
+De quebra, vou te mostrar como gerar o scaffolding do projeto e já deixar
+
+8
+00:00:26,381 --> 00:00:28,620
+o CI no GitHub Actions pronto em minutos,
+
+9
+00:00:28,720 --> 00:00:31,620
+mano. Se você quer garantir o seu sono, ganhar produtividade no dia a dia
+
+10
+00:00:31,621 --> 00:00:34,000
+e animar o e ainda ter mais qualidade em tudo que entregar, então fica
+
+11
+00:00:34,001 --> 00:00:36,880
+até o fim desse vídeo que você não vai se arrepender. Recentemente eu fui
+
+12
+00:00:36,881 --> 00:00:40,540
+a Croácia palestrar em uma conferência inédita que rolou em fucking estádio de basquete
+
+13
+00:00:40,541 --> 00:00:42,800
+e muita gente pesa do mundo do desenvolvimento de software tava por lá.
+
+14
+00:00:42,960 --> 00:00:45,860
+Uma das palestras que mais me chamaram a atenção foi da Debbie O'Brien,
+
+15
+00:00:46,040 --> 00:00:48,940
+developer advocate da Microsoft que trabalha em especificamente no Playwright,
+
+16
+00:00:49,040 --> 00:00:52,140
+o melhor e mais moderno motor de testes para a JavaScript da atualidade.
+
+17
+00:00:52,280 --> 00:00:54,620
+O que me deixou de boca aberta foi ver que além da suíte de
+
+18
+00:00:54,621 --> 00:00:57,760
+testes, entregar nos logs os prontos-prontos para você copiar e colar nas reais,
+
+19
+00:00:57,900 --> 00:01:00,980
+foi o servidor MCP que ela fez. Essa semana ela apareceu no meu feed
+
+20
+00:01:00,981 --> 00:01:04,200
+mostrando o quão fácil é gerar testes automatizados direto no do editor,
+
+21
+00:01:04,460 --> 00:01:07,400
+sem sequer precisar tocar no código. Eu vou deixar o link de alguns tutoriais
+
+22
+00:01:07,401 --> 00:01:10,120
+dela aqui na descrição, mas não se preocupa que eu vou te mostrar em
+
+23
+00:01:10,121 --> 00:01:14,120
+detalhes aqui. Bom, escrever testes é importante e muita gente diz que toma tempo.
+
+24
+00:01:14,300 --> 00:01:16,960
+E agora eu vou te provar que não existem mais desculpas para não fazer.
+
+25
+00:01:17,140 --> 00:01:19,500
+Com simples prompt, a AI vai trabalhar pra você entender o conteúdo.
+
+26
+00:01:19,520 --> 00:01:22,740
+texto sozinha e fazer você entregar ainda mais valor do que já entrega.
+
+27
+00:01:22,800 --> 00:01:25,000
+Se liga só! Eu vou usar o VSCode em repositório vazio,
+
+28
+00:01:25,180 --> 00:01:28,640
+vou rodar alguns prompts e automaticamente o Playwright MCP vai aprender sobre a página,
+
+29
+00:01:28,760 --> 00:01:31,040
+mapear os seletores, gerar os testes e executar.
+
+30
+00:01:31,160 --> 00:01:33,640
+Se algo falhar, ele já lê os relatórios do Playwright e ajusta até passar.
+
+31
+00:01:33,780 --> 00:01:36,440
+Acho que você já deve estar na curiosidade pra ver na prática! Então chega
+
+32
+00:01:36,441 --> 00:01:38,900
+de falar e bora pra dela. Estou aqui entrando no meu VSCode e pode
+
+33
+00:01:38,901 --> 00:01:41,280
+ver que o diretório está limpo, só criei alguns prompts e vou te explicar
+
+34
+00:01:41,281 --> 00:01:43,960
+como esses prompts estão funcionando. A ideia é que a gente não mexa em
+
+35
+00:01:43,961 --> 00:01:46,500
+qualquer tipo de código e instale todas as dependências que a gente precisar.
+
+36
+00:01:46,760 --> 00:01:48,840
+Pra você entender pouco, a gente vai usar esse primeiro aqui, que vai ser
+
+37
+00:01:48,841 --> 00:01:50,960
+pra gerar o projeto. Então eu gosto de fazer por etapas,
+
+38
+00:01:51,040 --> 00:01:53,440
+né? Eu tenho geralmente três pra cada uma das tarefas, geralmente as pessoas fazem
+
+39
+00:01:53,441 --> 00:01:56,160
+com arquivo só, contando todas as tarefas, mas eu sei que aí às vezes
+
+40
+00:01:56,161 --> 00:01:58,740
+dá uma viajada e eu vou fazer aqui por partes. Belezura?
+
+41
+00:01:58,820 --> 00:02:00,980
+Então esse primeiro aqui explica pro projeto como ele tem que criar,
+
+42
+00:02:01,100 --> 00:02:03,300
+então ele vai criar o projeto com o Playwright, provavelmente já vai criar arquivo
+
+43
+00:02:03,301 --> 00:02:05,660
+ali, base de teste pra gente validar que o Playwright tá funcionando.
+
+44
+00:02:05,740 --> 00:02:07,840
+Vai também trabalhar somente com o Chromium. Então, geralmente, quando a gente está usando
+
+45
+00:02:07,841 --> 00:02:10,260
+o nosso Playwright, você pode usar com vários outros navegadores,
+
+46
+00:02:10,340 --> 00:02:14,020
+como Firefox, Safari, etc., para que você varie o seu site em diferentes plataformas.
+
+47
+00:02:14,060 --> 00:02:16,220
+Mas, aqui, eu quero somente o Chrome e eu não quero problema. Bom,
+
+48
+00:02:16,300 --> 00:02:18,900
+uma outra tarefa que eu quero fazer é, além de ele gerar esse scaffolding,
+
+49
+00:02:18,901 --> 00:02:21,280
+ele já gerar também o GitHub Actions, porque, quando eu subir esse projeto,
+
+50
+00:02:21,380 --> 00:02:23,480
+já vão ter todos os testes ali, e não pode custa nada a gente
+
+51
+00:02:23,481 --> 00:02:27,200
+rodar também nas GitHub Actions para garantir ali o nosso fluxo de integração contínua.
+
+52
+00:02:27,280 --> 00:02:29,460
+Perfeito. Depois disso eu vou usar dois prompts.
+
+53
+00:02:29,520 --> 00:02:32,180
+Esse primeiro aqui eu peguei da Debi O'Brien, então ela mostrou aqui como explicar
+
+54
+00:02:32,181 --> 00:02:34,680
+e ir pra AI pra usar o Playwright MCP que a gente já vai
+
+55
+00:02:34,681 --> 00:02:36,700
+instalar já já e também como gerar teste legal.
+
+56
+00:02:36,920 --> 00:02:38,880
+E aqui eu criei aí alguns casos de teste né, que tá bem legal.
+
+57
+00:02:38,900 --> 00:02:41,040
+Bem genérico, ó. Falei pra ele, cara, navega lá no site,
+
+58
+00:02:41,360 --> 00:02:43,800
+gera os testes aí pra tentar submeter o form, verifica se essa lista tá
+
+59
+00:02:43,801 --> 00:02:46,100
+atualizada, verifica aí testes pra validação e já era.
+
+60
+00:02:46,300 --> 00:02:48,340
+Não falei qual o seletor, não falei o contexto, não falei mais nada.
+
+61
+00:02:48,620 --> 00:02:50,940
+Vamos ver se ele vai conseguir chegar ao final. Então, primeiro de tudo,
+
+62
+00:02:51,000 --> 00:02:53,340
+a gente precisa instalar aí as dependências. Então, primeiro de tudo,
+
+63
+00:02:53,640 --> 00:02:56,680
+a gente vai instalar o Playwright, certo? Então, você vai aí, aqui nesse ícone,
+
+64
+00:02:56,720 --> 00:02:59,820
+e para instalar ele, a gente só instala 1.8 milhões de instalações.
+
+65
+00:02:59,900 --> 00:03:02,700
+É muita coisa, né, cara? Instalando ele, se não aparecer para você,
+
+66
+00:03:02,740 --> 00:03:04,900
+você pode digitar command-shift-p, que vai abrir essa aba,
+
+67
+00:03:04,980 --> 00:03:06,920
+e você pode instalar o extensions, que vai te levar para o mesmo lugar.
+
+68
+00:03:07,120 --> 00:03:09,800
+Uma outra sacada é que agora você pode usar arroba-mcps.
+
+69
+00:03:10,060 --> 00:03:12,040
+Então, olha que bacana! Se você não tá por dentro, o que são os
+
+70
+00:03:12,041 --> 00:03:14,460
+MCPs? São basicamente ferramentas que a gente deixa o nosso editor,
+
+71
+00:03:14,560 --> 00:03:16,800
+o nosso agente de AI se comunicar pra chegar num resultado.
+
+72
+00:03:16,940 --> 00:03:18,840
+Então, o nosso objetivo aqui é o quê? Que o nosso agente de AI
+
+73
+00:03:18,841 --> 00:03:21,040
+dentro do VS Code seja capaz de entrar no site,
+
+74
+00:03:21,300 --> 00:03:24,060
+seja capaz de gerar scripts e perguntar ali pro Playwright como ele pode executar,
+
+75
+00:03:24,100 --> 00:03:26,260
+se ele deve executar e assim por diante. Eu vou te mostrar a lista
+
+76
+00:03:26,261 --> 00:03:28,700
+também do que ele pode mostra pra gente. Bom, perfeito!
+
+77
+00:03:28,820 --> 00:03:31,200
+Então, instalei ele aqui, como a gente sabe se está funcional.
+
+78
+00:03:31,340 --> 00:03:33,480
+A gente pode vir aqui nessa engrenagenzinha, nessa ferramentinha aqui,
+
+79
+00:03:33,880 --> 00:03:36,180
+e a gente vê a lista de ferramentas disponíveis,
+
+80
+00:03:36,240 --> 00:03:38,420
+né cara? Tem monte de ferramenta disponível aqui. Eu vou fazer o seguinte,
+
+81
+00:03:38,580 --> 00:03:41,040
+cara, eu vou descomentar esse fag aqui, que é do próprio VSCode,
+
+82
+00:03:41,080 --> 00:03:43,900
+já vem por padrão, pra ver se ele for, se sair também no nosso
+
+83
+00:03:43,901 --> 00:03:46,740
+playwright usando ele e aqui a gente já pode ver que o nosso playwright
+
+84
+00:03:46,741 --> 00:03:49,340
+já está instalado, certo? Pode ver que no meu tem várias outras opções aí,
+
+85
+00:03:49,660 --> 00:03:51,840
+mas como a gente sabe se ele está funcionando bem ou não? Então eu
+
+86
+00:03:51,841 --> 00:03:54,640
+vou clicar aqui nessa engrenagem dele e ele vai abrir o nosso arquivo de
+
+87
+00:03:54,641 --> 00:03:57,200
+configuração. Então a gente já pode ver que o playwright está rodando,
+
+88
+00:03:57,320 --> 00:03:58,800
+né? A gente pode ver esse running aqui, se a gente clicar a gente
+
+89
+00:03:58,820 --> 00:04:01,240
+A gente consegue ver o log dele e as tools que ele tem.
+
+90
+00:04:01,480 --> 00:04:05,600
+Se a gente vir naquele menu novamente, clicando na engrenagenzinha e clicando aqui em
+
+91
+00:04:05,601 --> 00:04:07,980
+Playwright MCP, a gente consegue ver a lista do que ele sabe fazer.
+
+92
+00:04:08,140 --> 00:04:10,520
+Ele pode performar cliques, ele pode fechar uma página, abrir uma página,
+
+93
+00:04:10,760 --> 00:04:13,080
+fazer drag and drop e tudo o usuário comum poderia fazer.
+
+94
+00:04:13,140 --> 00:04:15,720
+Olha que bacana! Então, dependendo da nossa intenção, Então ele vai tentar fazer isso
+
+95
+00:04:15,721 --> 00:04:18,060
+pra poder entender como ele vai criar os testes automatizados.
+
+96
+00:04:18,120 --> 00:04:19,900
+Então você tem que pensar que são duas coisas. Primeiro ele vai entrar no
+
+97
+00:04:19,901 --> 00:04:21,840
+site, vai entender o que tem no site, depois que ele entender o que
+
+98
+00:04:21,841 --> 00:04:24,560
+tem no site, aí sim ele vai gerar os testes e também executar com
+
+99
+00:04:24,561 --> 00:04:28,400
+o Playwright. Perfeito! Então estamos com tudo pronto aí pra ser executado e validado
+
+100
+00:04:28,401 --> 00:04:30,720
+se vai funcionar. Primeiro eu quero usar o Project Scalar.
+
+101
+00:04:30,740 --> 00:04:32,900
+a folder, então eu vou clicar em copiar e vou colar.
+
+102
+00:04:33,260 --> 00:04:35,580
+Para essa demonstração, eu estava testando, validando alguns outros modelos,
+
+103
+00:04:35,680 --> 00:04:38,020
+e o que funcionou melhor para mim foi o GPT-5, mas tem monte de
+
+104
+00:04:38,021 --> 00:04:40,740
+opções aí que você pode testar e validar ele, se ele entende legal esses
+
+105
+00:04:40,741 --> 00:04:43,060
+prompts ou se você tem que dar mais contexto. Perfeito,
+
+106
+00:04:43,140 --> 00:04:45,880
+então agora ele só vai gerar estrutura inicial, com provavelmente teste,
+
+107
+00:04:45,980 --> 00:04:49,120
+só validando ali que o nosso ambiente está pronto para ser executado com somente
+
+108
+00:04:49,121 --> 00:04:51,940
+teste automatizado que vai bater no nosso site. Vamos ver o que vai rolar
+
+109
+00:04:51,941 --> 00:04:54,900
+aí nesse nosso prompt. Olha que bacana,
+
+110
+00:04:55,000 --> 00:04:57,160
+como no meu VSCode eu já configurei que ele pode rodar impen install,
+
+111
+00:04:57,260 --> 00:04:59,480
+por exemplo, ele tá vindo aqui e já tá rodando tudo automaticamente,
+
+112
+00:04:59,560 --> 00:05:01,600
+né? Naturalmente ele pergunta pra você rodar com o allow,
+
+113
+00:05:01,680 --> 00:05:03,860
+né? Se você deixa ou não. Cara, eu vou colocar sempre, deixa ele rodar
+
+114
+00:05:03,861 --> 00:05:06,420
+o npm-teste. Então, eu vou clicar aqui e agora ele vai parar de perguntar.
+
+115
+00:05:06,500 --> 00:05:09,120
+Vamos ver se esse primeiro teste passou. Ó, já passou o primeiro teste e
+
+116
+00:05:09,121 --> 00:05:11,940
+ele aparentemente terminou a tarefa dele. Já rodou lá,
+
+117
+00:05:12,300 --> 00:05:14,580
+já viu, já mostrou o que a gente pode fazer e aparentemente é isso.
+
+118
+00:05:14,620 --> 00:05:16,080
+Se a gente quiser olhar o que é o teste que ele roda, o
+
+119
+00:05:16,081 --> 00:05:17,880
+que ele fez, Vou dar keep aqui só pra assumir isso aqui da gente.
+
+120
+00:05:18,280 --> 00:05:21,100
+Bom, beleza! Vamos ver agora na configuração do nosso Playwright.
+
+121
+00:05:21,180 --> 00:05:24,220
+Aparentemente, ele colocou o base URL certinho, mas eu já notei alguma coisa estranha
+
+122
+00:05:24,221 --> 00:05:27,340
+aqui, né? Aparentemente, ele colocou aqui o nosso path no base URL,
+
+123
+00:05:27,460 --> 00:05:30,200
+mas no teste ele está usando aqui o nosso home,
+
+124
+00:05:30,300 --> 00:05:32,140
+né? Eu vou perguntar pra ele, pra ele investigar direito qual que é o
+
+125
+00:05:32,141 --> 00:05:34,260
+título, pra ele poder ir pra essa rota certinho.
+
+126
+00:05:34,280 --> 00:05:36,500
+Então eu vou pegar essa rota, não vou escrever código, mas a gente pode,
+
+127
+00:05:36,800 --> 00:05:39,840
+pedindo pra ele refinar pra nessa fase, depois dessa fase ele já ajeitar.
+
+128
+00:05:40,020 --> 00:05:44,160
+Então, o que a gente pode falar? Please, go to the website and learn
+
+129
+00:05:44,161 --> 00:05:48,480
+about the elements, make sure they go to Istio.
+
+130
+00:05:48,700 --> 00:05:51,020
+Eu tô falando pra ele, cara, vai lá, olha pra de novo no site
+
+131
+00:05:51,021 --> 00:05:54,240
+e vê aí pra mim se a página tá certa e valida pelo menos
+
+132
+00:05:54,241 --> 00:05:56,560
+a gente pode falar pra ele validar o título né só pra gente validar
+
+133
+00:05:56,561 --> 00:05:58,920
+que está certo e ele pegou outro prompt ó, vai.
+
+134
+00:06:00,080 --> 00:06:02,300
+Então vou falar pra ele ir lá no site pra ele aprender sobre os
+
+135
+00:06:02,301 --> 00:06:04,460
+elementos porque ele colocou teste muito genérico aqui pra gente não sei se está
+
+136
+00:06:04,461 --> 00:06:07,450
+no título certo se está com o valor correto Olha lá,
+
+137
+00:06:07,530 --> 00:06:10,710
+agora ele pediu pra abrir provavelmente o MCP do Playwright,
+
+138
+00:06:10,810 --> 00:06:13,270
+vou dar uma lá, e agora ele abriu o Chrome pra mim,
+
+139
+00:06:13,390 --> 00:06:16,070
+olha que bacana, vou até deixar do ladinho aqui, que a gente pode ver
+
+140
+00:06:16,071 --> 00:06:19,110
+que tentativa que ele tá fazendo né, antes ele tava rodando tudo headless,
+
+141
+00:06:19,230 --> 00:06:20,930
+agora eu pedi pra ele ir abrindo o Chrome também e ele já tá
+
+142
+00:06:20,931 --> 00:06:23,780
+avaliando aí e ajustando o nosso arquivo de configuração.
+
+143
+00:06:24,180 --> 00:06:26,560
+Vamos ver se ele vai terminar já. Não sei se o teste passou.
+
+144
+00:06:27,400 --> 00:06:29,680
+Aparentemente, ele terminou. Legal demais,
+
+145
+00:06:29,780 --> 00:06:32,960
+hein? O teste passou, agora ele arrancou daqui e lá no nosso exemplo,
+
+146
+00:06:33,300 --> 00:06:35,860
+agora ele colocou o título, tá vendo? Agora ele pegou os fields,
+
+147
+00:06:36,020 --> 00:06:38,260
+colocou o Visible, então agora ficou pouco mais inteligente, né? Agora ele Agora ficou
+
+148
+00:06:38,261 --> 00:06:40,840
+muito melhor, por isso que eu gosto de sempre fazer o prompt menorzinho,
+
+149
+00:06:40,860 --> 00:06:42,960
+porque a gente pode ir refinando. Perfeito! Estrutura inicial tá ok,
+
+150
+00:06:43,060 --> 00:06:45,240
+se eu vou dar npm test aqui, é pra ele bater no site lá
+
+151
+00:06:45,241 --> 00:06:48,280
+e o teste passar, então tá normal. Agora a gente vai pra parte mais
+
+152
+00:06:48,281 --> 00:06:50,800
+difícil, que é gerar os testes pra cada coisa aí. Então eu vou fechar
+
+153
+00:06:50,801 --> 00:06:53,160
+esses arquivos pra gente pensar do zero de novo. Então,
+
+154
+00:06:53,220 --> 00:06:55,600
+primeiro de tudo, eu quero o perfil. esse nosso GenerateTestPrompt aqui,
+
+155
+00:06:55,840 --> 00:06:58,380
+vou clicar com o direito nele e vou dar AddFileToChetch,
+
+156
+00:06:58,680 --> 00:07:01,720
+certo? Então, ele adicionou aqui embaixo como contexto. E eu vou pegar esses GenerateTest
+
+157
+00:07:01,721 --> 00:07:06,180
+aqui, vou copiar ele e vou colar pra ele gerar esses testes.
+
+158
+00:07:06,220 --> 00:07:08,540
+Então, eu falei pra ele, cara, gera os testes, submetendo o form, validando que
+
+159
+00:07:08,541 --> 00:07:10,960
+a lista foi atualizada e, claro, as baterias. validações do formulário.
+
+160
+00:07:11,020 --> 00:07:13,920
+Vamos ver se algo vai mudar para a gente no nosso browser.
+
+161
+00:07:14,040 --> 00:07:15,680
+Não sei se ele vai abrir outro browser, não sei se vai querer fazer
+
+162
+00:07:15,681 --> 00:07:18,100
+via headless, sem abrir o Chrome pra gente.
+
+163
+00:07:18,360 --> 00:07:20,380
+Vamos ver como ele se comporta. Lembrando que eu não mexi nada em código,
+
+164
+00:07:20,540 --> 00:07:22,980
+não precisei mexer em nada. Estamos só na base do Vibecode.
+
+165
+00:07:23,300 --> 00:07:25,940
+Vamos ver. Olha lá, pediu pra executar de novo o nó.
+
+166
+00:07:25,960 --> 00:07:28,200
+nosso desktop e eu vou dar allow, always allow aqui ó,
+
+167
+00:07:29,120 --> 00:07:31,520
+então provavelmente ele vai abrir ou ele vai abrir novo Chrome ou ele vai
+
+168
+00:07:31,521 --> 00:07:33,580
+usar o nosso Chrome, deixa eu ver se não tem nenhum outro aberto, ó
+
+169
+00:07:33,581 --> 00:07:35,260
+tem outro aberto aqui ó, então eu vou fazer o seguinte ó, eu vou
+
+170
+00:07:35,261 --> 00:07:38,260
+fechar esses Chromes, porque eu acho que nesse segundo comando que ele tá pedindo
+
+171
+00:07:38,261 --> 00:07:40,700
+ele talvez abra de novo, vamos ver, então eu vou dar always allow.
+
+172
+00:07:41,600 --> 00:07:43,780
+Abriu outro Chrome, e olha que legal,
+
+173
+00:07:43,920 --> 00:07:46,260
+já está imputando informações lá em cima, já colocou o URL,
+
+174
+00:07:46,700 --> 00:07:50,020
+vou colocar aqui always allow de novo, vamos ver se ele vai usar a
+
+175
+00:07:50,021 --> 00:07:52,520
+mesma instância. Olha, ele criou até uma imagem aqui,
+
+176
+00:07:52,700 --> 00:07:55,020
+colocou a imagem sozinho, e aparentemente está funcionando,
+
+177
+00:07:55,140 --> 00:07:57,580
+vamos ver se esses testes vão passar sem qualquer intermissão.
+
+178
+00:07:58,040 --> 00:08:00,220
+minha. Olha lá, ele vai rodar o teste de switch de novo, a essa
+
+179
+00:08:00,221 --> 00:08:02,280
+hora que a gente sai pra tomar café, espera, mas olha que legal,
+
+180
+00:08:02,400 --> 00:08:05,140
+cara, tá gerando tudo sem muito contexto da página. Ele identificou o form,
+
+181
+00:08:05,200 --> 00:08:07,540
+ele verificou a lista e aparentemente terminou. Então,
+
+182
+00:08:07,560 --> 00:08:09,700
+ele falou, cara, tá com todos os testes aí, vou dar keep, que eu
+
+183
+00:08:09,701 --> 00:08:11,600
+nem sei o que ele rodou e a gente pode ver que tem arquivo
+
+184
+00:08:11,601 --> 00:08:13,920
+novo, né, formspec. Então, o que ele faz? Bom,
+
+185
+00:08:13,980 --> 00:08:16,680
+ele tá digitando a URL, tá colocando uma imagem lá prentemente,
+
+186
+00:08:16,780 --> 00:08:20,220
+submeteu, fez validação de formulário, ó, fez validação de formulário.
+
+187
+00:08:20,580 --> 00:08:24,100
+E aqui no nosso Playwright, deixa eu ver se a nossa extensão de testes
+
+188
+00:08:24,101 --> 00:08:26,520
+aqui foi ativa, né? Ó que bacana, na hora que eu cliquei nela a
+
+189
+00:08:26,521 --> 00:08:28,240
+gente pode ver que tem playzinho aqui, né? Então você pode clicar aqui e
+
+190
+00:08:28,241 --> 00:08:30,660
+rodar só esse teste se você quiser. e ele vai rodar provavelmente como headless
+
+191
+00:08:30,661 --> 00:08:33,520
+ou não. Rodou, então ele colocou só o título e verificou que a URL
+
+192
+00:08:33,521 --> 00:08:35,700
+está inválida. Posso vir aqui, por exemplo, do Submit.
+
+193
+00:08:36,140 --> 00:08:38,480
+Vamos ver aqui, A gente pode mandar ele rodar tudo. Roda tudo aí,
+
+194
+00:08:38,540 --> 00:08:41,080
+vamos ver o que acontece. Então lá no navegador, ele está adicionando,
+
+195
+00:08:41,240 --> 00:08:44,200
+modificando os itens e submetendo. Então,
+
+196
+00:08:44,201 --> 00:08:47,400
+aparentemente, está funcionando. Agora tem que validar se esses testes fazem sentido,
+
+197
+00:08:47,580 --> 00:08:49,760
+se tudo faz sentido ou não. Mas repara que incrível, cara! A gente só
+
+198
+00:08:49,761 --> 00:08:52,700
+instalou duas ferramentas da extensão do Playwrite, o MCP do Playwrite,
+
+199
+00:08:52,760 --> 00:08:55,060
+e ele ficou pensando ali a partir dos prompts e já retornou e criou
+
+200
+00:08:55,061 --> 00:08:57,640
+testes pra tudo que a gente precisa. Me conta nos comentários o que que
+
+201
+00:08:57,641 --> 00:09:00,040
+você achou disso, mano! Eu tô realmente impressionado com essa ferramenta!
+
+202
+00:09:00,180 --> 00:09:02,280
+É louco ou não é? Se você, Se você usa editores como VS Code,
+
+203
+00:09:02,420 --> 00:09:05,380
+Cursor, Windsurf ou similares, comece a usar o Playwright agora mesmo,
+
+204
+00:09:05,520 --> 00:09:07,540
+mano. É incrível o trabalho que fizeram nele. Eu tô,
+
+205
+00:09:07,580 --> 00:09:11,120
+pessoalmente, tentando colocar o Playwright como ferramenta padrão pra todos os times da empresa
+
+206
+00:09:11,121 --> 00:09:13,140
+que eu trabalho. E essa conexão com a agência de AI, mano,
+
+207
+00:09:13,220 --> 00:09:15,280
+muda o jogo. Agora você não tem mais desculpas.
+
+208
+00:09:15,380 --> 00:09:19,360
+É rápido, é simples e poderoso. Com poucos prompts você consegue garantir que tudo
+
+209
+00:09:19,361 --> 00:09:22,320
+que é entregado aqui pra frente será garantido que funcione. Tem evidências com testes
+
+210
+00:09:22,321 --> 00:09:25,400
+automatizados, além dos relatórios incríveis que o Playwright gera.
+
+211
+00:09:25,540 --> 00:09:28,200
+Espero que esse vídeo tenha superado suas expectativas, e eu sou o Aliquim Wendel
+
+212
+00:09:28,201 --> 00:09:29,260
+e, ó, te vejo no próximo vídeo.

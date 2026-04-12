@@ -1,0 +1,727 @@
+1
+00:00:05,010 --> 00:00:08,530
+Agora chegou a tão querida hora de treinar o nosso modelo usando todos os
+
+2
+00:00:08,531 --> 00:00:10,990
+dados. Bora ver como isso vai funcionar, então. Vamos já voltar para o nosso
+
+3
+00:00:10,991 --> 00:00:15,970
+código, da onde a gente parou. E eu vou chamar ele de Function ConfigureNeuralNeural.
+
+4
+00:00:16,000 --> 00:00:20,080
+e aí a gente vai receber o contexto aí pra gente fazer esse treinamento
+
+5
+00:00:20,081 --> 00:00:22,980
+verdade não, contexto não né, é o train data, então a gente vai passar
+
+6
+00:00:22,981 --> 00:00:26,240
+aqui embaixo a gente vai chamar ele de módulo e a gente cria esse
+
+7
+00:00:26,241 --> 00:00:28,280
+módulo lá em cima porque é o módulo que a gente vai usar aí
+
+8
+00:00:28,281 --> 00:00:31,980
+pra prever os resultados depois então vamos colocar lá e aí a gente passa
+
+9
+00:00:32,000 --> 00:00:35,340
+Eu passo o nosso train data e vamos cair pra implementação.
+
+10
+00:00:35,500 --> 00:00:38,720
+Bom, pra facilitar, eu já montei uns comentários aqui pra ficar bem mais fácil
+
+11
+00:00:38,721 --> 00:00:41,280
+da gente entender o que a gente vai precisar fazer neste código. Vamos colocar
+
+12
+00:00:41,281 --> 00:00:43,740
+aqui então, ó, como que funcionava o usuário antes da codificação,
+
+13
+00:00:43,780 --> 00:00:45,880
+né? Então a gente tinha o usuário lá, o objetão dele bonitão,
+
+14
+00:00:46,060 --> 00:00:48,620
+com todas as compras e assim por diante. Depois a Depois da qualificação,
+
+15
+00:00:48,920 --> 00:00:51,980
+o modelo não vê nomes ou palavras, né? Agora, tudo é vetor numérico,
+
+16
+00:00:52,140 --> 00:00:54,960
+todos são normalizados entre 0 e 1. Então, o exemplo de como vai ficar,
+
+17
+00:00:55,000 --> 00:00:57,820
+né, o preço, a idade, a categoria, a cor e assim por diante.
+
+18
+00:00:57,980 --> 00:01:00,520
+Então, a gente tem as categorias, a gente tem as cores e a gente
+
+19
+00:01:00,521 --> 00:01:03,260
+tem, por exemplo, Rafael com a idade de 27. Então, olha como ficaria com
+
+20
+00:01:03,261 --> 00:01:06,080
+essas categorias. Ficaria aí, preço normalizado, a idade normalizada,
+
+21
+00:01:06,340 --> 00:01:08,660
+cada uma das categorias, né, então, ah, é uma categoria acessórios,
+
+22
+00:01:08,740 --> 00:01:11,000
+então tá ativo, ah, é categoria eletrônicos, tá desativo,
+
+23
+00:01:11,100 --> 00:01:13,540
+e assim por diante, cores, ah, cara, tá com preto,
+
+24
+00:01:13,600 --> 00:01:15,660
+tá com cinza, né, aqui no nosso caso só poderia uma, né,
+
+25
+00:01:15,680 --> 00:01:18,480
+então vou colocar, por exemplo, só a cor preta nesse caso ativo,
+
+26
+00:01:18,620 --> 00:01:20,940
+e assim por diante, perfeito? Isso aqui, ó. Mesma coisa da primeira aula,
+
+27
+00:01:21,140 --> 00:01:23,060
+mas é mais pra você já entender, se ficou confuso, que eu sei que
+
+28
+00:01:23,061 --> 00:01:25,360
+é bastante código que você provavelmente nunca viu na sua vida.
+
+29
+00:01:25,480 --> 00:01:27,640
+Perfeito! E aqui vai ser a nossa configuração da nossa rede neural,
+
+30
+00:01:27,760 --> 00:01:30,800
+onde a gente vai adicionar as camadas pra rede processar e finalmente fazer o
+
+31
+00:01:30,801 --> 00:01:33,820
+processamento de tudo isso. Então, como a gente fez lá na nossa aula de
+
+32
+00:01:33,821 --> 00:01:35,980
+criação da rede neural? A gente vai colocar o model, tf,
+
+33
+00:01:36,460 --> 00:01:39,700
+fsequential. Por que sequential? Porque a gente vai adicionando camadas e camadas dentro dele,
+
+34
+00:01:39,800 --> 00:01:41,980
+né? Vou até baixar aqui. Então eu já vou adicionar a primeira camada,
+
+35
+00:01:42,360 --> 00:01:46,340
+model add, então vai ser o nosso tflayers.dense,
+
+36
+00:01:46,760 --> 00:01:49,260
+aí a gente vai passar o input shape, vai ser o que? Vai ser
+
+37
+00:01:49,261 --> 00:01:51,980
+o tamanho do nosso train data, ponto input shape.
+
+38
+00:01:52,000 --> 00:01:55,080
+dimension, pra gente saber quantas dimensões, qual que é o tamanho do vetor que
+
+39
+00:01:55,081 --> 00:01:57,580
+a gente vai trabalhar. Que mais? Aí a gente passa units.
+
+40
+00:01:57,900 --> 00:02:00,940
+Quantos neurônios a gente vai ter nessa rede? Nos meus testes aqui eu tive
+
+41
+00:02:00,941 --> 00:02:04,060
+que subir esse valor bastante pra 128 pra conseguir resultados com uma base tão
+
+42
+00:02:04,061 --> 00:02:06,180
+pequena quanto eu tô trabalhando. A gente vai ter aquele activation,
+
+43
+00:02:06,480 --> 00:02:09,020
+relu também, que a gente já tinha usado. E se você não lembra da
+
+44
+00:02:09,021 --> 00:02:12,700
+explicação, eu vou copiar os comentários pra cá pra facilitar o nosso jogo.
+
+45
+00:02:12,760 --> 00:02:15,740
+Então lembra ó, input shape, número de feature né, o número de característica que
+
+46
+00:02:15,741 --> 00:02:17,780
+a gente vai usar. Então olha lá ó, se o usuário e o produto
+
+47
+00:02:17,781 --> 00:02:20,740
+são 20 números, então o input é 20. Unidade de neurônios são os olhos
+
+48
+00:02:20,741 --> 00:02:22,580
+pra detectar os padrões né, então é o que ele tá fazendo os minis
+
+49
+00:02:22,581 --> 00:02:24,820
+cálculos matemáticos ali pra gente. Aqui ó, Ativação Relu, lembra?
+
+50
+00:02:25,080 --> 00:02:28,180
+Só pra manter sinais positivos e ajuda a aprender padrões aí entre os nossos
+
+51
+00:02:28,181 --> 00:02:30,520
+objetos. Perfeito! Cara, fazendo vários e vários testes aí,
+
+52
+00:02:30,600 --> 00:02:33,160
+eu falo que quem é especialista em Machine Learning pode me dar uma bronca
+
+53
+00:02:33,161 --> 00:02:36,340
+depois, mas eu reparei que eu tive que adicionar novas camadas pra o modelo
+
+54
+00:02:36,341 --> 00:02:38,600
+cada vez se adaptando cada vez mais. Então, o que eu tive que fazer?
+
+55
+00:02:38,880 --> 00:02:42,620
+Eu coloquei essa camada de, 128, depois eu coloquei mais uma camada aqui com
+
+56
+00:02:42,621 --> 00:02:45,000
+a metade, então 64, e aqui eu não preciso do input shape,
+
+57
+00:02:45,080 --> 00:02:48,400
+né, porque ele já tem só da entrada, e depois eu coloquei mais um
+
+58
+00:02:48,401 --> 00:02:51,860
+menorzinho de 32, então o que ele vai fazer com essas camadas,
+
+59
+00:02:51,960 --> 00:02:54,300
+né? Ele usa esse grandão pra entender toda a base de dados,
+
+60
+00:02:54,380 --> 00:02:57,440
+entender os padrões, e aí ele retorna esses valores. A próxima camada vai trabalhar
+
+61
+00:02:57,441 --> 00:02:59,640
+com os dados que esse cara retornou e vai continuar aprendendo, beleza?
+
+62
+00:02:59,860 --> 00:03:01,920
+Na próxima, a gente vai comprimindo esses dados, comprimindo,
+
+63
+00:03:01,980 --> 00:03:04,440
+e ele vai treinar aí com menos dados ainda. Lembra que o Relo aqui
+
+64
+00:03:04,441 --> 00:03:06,780
+vai removendo os números não positivos, então é como se fosse um filtro.
+
+65
+00:03:06,940 --> 00:03:09,120
+Ele reaprendeu bem na primeira, ele reaprendeu bem na segunda, e aí na terceira
+
+66
+00:03:09,121 --> 00:03:11,980
+ele já vem com mais certeza ainda. E eu vou colar também,
+
+67
+00:03:12,000 --> 00:03:15,340
+comentários aqui pra ficar facinho de você entender na sua casa quando estiver refazendo
+
+68
+00:03:15,341 --> 00:03:17,380
+e criando seu projeto pessoal também. Olha lá,
+
+69
+00:03:17,440 --> 00:03:20,240
+32 neurônios, olha lá, tá extraindo features relevantes,
+
+70
+00:03:20,480 --> 00:03:23,300
+tirando as informações mais importantes, mantém os padrões só os mais fortes.
+
+71
+00:03:23,440 --> 00:03:25,600
+E aí agora a gente tem finalmente a nossa camada de saída,
+
+72
+00:03:25,680 --> 00:03:28,300
+né? Então eu vou colocar aqui module.add e a gente fala que como que
+
+73
+00:03:28,301 --> 00:03:31,440
+vai ser. Então layers.dense. E a gente quer o que,
+
+74
+00:03:31,540 --> 00:03:34,080
+cara? A gente quer que a unidade dele, que o neurônio dele seja somente
+
+75
+00:03:34,081 --> 00:03:37,820
+um dado. Eu só quero saber aí a probabilidade dele comprar ou não este
+
+76
+00:03:37,821 --> 00:03:40,000
+produto em específico. E aí a gente vai usar aquele activation,
+
+77
+00:03:40,360 --> 00:03:44,460
+que vai ser o nosso sigmoid. Então esse sigmoid vai cumprir esse resultado entre
+
+78
+00:03:44,461 --> 00:03:46,800
+0 e 1 também, pra gente poder, por exemplo, ordenar os produtos,
+
+79
+00:03:46,880 --> 00:03:49,500
+né? Então, ele vai retornar todos os produtos que a gente tem, ordenado pela
+
+80
+00:03:49,501 --> 00:03:52,120
+probabilidade do que ele já retornou. Mesma coisa,
+
+81
+00:03:52,200 --> 00:03:54,220
+vou comentar aqui pra gente entender a explicação disso aqui.
+
+82
+00:03:54,460 --> 00:03:57,660
+Então, olha lá, lembra, um neurônio só vai retornar a pontuação aí do resultado
+
+83
+00:03:57,661 --> 00:03:59,980
+final, o sigmod vai comprimir o resultado em intervalo de 0.
+
+84
+00:04:00,000 --> 00:04:02,680
+Então, se o exemplo foi de 0.9, a recomendação é forte,
+
+85
+00:04:02,740 --> 00:04:06,700
+ou seja, ele tem 90% de confiança que aquela recomendação é para aquele cliente.
+
+86
+00:04:06,760 --> 00:04:09,400
+Pô, mas não, ele retornou 0.1%, ele não acredita nada naquele produto para aquele
+
+87
+00:04:09,401 --> 00:04:12,540
+perfil de cliente. Perfeito? Então bora! Depois que a gente adicionou a saída,
+
+88
+00:04:12,720 --> 00:04:14,980
+igual a gente fez antes, a gente usa o modo compile. E aí a
+
+89
+00:04:14,981 --> 00:04:17,160
+gente passa o optimizer. Então vai ser aquele Adam,
+
+90
+00:04:17,240 --> 00:04:20,140
+que a gente já tinha usado antes também, então ftrain Adam,
+
+91
+00:04:20,380 --> 00:04:22,880
+vou passar 0.01, já explico o que que é também,
+
+92
+00:04:23,080 --> 00:04:25,560
+vou passar o loss, a taxa de erro dele, que algoritmo que ele vai
+
+93
+00:04:25,561 --> 00:04:27,920
+usar? Ele vai usar o binary, cross entropy,
+
+94
+00:04:28,100 --> 00:04:30,220
+que a gente já usou na outra aula também, e ele vai mandar as
+
+95
+00:04:30,221 --> 00:04:32,600
+métricas de acurácia. Dá um debugger aí,
+
+96
+00:04:32,700 --> 00:04:35,180
+mano, vê se não teve nenhum erro de sintaxe, salva o projeto e vamos
+
+97
+00:04:35,181 --> 00:04:37,580
+ver se ele está chegando até aí. Aparentemente, para mim,
+
+98
+00:04:37,600 --> 00:04:39,920
+deu uns errinhos aí. Vamos colocar um debugger aqui, vamos atualizar.
+
+99
+00:04:40,320 --> 00:04:42,340
+Caiu, o dimension está certo, está com 28. Então,
+
+100
+00:04:42,420 --> 00:04:45,840
+aqui passou, 64, depois 32.
+
+101
+00:04:46,300 --> 00:04:49,300
+Ele está falando que units aqui devia ser positivo, né? Aqui é units no
+
+102
+00:04:49,301 --> 00:04:51,660
+plural, então é units também nos outros,
+
+103
+00:04:51,920 --> 00:04:55,140
+salva aí, vamos ver se ele vai passar agora. Então, vamos ver ele passando,
+
+104
+00:04:55,260 --> 00:04:58,400
+vou dar next, next, next e chegou no compile e eu simplesmente vou dar
+
+105
+00:04:58,401 --> 00:05:00,700
+um play. Aparentemente não deu erro nenhum, é isso que a gente espera.
+
+106
+00:05:00,940 --> 00:05:03,640
+Perfeito, então repara aí se estava com unit no singular, tem que ser units
+
+107
+00:05:03,641 --> 00:05:05,600
+no plural. E agora que a gente já compilou o modelo, a gente tem
+
+108
+00:05:05,601 --> 00:05:08,440
+que fazer o que? Rodar o treinamento, né? Finalmente a gente vê aí como
+
+109
+00:05:08,441 --> 00:05:10,460
+ele vai se comportar com esse carinha aí.
+
+110
+00:05:10,700 --> 00:05:12,800
+Então, tem que lembrar que a gente vai usar uma função assíncrona,
+
+111
+00:05:12,840 --> 00:05:14,900
+né? Então, você tem que nomear aqui em cima como async. E aí, a
+
+112
+00:05:14,901 --> 00:05:17,180
+gente vai lá nele, ó, lá perto de onde estava o debugger. E vou
+
+113
+00:05:17,181 --> 00:05:19,200
+dar um await module.fit. Aí,
+
+114
+00:05:19,280 --> 00:05:22,040
+a gente vai passar o train. data, que é aquele xs,
+
+115
+00:05:22,240 --> 00:05:24,420
+e o train data ponto ys.
+
+116
+00:05:24,520 --> 00:05:27,360
+Lembra daqui que era xs, ys, um é o input e o outro é
+
+117
+00:05:27,361 --> 00:05:30,140
+como ele está, né, qual que são os resultados dele, pra que o modelo
+
+118
+00:05:30,141 --> 00:05:32,900
+saiba como retornar pra gente, né, pro modelo conhecer como são os dados.
+
+119
+00:05:33,240 --> 00:05:35,300
+Então a gente vai falar o seguinte, a gente vai ter aquele epochs, que
+
+120
+00:05:35,301 --> 00:05:37,940
+é a quantidade que o modelo vai rodar aqui na nossa base de dados,
+
+121
+00:05:38,040 --> 00:05:40,740
+então eu coloquei 100. Vou falar que ele vai rodar de 32 em 32,
+
+122
+00:05:40,860 --> 00:05:43,100
+né, pra não travar tudo. Vou dar um shuffle true,
+
+123
+00:05:43,220 --> 00:05:46,080
+ou seja, pra ele embaralhar os dados, pro algoritmo não ficar viciado aí nos
+
+124
+00:05:46,081 --> 00:05:49,180
+dados. E em seguida, eu vou usar aquele callbacks, vou usar o on,
+
+125
+00:05:49,360 --> 00:05:52,180
+epoch, end. E aí eu vou usar o epoch e vou usar o os
+
+126
+00:05:52,181 --> 00:05:55,720
+logs daqui de dentro dele, porque esse cara aqui toda vez que estiver treinando
+
+127
+00:05:55,721 --> 00:05:57,920
+ele vai logar isso pra gente né, então a gente pode colocar por exemplo
+
+128
+00:05:57,921 --> 00:06:00,260
+um console, vamos colocar um debugger aqui debugger e vamos ver se ele vai
+
+129
+00:06:00,261 --> 00:06:02,920
+conseguir treinar, vamos ver ó, então ó, travou lá, a gente tem um epoch
+
+130
+00:06:02,921 --> 00:06:04,940
+0, ou seja, a primeira tentativa dele, a gente tem esse objeto logs,
+
+131
+00:06:05,260 --> 00:06:07,260
+então dentro do logs ó, a gente tem a acurácia, então ele já tá
+
+132
+00:06:07,261 --> 00:06:09,480
+em 51 e tem a perda também em 57.
+
+133
+00:06:09,620 --> 00:06:11,900
+O que eu quero fazer com esse resultado? Agora,
+
+134
+00:06:12,040 --> 00:06:15,120
+lembra que eu estou usando essa telinha aqui, certo? É do próprio TensorFlow.js,
+
+135
+00:06:15,200 --> 00:06:18,060
+né? Chamado TFVis. E eu vou fazer o quê? Eu vou atualizar esse gráfico
+
+136
+00:06:18,061 --> 00:06:20,260
+aqui à medida que a gente for treinando esse modelo. Então,
+
+137
+00:06:20,420 --> 00:06:23,000
+lá no nosso código, se você lembrar, ó, tinha um PostMessage aqui,
+
+138
+00:06:23,001 --> 00:06:25,520
+ó, com esse training lá. já com o Epoch, já com o Loss e
+
+139
+00:06:25,521 --> 00:06:27,980
+já com o Accuracy, certo? Então, o que eu vou fazer? Vou recortar ele
+
+140
+00:06:27,981 --> 00:06:30,520
+e colocar dentro do nosso callback. Então, vamos lá para o nosso callback.
+
+141
+00:06:30,840 --> 00:06:33,040
+E vou colar ele aqui. Então, a gente passa o app aqui.
+
+142
+00:06:33,380 --> 00:06:38,000
+O nosso logs vai ser o logs.loss e vai ser o logs.acc.
+
+143
+00:06:38,300 --> 00:06:41,280
+Então, o que a gente espera? Agora, a gente espera que, e já começou,
+
+144
+00:06:41,480 --> 00:06:44,120
+olha que legal, vou até fechar aqui pra gente ver, quando eu atualizo a
+
+145
+00:06:44,121 --> 00:06:47,120
+tela ele já vai lançar o evento pra gente e ele já vai mostrando
+
+146
+00:06:47,121 --> 00:06:49,420
+o que estava acontecendo, então repara, agora está um pouquinho mais visual o que
+
+147
+00:06:49,421 --> 00:06:52,540
+está rolando a gente pode ver que o modelo começa com pouca precisão e
+
+148
+00:06:52,541 --> 00:06:54,700
+ele vai entendendo dentro dos ciclos de treinamento o que ele tem que fazer,
+
+149
+00:06:54,780 --> 00:06:56,800
+então a gente passou aqui 100 ciclos os epóxis que a gente tem,
+
+150
+00:06:57,140 --> 00:06:59,320
+e ó, ele subiu bastante a precisão, ele tá bastante confiante.
+
+151
+00:07:00,100 --> 00:07:02,620
+Nos testes internos dele, a gente pode ver que ele começou errando muito,
+
+152
+00:07:02,920 --> 00:07:05,240
+e depois ó, ele acha que não tá errando nada. Ele tá achando,
+
+153
+00:07:05,540 --> 00:07:07,800
+tá fechando o nosso algoritmo aqui, tá achando que ele não vai errar mais.
+
+154
+00:07:07,880 --> 00:07:10,660
+Então, aparentemente, ele entendeu como recomendar dentro do treinamento,
+
+155
+00:07:10,920 --> 00:07:13,260
+e agora é só a gente usar essa parada.
+
+156
+00:07:13,400 --> 00:07:15,880
+Então, pra finalizar, o que a gente pode fazer? Lá embaixo onde a gente
+
+157
+00:07:15,881 --> 00:07:17,960
+está usando ele, agora a gente sabe que ele é uma função assíncrona, a
+
+158
+00:07:17,961 --> 00:07:20,520
+gente vai dar um await nele, e agora a gente não precisa mais de
+
+159
+00:07:20,521 --> 00:07:23,440
+setTimeout, porque ele vai respeitar aqui o nosso treinamento terminar.
+
+160
+00:07:23,820 --> 00:07:26,400
+Ou seja, a gente tem um await, vai aguardar o treinamento, e depois ele
+
+161
+00:07:26,401 --> 00:07:28,900
+já vai enviar aí as nossas mensagens, de progresso.
+
+162
+00:07:28,960 --> 00:07:31,420
+Então vamos ver ó, ele vai ficar rodando o training aqui e vai disparar
+
+163
+00:07:31,421 --> 00:07:33,440
+tudo bonitinho. Se a gente clicar em train ó,
+
+164
+00:07:33,580 --> 00:07:36,600
+ainda não acontece nada, certo? Mas se a gente atualizar a tela, ele fica
+
+165
+00:07:36,601 --> 00:07:39,460
+atualizando. Então vamos adicionar esse evento lá também ó. Uma última coisinha que a
+
+166
+00:07:39,461 --> 00:07:42,500
+gente esqueceu aqui, cara. Vamos fazer nossa etapa de treinamento funcionar somente com usuários
+
+167
+00:07:42,501 --> 00:07:44,590
+que tenham compras por enquanto. Então,
+
+168
+00:07:44,690 --> 00:07:46,810
+vamos lá onde a gente tinha o nosso encode user.
+
+169
+00:07:47,110 --> 00:07:49,210
+Então, quem é que chama esse nosso encode user? Eu vou fazer o seguinte,
+
+170
+00:07:49,430 --> 00:07:51,890
+ó. No nosso contexto aqui, eu vou dar um ponto filter.
+
+171
+00:07:52,190 --> 00:07:55,350
+Então, vai ser no users. Somente os usuários que tenham compras.
+
+172
+00:07:56,170 --> 00:07:59,970
+Purchases. Certo? Então, dessa forma, o botão lá de treinamento vai voltar a funcionar.
+
+173
+00:08:00,000 --> 00:08:02,440
+Vamos ver se ele funciona mesmo. Ó, vou tirar o debugger, dar um play.
+
+174
+00:08:02,740 --> 00:08:05,420
+Então ó, continua, tá começando a treinar. Se a gente clicar no train agora,
+
+175
+00:08:05,760 --> 00:08:07,960
+ele funciona o comportamento aí toda vez que a gente clicar no link.
+
+176
+00:08:08,160 --> 00:08:10,720
+Beleza? Ele não tava treinando porque o nosso primeiro usuário aqui, que não está
+
+177
+00:08:10,721 --> 00:08:12,880
+lá na base de dados, ele não tem compras. A gente ainda não tem
+
+178
+00:08:12,881 --> 00:08:15,240
+o tratamento pra isso. Perfeito, o que a gente vai fazer então na próxima
+
+179
+00:08:15,241 --> 00:08:17,420
+aula? Agora que o treinamento tá já está sendo realizado,
+
+180
+00:08:17,540 --> 00:08:20,340
+a gente já consegue ver o modelo sendo executado aqui, a gente vai mandar
+
+181
+00:08:20,341 --> 00:08:23,260
+os usuários pra fazer a recomendação e a gente retornar esses usuários e a
+
+182
+00:08:23,261 --> 00:08:24,240
+gente finalmente fechar o nosso projeto.

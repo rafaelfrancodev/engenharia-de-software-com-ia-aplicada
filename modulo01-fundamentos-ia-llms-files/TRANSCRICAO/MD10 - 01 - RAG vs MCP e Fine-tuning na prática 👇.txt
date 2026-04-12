@@ -1,0 +1,583 @@
+1
+00:00:06,770 --> 00:00:11,210
+Reg, Retrieval, Aumenta Generation, é padrão de arquitetura onde antes da LLM responder,
+
+2
+00:00:11,450 --> 00:00:13,870
+o sistema busca informação externa relevante, documentos,
+
+3
+00:00:14,030 --> 00:00:17,780
+pdfs, banco de dados, código, wiki interno. Injeta esses trechos no contexto.
+
+4
+00:00:17,920 --> 00:00:20,060
+A LLM, então, gera a resposta apoiada nesse material,
+
+5
+00:00:20,280 --> 00:00:23,120
+em vez de depender só do que foi pré-treinado. O termo e o framework
+
+6
+00:00:23,121 --> 00:00:26,580
+ficaram populares a partir do paper de 2020. Ele formaliza a ideia de combinar
+
+7
+00:00:26,581 --> 00:00:29,160
+memória paramétrica, o que o modelo já sabe nos parâmetros,
+
+8
+00:00:29,320 --> 00:00:31,700
+e memória não paramétrica, índice externo pesquisável.
+
+9
+00:00:31,800 --> 00:00:35,360
+Tipicamente índice vetorial. O REG serve para fazer a LLM responder com fatos atualizados
+
+10
+00:00:35,361 --> 00:00:39,500
+e conhecimento privado, que ela não tem no treino, reduzindo alucinações e aumentando precisão.
+
+11
+00:00:39,660 --> 00:00:42,220
+Relembrando a aula de como as LLMs funcionam. Transformers funciona assim.
+
+12
+00:00:42,360 --> 00:00:45,640
+Dado contexto, o seu prompt, histórico, os trechos e ferramentas,
+
+13
+00:00:45,920 --> 00:00:48,640
+o modelo prediz o próximo token. E ele responde, e repete isso token por
+
+14
+00:00:48,641 --> 00:00:51,920
+token até finalizar. A consequência prática, se a informação correta não está no contexto,
+
+15
+00:00:52,060 --> 00:00:55,040
+o modelo vai continuar com o token mais provável, com base em padrões apreendidos,
+
+16
+00:00:55,160 --> 00:00:57,220
+o que pode virar uma resposta plausível, mas errada.
+
+17
+00:00:57,400 --> 00:01:00,340
+Reg resolve isso de jeito bem mais engenharia. Em vez de tentar fazer o
+
+18
+00:01:00,341 --> 00:01:03,320
+modelo lembrar, você coloca no contexto os trechos certos na hora certa.
+
+19
+00:01:03,380 --> 00:01:05,720
+A peça que faz o retrieval funcionar é o embedding,
+
+20
+00:01:05,760 --> 00:01:07,980
+e embedding você já tá cansado de ouvir por aqui. É a transformação de
+
+21
+00:01:07,981 --> 00:01:11,100
+texto em vetor numérico, uma rede floats. A propriedade mais útil.
+
+22
+00:01:11,240 --> 00:01:13,640
+Textos com significados parecidos viram vetores próximos.
+
+23
+00:01:13,680 --> 00:01:16,260
+Então, você já pode pensar em duas fases, indexação e consulta.
+
+24
+00:01:16,400 --> 00:01:19,160
+Indexação, primeiro você pega as suas fontes de dados, né? PDF, documentos,
+
+25
+00:01:19,180 --> 00:01:21,760
+tickets, tabelas, código, e você quebra em pedaços coerentes,
+
+26
+00:01:21,860 --> 00:01:24,380
+ou chunks em inglês. Você gera o embedding de cada pedaço.
+
+27
+00:01:24,460 --> 00:01:27,560
+Imagine pedaço como parágrafo inteiro, por exemplo. Então, você salva em banco de dados,
+
+28
+00:01:27,800 --> 00:01:30,860
+parágrafo por parágrafo, como vetores que são gerados a partir deles.
+
+29
+00:01:30,980 --> 00:01:33,440
+E a segunda fase é a consulta. Pense que você aí criou chatbot para
+
+30
+00:01:33,441 --> 00:01:35,900
+ajudar os seus funcionários. em processos internos,
+
+31
+00:01:35,920 --> 00:01:38,140
+ou seus colegas de emprego, tanto faz. O usuário vai no chat,
+
+32
+00:01:38,460 --> 00:01:40,500
+ele pergunta algo e você gera embedding da pergunta.
+
+33
+00:01:40,680 --> 00:01:43,060
+Você bate no banco de dados e procura os embeddings mais próximos,
+
+34
+00:01:43,080 --> 00:01:45,480
+ou seja, que são mais similares à pergunta do usuário.
+
+35
+00:01:45,540 --> 00:01:49,140
+E você injeta esses parágrafos, esses pedaços de textos no prompt e a LLM
+
+36
+00:01:49,141 --> 00:01:52,080
+gera a resposta. outro exemplo. Pense que uma empresa que tem documentos internos em
+
+37
+00:01:52,081 --> 00:01:54,260
+PDF, por exemplo, procedimentos e diagnósticos.
+
+38
+00:01:54,420 --> 00:01:56,880
+Ou tem também tabela de incidência no banco, como postmortems,
+
+39
+00:01:57,020 --> 00:02:00,260
+tickets, causas raiz de problemas e mais. Tem também repositórios privados,
+
+40
+00:02:00,280 --> 00:02:02,700
+né, com padrões de código, como que tudo foi feito até hoje,
+
+41
+00:02:02,780 --> 00:02:05,100
+né, como que o time realmente implementa padrões de projetos,
+
+42
+00:02:05,160 --> 00:02:07,680
+crime estratégico de retry ou miss, etc. dentro do projeto. Com RAG,
+
+43
+00:02:07,820 --> 00:02:10,760
+você muda o jogo, você injeta os textos certos no momento da pergunta,
+
+44
+00:02:10,920 --> 00:02:13,660
+sem precisar ensinar o modelo pra sempre. Exemplos de pergunta,
+
+45
+00:02:13,860 --> 00:02:16,440
+por que o endpoint barra checkout tá dando 500? O que o sistema faz?
+
+46
+00:02:16,540 --> 00:02:19,160
+Na prática, não é abrir o pdf inteiro ou ler o repositório inteiro.
+
+47
+00:02:19,420 --> 00:02:22,340
+Ele transforma a pergunta em embedding. Ele faz uma busca por cento.
+
+48
+00:02:22,860 --> 00:02:25,440
+similaridade em cada fonte. Então ele vai nos runbooks, nos incidentes,
+
+49
+00:02:25,540 --> 00:02:28,440
+no código-fontes, procurando por palavras similares ao que tem na sua pergunta.
+
+50
+00:02:28,540 --> 00:02:30,940
+E aí ele faz o que? Ele pega os topK pedaços mais parecidos,
+
+51
+00:02:31,140 --> 00:02:33,360
+os pedaços mais relevantes aí pra sua pergunta. Opcionalmente,
+
+52
+00:02:33,420 --> 00:02:35,740
+pode aplicar filtros, fazer algum re-ranking que a gente fala,
+
+53
+00:02:35,860 --> 00:02:38,340
+né? Então só o serviço de checkout, só o de produção, só os docs.
+
+54
+00:02:38,360 --> 00:02:40,860
+recentes, filtrar qualquer contexto específico de onde você quer pegar o dado,
+
+55
+00:02:41,160 --> 00:02:43,400
+e você injeta esses pedaços no prompt como contexto.
+
+56
+00:02:43,640 --> 00:02:46,020
+Ah, e sim, a LLM responde baseada em evidência.
+
+57
+00:02:46,120 --> 00:02:48,820
+Por exemplo, recuperando pedaços do runbook que falam de pool de conexões,
+
+58
+00:02:48,980 --> 00:02:52,460
+de estratégia de retry, etc. Ou até pedaços de incidentes antigos que são parecidos,
+
+59
+00:02:52,540 --> 00:02:54,780
+que tem a ver com o erro 500 e pico, tá armado? adquirir a
+
+60
+00:02:54,781 --> 00:02:57,000
+conexão, conexão não devolvida para alguma coisa,
+
+61
+00:02:57,160 --> 00:02:59,560
+ou até pedaços do código onde aparece o padrão suspeito,
+
+62
+00:02:59,600 --> 00:03:02,000
+ou por exemplo, criando cliente por request, pool configurado errado,
+
+63
+00:03:02,240 --> 00:03:04,940
+falta de try-catch ou file dentro do código. Olha isso, você não treinou o
+
+64
+00:03:04,941 --> 00:03:07,320
+modelo, nem mudou os pesos dele ou características dele,
+
+65
+00:03:07,460 --> 00:03:10,140
+você só deu a ele memória de curto prazo correta, na hora certa.
+
+66
+00:03:10,360 --> 00:03:13,040
+com a informação privada e atual da sua empresa. E isso é que faz
+
+67
+00:03:13,041 --> 00:03:16,440
+o RAG ser tão valioso em sistemas reais. Por que MCP e RAG podem
+
+68
+00:03:16,441 --> 00:03:19,440
+se confundir e qual é a diferença de verdade? É muito comum confundir MCP
+
+69
+00:03:19,441 --> 00:03:22,940
+com RAG, porque na prática os dois acabam aumentando o contexto que a LLM
+
+70
+00:03:22,941 --> 00:03:26,100
+enxerga. Só que eles fazem isso de jeitos bem diferentes e resolvem problemas diferentes.
+
+71
+00:03:26,360 --> 00:03:28,840
+REG, Retrieval Aumented Generation, é método.
+
+72
+00:03:28,980 --> 00:03:32,280
+REG é buscar antes de responder, com foco de trazer conhecimento certo,
+
+73
+00:03:32,540 --> 00:03:35,540
+atualizado ou privado. MCP, Model Context Protocol,
+
+74
+00:03:35,800 --> 00:03:39,140
+é protocolo de integração entre o cliente e servidores que expõe capacidades para o
+
+75
+00:03:39,141 --> 00:03:41,840
+modelo. Ele padroniza como o editor ou o aplicativo oferece.
+
+76
+00:03:41,940 --> 00:03:44,480
+Tudo é que são ações que podem ser executadas. Então, rodar testes,
+
+77
+00:03:44,620 --> 00:03:47,260
+buscar documentação, consultar o grafano, resources, dados acessáveis,
+
+78
+00:03:47,400 --> 00:03:50,660
+arquivos, páginas, outputs, etc. Ou seja, MCP não é método de buscar conhecimento.
+
+79
+00:03:50,840 --> 00:03:53,920
+MCP é jeito de plugar capacidades e fontes ao agente.
+
+80
+00:03:54,000 --> 00:03:56,680
+Você pode, por exemplo, usar o MCP para enviar mensagens no Slack, criar pull
+
+81
+00:03:56,681 --> 00:03:59,620
+requests no GitHub e mais. Acredito que A confusão nasce porque o REG precisa
+
+82
+00:03:59,621 --> 00:04:02,460
+de canal para buscar conteúdo e o MCP é canal excelente para isso.
+
+83
+00:04:02,600 --> 00:04:04,420
+Eu mostrei o quanto é que sabe o MCP, e é uma ferramenta que
+
+84
+00:04:04,421 --> 00:04:08,480
+o editor expõe ao agente para consultar documentação atualizada de bibliotecas e devolver textos
+
+85
+00:04:08,481 --> 00:04:12,320
+atualizados. O fluxo típico era, você pergunta, como configurar o BattleAlph para fazer login
+
+86
+00:04:12,321 --> 00:04:14,700
+com o Github? O agente ia lá e chamava o computador. para buscar a
+
+87
+00:04:14,701 --> 00:04:18,780
+documentação atual. O context-save devolve os trechos ou trechos de código na documentação inteira
+
+88
+00:04:18,781 --> 00:04:22,060
+e esses trechos entram no contexto do prompt. A llm gera o código baseado
+
+89
+00:04:22,061 --> 00:04:24,820
+nesses trechos. Percebe o ponto? O reg é o comportamento,
+
+90
+00:04:24,980 --> 00:04:27,020
+buscar trechos relevantes e injetar no prompt.
+
+91
+00:04:27,140 --> 00:04:29,720
+O mcp pode ser o caminho, como o agente chama uma ferramenta.
+
+92
+00:04:29,740 --> 00:04:31,980
+Por exemplo, o Context-Savvy para fazer essa busca. Então,
+
+93
+00:04:32,140 --> 00:04:35,360
+quando você usa o Context-Savvy via MCP, você está fazendo RAG usando o MCP
+
+94
+00:04:35,361 --> 00:04:38,100
+como infraestrutura. Mas, e quando o MCP não tem nada a ver com RAG?
+
+95
+00:04:38,160 --> 00:04:41,680
+Quando você usa o MCP para executar ações que não são recuperação de conhecimento.
+
+96
+00:04:41,800 --> 00:04:44,140
+Alguns exemplos, rodar testes automatizados, abrir pull request,
+
+97
+00:04:44,300 --> 00:04:46,520
+criar relatório de performance, fazer deploy de serviço.
+
+98
+00:04:46,660 --> 00:04:49,320
+Nesses casos, o agente está usando o MCP para o controle remoto,
+
+99
+00:04:49,440 --> 00:04:51,580
+para controlar ou operar o ambiente. Isso é uma automação,
+
+100
+00:04:51,660 --> 00:04:53,900
+ou o agente não buscar conhecimento e injetar no prompt.
+
+101
+00:04:54,060 --> 00:04:56,180
+Pode até existir contexto envolvido, como logs,
+
+102
+00:04:56,320 --> 00:04:58,740
+outputs do terminal, mas o núcleo do uso é a ação,
+
+103
+00:04:58,900 --> 00:05:01,400
+não o retrieval. Em resumo, RAG é o método de buscar,
+
+104
+00:05:01,420 --> 00:05:05,060
+trechos relevantes para responder melhor. MCP é o protocolo que permite ao editor ou
+
+105
+00:05:05,061 --> 00:05:08,980
+aplicativo expor ferramentas e dados para o modelo e uma dessas ferramentas pode implementar
+
+106
+00:05:08,981 --> 00:05:12,380
+o reg como, no caso, o context server. Uma outra confusão nesse mundo de
+
+107
+00:05:12,381 --> 00:05:16,820
+palavras-chave é o fine-tuning. Fine-tuning é quando você pega modelo já treinado e faz
+
+108
+00:05:16,821 --> 00:05:20,720
+treinamento com adicional nele, usando exemplos do seu no-beamer para ajustar os pesos do
+
+109
+00:05:20,721 --> 00:05:23,320
+modelo. A partir daí, aquele comportamento vira o novo padrão do modelo.
+
+110
+00:05:23,580 --> 00:05:27,060
+Ele passa a responder daquele jeito, sem você precisar repetir as instruções toda vez.
+
+111
+00:05:27,240 --> 00:05:29,580
+Em outras palavras, o fine-tuning não é dar dica,
+
+112
+00:05:29,700 --> 00:05:32,680
+é mexer no cérebro. Lembra do exemplo que fizemos com uma AI atirar nos
+
+113
+00:05:32,681 --> 00:05:35,780
+patos? automaticamente. O modelo estava identificando os patos como gatos,
+
+114
+00:05:35,840 --> 00:05:38,360
+você lembra? Não é porque ele era burro, mas porque ele tinha sido treinado
+
+115
+00:05:38,361 --> 00:05:41,340
+com o dataset genérico. Ele reconhece padrões visuais parecidos.
+
+116
+00:05:41,520 --> 00:05:44,660
+E naquele jogo, as sprites do pato tinham textura ou forma que batia com
+
+117
+00:05:44,661 --> 00:05:47,380
+o que ele aprendeu como gato. No Fire Toony, você faz algo bem específico.
+
+118
+00:05:47,440 --> 00:05:49,840
+Você pega modelo base que já sabe enxergar. intergarbordas,
+
+119
+00:05:49,841 --> 00:05:51,900
+formas ou movimentos, até esquema de cores e contrastes,
+
+120
+00:05:52,000 --> 00:05:54,100
+e ele adiciona conjunto pequeno, porém bem direcionado,
+
+121
+00:05:54,220 --> 00:05:57,000
+de exemplos. Então, por exemplo, poderia ser as fotos ou sprites do passo daquele
+
+122
+00:05:57,001 --> 00:05:59,480
+jogo em vários estados. Então voando, caindo, longe,
+
+123
+00:05:59,640 --> 00:06:01,840
+perto, fundo claro, fundo escuro, que já tomou o tiro e por aí vai.
+
+124
+00:06:01,940 --> 00:06:04,460
+E aí, com tudo isso, ele retreina esse modelo, só com o que precisa.
+
+125
+00:06:04,660 --> 00:06:07,460
+Muitas vezes, 3. Você treina apenas a última camada, a cabeça do classificador,
+
+126
+00:06:07,600 --> 00:06:11,160
+porque é onde ficam as classes finais. Às vezes você descongela só as últimas
+
+127
+00:06:11,161 --> 00:06:13,300
+camadas do backbone pra refinar detalhes.
+
+128
+00:06:13,440 --> 00:06:15,980
+Gera novo modelo que agora entende que aquilo é pato e não gato.
+
+129
+00:06:16,100 --> 00:06:18,360
+Isso é o que chamamos também de transfer learning.
+
+130
+00:06:18,540 --> 00:06:20,600
+Você não joga fora o que o modelo aprendeu, você reaproveita.
+
+131
+00:06:20,620 --> 00:06:22,880
+Aproveita e só ajusta para uma tarefa mais específica.
+
+132
+00:06:22,980 --> 00:06:25,120
+E é aqui que tá a confusão clássica entre fine-tuning e reg.
+
+133
+00:06:25,360 --> 00:06:28,000
+Dar contexto não é fine-tuning. Quando você cola texto no prompt,
+
+134
+00:06:28,080 --> 00:06:30,300
+você tá dando memória de curto prazo praquela execução.
+
+135
+00:06:30,460 --> 00:06:32,720
+Terminou a resposta? Acabou. Quando você usa reg, você faz isso de uma forma
+
+136
+00:06:32,721 --> 00:06:35,900
+mais eficiente. O sistema busca trechos relevantes numa base e injeta esses trechos no
+
+137
+00:06:35,901 --> 00:06:38,000
+prompt. Nesse caso, Nesse caso, o modelo não aprende,
+
+138
+00:06:38,080 --> 00:06:40,820
+ele só usa o contexto enquanto ele está presente. Se você não enviar de
+
+139
+00:06:40,821 --> 00:06:44,980
+novo na próxima conversa, ele não internaliza. LLMs são máquinas de próximo token.
+
+140
+00:06:45,160 --> 00:06:48,540
+Em Reggie, melhora muito a qualidade porque coloca os fatos certos no contexto antes
+
+141
+00:06:48,541 --> 00:06:51,780
+da operação. Embeddings permitem buscar esses fatos por similaridade de sentido,
+
+142
+00:06:51,960 --> 00:06:55,320
+não só palavras. igual, e banco de dados para recuperar e até deduplicar conhecimento.
+
+143
+00:06:55,700 --> 00:06:58,380
+Na próxima aula, eu vou te mostrar como esses embeddings funcionam na prática e
+
+144
+00:06:58,381 --> 00:07:01,380
+você vai criar o seu primeiro reg do zero ainda nesse modo.
+
+145
+00:07:01,580 --> 00:07:03,660
+Eu sou Eric Lendon, espero que tenha gostado dessa aula, te vejo no próximo
+
+146
+00:07:03,661 --> 00:07:03,900
+vídeo.

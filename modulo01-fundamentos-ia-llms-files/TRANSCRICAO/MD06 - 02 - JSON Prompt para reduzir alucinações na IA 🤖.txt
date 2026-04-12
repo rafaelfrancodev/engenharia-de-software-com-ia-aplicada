@@ -1,0 +1,659 @@
+1
+00:00:08,020 --> 00:00:10,300
+Muita gente olha para as LLMs como se tivesse humano do outro lado,
+
+2
+00:00:10,400 --> 00:00:12,420
+mas o que talvez esquecem é que é algoritmo gerador de texto,
+
+3
+00:00:12,520 --> 00:00:15,060
+muito bem treinado, e com uma engenharia incrível por detrás.
+
+4
+00:00:15,240 --> 00:00:19,020
+Mas, é isso. LLMs ainda são algoritmos, é máquina e máquina adora dados estruturados.
+
+5
+00:00:19,140 --> 00:00:21,540
+E pra melhorar ainda mais os resultados na hora de integrar com serviços,
+
+6
+00:00:21,740 --> 00:00:25,400
+conseguir melhores respostas a partir de único prompt e reduzir as respostas viajadas,
+
+7
+00:00:25,620 --> 00:00:28,420
+vem uma ideia bem prática, o JSON prompt. A ideia é que você utilize
+
+8
+00:00:28,421 --> 00:00:30,760
+formatos de dados estruturados em vez de textos simples.
+
+9
+00:00:30,920 --> 00:00:33,440
+E por que JSON ajuda tanto? Quando você escreve prompt com texto livre,
+
+10
+00:00:33,540 --> 00:00:35,580
+você mistura tudo naquele mesmo caleirão. Regras,
+
+11
+00:00:35,660 --> 00:00:38,120
+contextos, exemplos, o que você quer de saída, restrições,
+
+12
+00:00:38,340 --> 00:00:41,020
+tom e formato. E ainda por cima, cada pessoa escreve de jeito.
+
+13
+00:00:41,160 --> 00:00:43,960
+Ainda que você use as regras da aula anterior, pode ser que você construa
+
+14
+00:00:43,961 --> 00:00:46,860
+texto ambíguo e que reduza a confiança da AI na hora de entender a
+
+15
+00:00:46,861 --> 00:00:49,740
+sua intenção. Com o JSON, você separa as intenções em campos claros,
+
+16
+00:00:49,940 --> 00:00:52,040
+e isso ajuda em três frentes Menos ambiguidade,
+
+17
+00:00:52,180 --> 00:00:55,100
+menos alucinação Se você diz, gere resumo e devolva em formato X,
+
+18
+00:00:55,300 --> 00:00:58,200
+no meio de parágrafo, o modelo pode esquecer ou interpretar errado Em JSON,
+
+19
+00:00:58,340 --> 00:01:02,020
+você diz isso numa chave específica, tipo Output Format ou Schema Você está transformando
+
+20
+00:01:02,021 --> 00:01:05,080
+texto em uma expressão especificação, mais previsível para integrar com o código.
+
+21
+00:01:05,200 --> 00:01:08,140
+Pra quem é dev, isso é ouro. Ao invés de fazer regex ou parcifragem
+
+22
+00:01:08,141 --> 00:01:10,740
+em cima da resposta, você força o modelo a voltar algo que o seu
+
+23
+00:01:10,741 --> 00:01:12,840
+código valida, como Zod, AJV,
+
+24
+00:01:13,040 --> 00:01:16,100
+IUP e o que você preferir. Escalabilidade. Prompts viram config.
+
+25
+00:01:16,420 --> 00:01:18,920
+Você começa a tratar o prompt como configuração versional.
+
+26
+00:01:18,940 --> 00:01:21,140
+nave. Dá pra reaproveitar, comparar DIFs,
+
+27
+00:01:21,240 --> 00:01:23,900
+fazer testes AB, ter uma definição por rota como área de suporte,
+
+28
+00:01:24,060 --> 00:01:26,840
+vendas, fazer code review e até gerar prompts automaticamente.
+
+29
+00:01:26,960 --> 00:01:30,020
+Mas Eric, JSON economiza tokens mesmo? Depende de como você usa.
+
+30
+00:01:30,140 --> 00:01:33,480
+JSON puro pode gastar mais tokens do que uma frase curta porque tem chaves,
+
+31
+00:01:33,740 --> 00:01:36,060
+aspas e toda a estrutura do JSON. Só que na vida real, quando o
+
+32
+00:01:36,061 --> 00:01:38,700
+prompt cresce, regras, entradas, formatos e exemplos,
+
+33
+00:01:38,820 --> 00:01:41,860
+o JSON costuma economizar no total, porque você evita a repetição e deixa tudo
+
+34
+00:01:41,861 --> 00:01:44,500
+padronizado. O ganho mais comum não é o JSON é magicamente menor,
+
+35
+00:01:44,620 --> 00:01:47,580
+e sim, você reduz o retrabalho. Responde de novo agora no formato certo.
+
+36
+00:01:47,700 --> 00:01:49,960
+Reduz mensagens de correção. Não era isso? Eu quis tal coisa.
+
+37
+00:01:50,120 --> 00:01:52,580
+E evita respostas longas. longas, erradas e que queimam tokens.
+
+38
+00:01:52,760 --> 00:01:56,020
+Ou seja, o JSON frequentemente economiza tokens indiretamente,
+
+39
+00:01:56,180 --> 00:01:58,740
+dividindo idas e voltas. Tá, e como estruturar prompt com o JSON?
+
+40
+00:01:58,880 --> 00:02:01,140
+Pensa aí em seis blocos. Meta, com nome, a versão do prompt,
+
+41
+00:02:01,240 --> 00:02:03,560
+o idioma, o objetivo, a role, que é o papel,
+
+42
+00:02:03,740 --> 00:02:05,960
+especialista, revisor, produtor, o context,
+
+43
+00:02:06,000 --> 00:02:08,120
+os dados que o modelo precisa saber, a task,
+
+44
+00:02:08,280 --> 00:02:11,480
+o que exatamente fazer, as constraints, limites de regras para não inventar e não
+
+45
+00:02:11,481 --> 00:02:13,920
+extrapolar, o output, o formato de saída e validação.
+
+46
+00:02:14,040 --> 00:02:17,380
+Repara nesse exemplo aí da tela, bem simples e pragmático em português para você
+
+47
+00:02:17,381 --> 00:02:19,780
+entender. Repara na sacada, você não está conversando,
+
+48
+00:02:19,960 --> 00:02:22,680
+você está configurando. Isso aqui vai ser ouro para a hora que chegarmos na
+
+49
+00:02:22,681 --> 00:02:25,420
+hora de de usar as APIs dos modelos de LLM para fazer tarefas para
+
+50
+00:02:25,421 --> 00:02:28,140
+os nossos clientes. Tá, e onde isso reduz a alucinação de verdade?
+
+51
+00:02:28,320 --> 00:02:31,540
+A alucinação costuma aparecer quando o modelo não tem dados suficientes ou tem liberdade
+
+52
+00:02:31,541 --> 00:02:34,360
+de mais. Ou até tá tentando agradar e preencher lacunas.
+
+53
+00:02:34,480 --> 00:02:36,460
+Com o Jason você consegue colocar travas como essa que você tá vendo aí
+
+54
+00:02:36,461 --> 00:02:38,760
+na tela pra não inventar dados, o que fazer quando não tiver dados suficientes.
+
+55
+00:02:38,780 --> 00:02:42,300
+se tem que citar alguma fonte, o que ele pode assumir e assim por
+
+56
+00:02:42,301 --> 00:02:44,800
+diante. Você também pode pedir que ele marque incertezas,
+
+57
+00:02:44,940 --> 00:02:47,120
+então você pode definir algumas regras, como tá aparecendo na tela pra você,
+
+58
+00:02:47,220 --> 00:02:49,020
+como, ah, se você não tiver certeza, mano, diga aí que você não tem
+
+59
+00:02:49,021 --> 00:02:51,980
+dados suficientes e o campo faltante. Isso ajuda muito o comportamento,
+
+60
+00:02:52,080 --> 00:02:54,700
+porque você tá dando uma política, não só uma instrução vaga.
+
+61
+00:02:54,780 --> 00:02:57,400
+E como isso ajuda o modelo por dentro? Uma curiosidade legal é que LLM
+
+62
+00:02:57,401 --> 00:02:59,920
+não executa o JSON como parser real, ela continua prevendo tokens.
+
+63
+00:03:00,120 --> 00:03:02,380
+O que acontece é que os padrões estruturados criam trilho.
+
+64
+00:03:02,440 --> 00:03:04,800
+Tem mais facilidade de continuar algo consistente quando a estrutura é estável.
+
+65
+00:03:04,860 --> 00:03:07,380
+É parecido com o que acontece com o código. Quando você começa uma função
+
+66
+00:03:07,381 --> 00:03:10,200
+com padrão bem conhecido, a chance de completar certo aumenta.
+
+67
+00:03:10,340 --> 00:03:13,280
+Quando você escreve parágrafo solto, a chance de sair assunto aleatório aumenta.
+
+68
+00:03:13,400 --> 00:03:15,800
+Outra curiosidade, em produção muita gente usa esquimas,
+
+69
+00:03:15,840 --> 00:03:18,080
+tipo JSON Schema ou Zodio, pra não só validar a saída,
+
+70
+00:03:18,160 --> 00:03:20,440
+mas forçar o modelo a pensar antes. Tá,
+
+71
+00:03:20,720 --> 00:03:22,920
+então JSON Prompt é melhor que texto pra sempre? Não,
+
+72
+00:03:23,040 --> 00:03:25,760
+mano, nada é bala de prata, mas dá pra elencar uma pancada de benefícios.
+
+73
+00:03:25,900 --> 00:03:28,720
+Você viu? Se precisa de uma saída previsível, ser o mais próximo de determinístico,
+
+74
+00:03:28,780 --> 00:03:31,760
+que é reutilizar os prompts, então JSON Prompts é excelente pra você.
+
+75
+00:03:31,960 --> 00:03:34,680
+Porque como eu falei, até você desenvolver prompt legal pra integrar em uma API,
+
+76
+00:03:34,880 --> 00:03:36,960
+geralmente é uma tentativa e erro absurda,
+
+77
+00:03:37,000 --> 00:03:40,360
+adicionando ou removendo regras. E você pode até versionar no Git quando existe pipelines,
+
+78
+00:03:40,440 --> 00:03:43,180
+né. Então você tem vários prompts, várias etapas, várias opções. chamadas ou várias ferramentas.
+
+79
+00:03:43,300 --> 00:03:46,460
+Quando você quer usar a resposta de AI, mandar pra outras e sempre ter
+
+80
+00:03:46,461 --> 00:03:49,940
+resultado parecido, fazer o prompt de forma estruturada ajuda demais nesse formato de usar
+
+81
+00:03:49,941 --> 00:03:53,300
+prompt. Agora, pra uma conversa casual, quando você só quer uma resposta simples e
+
+82
+00:03:53,301 --> 00:03:55,720
+objetiva, texto livre costuma ser mais rápido e natural.
+
+83
+00:03:55,980 --> 00:03:59,040
+Mas agora, estamos entrando na linha de ter resultados. mais confiáveis.
+
+84
+00:03:59,340 --> 00:04:02,120
+Agora, dicas práticas pra você que é dev. Eu preparei uma aula especial sobre
+
+85
+00:04:02,121 --> 00:04:05,620
+como ensinar reais a acessarem ferramentas, gerar queries de banco de dados e mais,
+
+86
+00:04:05,660 --> 00:04:08,160
+que vou te mostrar tudo isso na prática. Mas como regra de bolso,
+
+87
+00:04:08,380 --> 00:04:10,660
+valide sempre a saída que as reais te retornam como JSON.
+
+88
+00:04:10,780 --> 00:04:13,380
+Então, você pode usar o Zodd para validar o seu schema e se por
+
+89
+00:04:13,381 --> 00:04:15,860
+alguma razão Então, a saída não for JSON válido, você pode fazer re-prompt pedindo
+
+90
+00:04:15,861 --> 00:04:18,880
+pra ele corrigir e bater sempre no skin. Separe os dados de instruções.
+
+91
+00:04:19,000 --> 00:04:21,820
+Então, os dados de entrada não devem se misturar com as tarefas ou as
+
+92
+00:04:21,821 --> 00:04:24,420
+regras de saída. Versione os prompts. Use algo como meta-version.
+
+93
+00:04:24,580 --> 00:04:27,320
+Assim, você pode ter diferentes entradas ao longo da sua empresa e pode ir
+
+94
+00:04:27,321 --> 00:04:29,520
+testando o que funciona melhor pra cada caso. Evite chaves.
+
+95
+00:04:45,540 --> 00:04:47,640
+O significa Token Oriented Object Notation,
+
+96
+00:04:47,760 --> 00:04:51,560
+formato de serialização pensado para representar o mesmo modelo mental do JSON,
+
+97
+00:04:51,700 --> 00:04:54,000
+objetos, arrays e valores. Só que com menos pontuação,
+
+98
+00:04:54,080 --> 00:04:56,100
+né? Não vai ter aspas, chaves, cochetes e vírgulas.
+
+99
+00:04:56,220 --> 00:04:58,980
+E mais foco em ser token eficiente para as aliens. E ele ganhou tracelo
+
+100
+00:04:58,981 --> 00:05:01,440
+no fim de 2025, principalmente em novembro e dezembro, quando começaram a,
+
+101
+00:05:01,460 --> 00:05:05,100
+a pipocar posts, artigos e exemplos comparando o Toon vs o Jason em custo
+
+102
+00:05:05,101 --> 00:05:07,320
+de tokens e performance. O que o Toon tenta resolver?
+
+103
+00:05:07,420 --> 00:05:09,660
+O Jason é incrível, mas tem custo fixo de sintaxe.
+
+104
+00:05:09,740 --> 00:05:11,760
+Em Jason, você repete cada uma das chaves,
+
+105
+00:05:11,880 --> 00:05:14,900
+tem aspas, tem símbolos e mais, que acabam gastando tokens por nada.
+
+106
+00:05:15,060 --> 00:05:17,240
+O Toon tenta cortar esse custo usando estilo mais complexo.
+
+107
+00:05:17,260 --> 00:05:20,140
+compacto, muitas vezes com cara de CSV, e brilha quando você precisa enviar a
+
+108
+00:05:20,141 --> 00:05:22,320
+base de dados com contexto. Eu acho que alguns motivos do que tanta gente
+
+109
+00:05:22,321 --> 00:05:24,680
+vem adotando isso é o custo. Como você paga por token?
+
+110
+00:05:24,860 --> 00:05:28,040
+Olha a diferença comparando os dois exemplos no Tokenizer da OpenAI.
+
+111
+00:05:28,160 --> 00:05:32,220
+Pra uma lista de seis itens em array, o Tokenizer mostra 367 tokens usando
+
+112
+00:05:32,221 --> 00:05:35,660
+o formato JSON. Já no Aumentando a lista pra 46 itens,
+
+113
+00:05:35,760 --> 00:05:37,980
+a diferença é de 144 tokens por requisição,
+
+114
+00:05:38,200 --> 00:05:40,360
+e pensando que esse prompt pode se repetir a cada chamada inicial de prompt
+
+115
+00:05:40,361 --> 00:05:42,640
+de LLM, significa que se você usasse o mesmo prompt,
+
+116
+00:05:42,840 --> 00:05:46,960
+como Jason umas 10 vezes, você estaria pagando mais desnecessariamente por quase prompt inteiro.
+
+117
+00:05:47,140 --> 00:05:50,140
+Doideira, né, mano? Além de pagar por token, cada modelo de LLM também tem
+
+118
+00:05:50,141 --> 00:05:53,140
+limite de contexto, que é o tamanho do conteúdo que você pode enviar em
+
+119
+00:05:53,141 --> 00:05:55,480
+prompt, somando todo o histórico de conversas de cliente. Então, a economia no fim
+
+120
+00:05:55,481 --> 00:05:57,760
+do mês é considerável. Quando eu vi esse novo padrão,
+
+121
+00:05:57,820 --> 00:05:59,940
+eu pensei, velho, vocês estão tentando reventar a roda,
+
+122
+00:06:00,020 --> 00:06:02,680
+mano. Como parar tudo isso? tum com jason mal escrito é injusto mano o
+
+123
+00:06:02,681 --> 00:06:05,300
+jason meias me marcou no linkedin com uma provocação bem similar talvez você não
+
+124
+00:06:05,301 --> 00:06:08,360
+precise de padrão novo apenas tem que estruturar melhor o seu jason pra enviar
+
+125
+00:06:08,361 --> 00:06:10,720
+como prompt a ideia do jason é simples e a que eu estou de
+
+126
+00:06:10,721 --> 00:06:13,840
+acordo se você tratar jason do jeito certo pra dado tabular,
+
+127
+00:06:14,100 --> 00:06:16,440
+mano você pode representar a tabela como arreio de colunas e arreio de de
+
+128
+00:06:16,441 --> 00:06:18,660
+linhas, sem repetir chave por item.
+
+129
+00:06:18,820 --> 00:06:21,520
+E olhando a diferença entre JSON bem estruturado em comparação ao TUM,
+
+130
+00:06:21,780 --> 00:06:25,540
+olha isso meus amigos, ainda teve apenas 26 tokens em comparação aos 35 tokens
+
+131
+00:06:25,541 --> 00:06:28,000
+de TUM. Pra estruturar prompt, a chave é eliminar repetição.
+
+132
+00:06:28,120 --> 00:06:31,320
+O JSON mais parece CSV que tudo, mas ainda assim ficou excelente pra dados
+
+133
+00:06:31,321 --> 00:06:34,080
+que se repetem. Você ainda tá trabalhando com JSON válido, então qualquer ferramenta do
+
+134
+00:06:34,081 --> 00:06:36,900
+ecossistema entende, como validação, validação de esquemas,
+
+135
+00:06:37,080 --> 00:06:39,280
+parsing, logs. Você tá enviando tabela como tabela,
+
+136
+00:06:39,360 --> 00:06:41,500
+que é exatamente onde o TUM costuma dizer que é melhor. E tem detalhe
+
+137
+00:06:41,501 --> 00:06:43,820
+importante, LLMs foram teinadas com muito JSON,
+
+138
+00:06:43,940 --> 00:06:46,560
+então JSON bem estruturado tende a ser bem natural pro modelo seguir.
+
+139
+00:06:46,660 --> 00:06:49,420
+E você ainda mantém o bônus de ter formato padrão do seu lado aí
+
+140
+00:06:49,421 --> 00:06:52,440
+do ecossistema. Então, você precisa do TUM? Minha opinião pessoal,
+
+141
+00:06:52,660 --> 00:06:55,640
+talvez você não precise, porque em muitos casos dá pra chegar muito perto ou
+
+142
+00:06:55,641 --> 00:06:58,720
+até ganhar só com JSON bem pensado. Campos curtos quando faz sentido,
+
+143
+00:06:58,980 --> 00:07:02,020
+representação tabular como colunas e linhas e remover redundância,
+
+144
+00:07:02,200 --> 00:07:05,360
+evitando textos desnecessários. TUM é pra É interessante como ideia e pode ser ótimo
+
+145
+00:07:05,361 --> 00:07:07,780
+em pipelines muito específicos, mas ele também traz custo oculto.
+
+146
+00:07:07,880 --> 00:07:10,120
+O seu time precisa aprender mais formato.
+
+147
+00:07:10,260 --> 00:07:12,880
+A sua stack precisa parciar ou validar mais uma sintaxe.
+
+148
+00:07:13,100 --> 00:07:15,680
+Integrações e ferramentas padrão não estão prontas para o default.
+
+149
+00:07:15,880 --> 00:07:18,480
+E no fim, o ganho pode sumir se o JSON estiver otimizado.
+
+150
+00:07:18,600 --> 00:07:23,180
+Então, use JSON. Tum ficou popular porque promete menos tokens e isso mexe com
+
+151
+00:07:23,181 --> 00:07:25,800
+custo e performance. E claro, porque a galera adora novo hype.
+
+152
+00:07:25,900 --> 00:07:28,720
+Todo dia tem alguém viralizando na internet com uma ideia revolucionária.
+
+153
+00:07:28,820 --> 00:07:31,140
+Mas como eu vejo a internet hoje, muita comparação é injusta,
+
+154
+00:07:31,200 --> 00:07:34,580
+mal formulada e muita gente só segue a manada sem sequer pensar como chegamos
+
+155
+00:07:34,581 --> 00:07:36,680
+no mundo atual. Muito desprezível. que estamos encontrando hoje,
+
+156
+00:07:36,880 --> 00:07:39,420
+já foram solucionados há anos. Fica a minha opinião,
+
+157
+00:07:39,540 --> 00:07:42,200
+pessoal. Eu prefiro JSON estruturado, bem modelado e bem enxudo.
+
+158
+00:07:42,300 --> 00:07:45,580
+Muito melhor que introduzir novo padrão que nem todo o ecossistema está preparado para
+
+159
+00:07:45,581 --> 00:07:48,900
+absorver. E recomendo que você faça o mesmo. Independente do padrão que você escolher,
+
+160
+00:07:49,100 --> 00:07:51,400
+use JSON prompts em seus prompts em que precisem ter,
+
+161
+00:07:51,420 --> 00:07:54,660
+integrar com APIs, como eu mostrei no navegador, transformar as respostas em algo mais
+
+162
+00:07:54,661 --> 00:07:57,880
+determinístico e econômico para os seus projetos. Eu sei que eu não preciso repetir,
+
+163
+00:07:57,980 --> 00:08:00,180
+mas tem leitura complementar aqui na descrição do vídeo. E use a área de
+
+164
+00:08:00,181 --> 00:08:02,200
+comentários para deixar a sua ideia só. Eu sou o Erick Wenner e te
+
+165
+00:08:02,201 --> 00:08:02,820
+vejo no próximo vídeo.

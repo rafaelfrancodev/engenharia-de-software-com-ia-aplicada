@@ -1,0 +1,615 @@
+1
+00:00:10,060 --> 00:00:13,180
+Perfeito, então vou fazer o seguinte, eu vou criar agora uma pessoa que não
+
+2
+00:00:13,181 --> 00:00:15,860
+participou da nossa etapa de treinamento. Então é sempre isso, né? No modelo ali,
+
+3
+00:00:15,960 --> 00:00:18,240
+no o nosso treinamento, a gente manda todos os dados pra ele, ele treinou,
+
+4
+00:00:18,300 --> 00:00:20,140
+falou que ele aprendeu mesmo e aí na hora que a gente for executar,
+
+5
+00:00:20,240 --> 00:00:22,780
+a gente executa um dado que ele não conhece, com parâmetros diferentes pra ver
+
+6
+00:00:22,781 --> 00:00:25,240
+se ele realmente aprendeu, pra gente fazer a prova real então eu vou colocar
+
+7
+00:00:25,241 --> 00:00:27,460
+aqui como pessoa, vou colocar, sei lá mano, nome,
+
+8
+00:00:27,660 --> 00:00:29,720
+pode ser o Zé a cor preferida dele pode ser verde,
+
+9
+00:00:29,780 --> 00:00:31,940
+então o verde aqui, vamos tentar relacionar com o que a gente pode fazer
+
+10
+00:00:32,320 --> 00:00:34,320
+Eu quero que ele fique o mais próximo, por exemplo, do Carlos, né? Vamos
+
+11
+00:00:34,321 --> 00:00:36,740
+fazer esse teste se a gente chegar. Então, vai ser verde, vai ser Curitiba
+
+12
+00:00:36,741 --> 00:00:39,640
+também. E a idade, eu vou dar uma modificada. Idade,
+
+13
+00:00:39,641 --> 00:00:41,900
+28. Pra não passar o mesmo dado, né? Se não é igualzinho. Então,
+
+14
+00:00:42,020 --> 00:00:44,080
+se a gente for olhar lá, na nossa base de dados, a gente tem
+
+15
+00:00:44,081 --> 00:00:45,860
+a Ana que tá em 25, a gente tem o Eric que tá em
+
+16
+00:00:45,861 --> 00:00:47,980
+30, e a gente tem o Carlos que tá em 40. Então, tá passando.
+
+17
+00:00:48,000 --> 00:00:49,900
+Próximo do Carlos, mas não tá tão próximo assim, e a gente pode testar
+
+18
+00:00:49,901 --> 00:00:52,060
+com vários e vários dados depois também. Perfeito, então,
+
+19
+00:00:52,200 --> 00:00:55,660
+tamo lá com ele, pessoa, idade, e aí a gente precisa normalizar ele,
+
+20
+00:00:55,720 --> 00:00:58,980
+lembra? Então eu vou colocar aqui, ó, normalizando a idade da nova pessoa,
+
+21
+00:00:59,240 --> 00:01:01,740
+usando o mesmo padrão do treino. Então você lembra,
+
+22
+00:01:01,800 --> 00:01:03,420
+né, como que a gente normaliza a idade dele? Então eu vou colocar aqui,
+
+23
+00:01:03,480 --> 00:01:06,760
+ó, exemplo. vai ser a idade min, vai ser igual a 25,
+
+24
+00:01:06,900 --> 00:01:08,960
+certo? Porque a Ana tem a menor idade, então vou usar a dela.
+
+25
+00:01:09,260 --> 00:01:11,640
+Idade max, que a gente usou no treinamento, era o 40.
+
+26
+00:01:12,040 --> 00:01:14,240
+Então, vai ser o 28,
+
+27
+00:01:14,380 --> 00:01:16,620
+que é a idade dele. 28 menos 25,
+
+28
+00:01:16,860 --> 00:01:19,720
+que é a idade mínima, dividido por 40, que é a idade máxima,
+
+29
+00:01:19,780 --> 00:01:23,780
+menos 25. 0.25, que vai dar exatamente 0.12,
+
+30
+00:01:23,840 --> 00:01:26,760
+deixa eu fazer esse cálculo aí pra gente ver se tá certinho, então coloquei
+
+31
+00:01:26,761 --> 00:01:29,080
+aí 0.2,
+
+32
+00:01:29,220 --> 00:01:31,340
+então beleza, vamos criar essa pessoa aí, então conte,
+
+33
+00:01:31,780 --> 00:01:34,640
+pessoa tensor normalizado, eu não gosto de escrever em português,
+
+34
+00:01:34,720 --> 00:01:36,860
+mas nesse caso aqui, vamos colocar 0 para facilitar o jogo.
+
+35
+00:01:37,060 --> 00:01:40,120
+Então vai ser uma array de arrays, tem que sempre lembrar isso, onde cada
+
+36
+00:01:40,121 --> 00:01:42,400
+posição vai valer a uma pessoa, então a gente só vai ter uma posição.
+
+37
+00:01:42,500 --> 00:01:45,660
+Então vai ser o 0.2, que vai ser o que? Idade normalizada,
+
+38
+00:01:45,880 --> 00:01:48,220
+a gente vai ter as cores, né? Então vou copiar e colar pra gente
+
+39
+00:01:48,221 --> 00:01:50,840
+não perder tempo, ó. Vou colocar lá, então a cor dele é verde,
+
+40
+00:01:50,960 --> 00:01:53,400
+certo? Então vai ser o número 1. Ele é de Curitiba e vai ser
+
+41
+00:01:53,401 --> 00:01:55,580
+um também. Então, se você quiser passar o vídeo para copiar isso aqui para
+
+42
+00:01:55,581 --> 00:01:57,880
+não ter diferença, pode copiar aí. Perfeito! Então,
+
+43
+00:01:58,080 --> 00:02:00,400
+com esses dados, a gente pode prever. Agora, a gente pode rodar o algoritmo
+
+44
+00:02:00,401 --> 00:02:02,760
+para entender se está com os dados que a gente está pensando.
+
+45
+00:02:03,060 --> 00:02:05,420
+Então, a gente vai criar uma outra função chamada predict.
+
+46
+00:02:05,900 --> 00:02:07,980
+E ele vai receber o model e vai receber esse tensor.
+
+47
+00:02:08,000 --> 00:02:11,700
+tensor pessoa normalizada, na verdade é pessoa tensor normalizada,
+
+48
+00:02:12,000 --> 00:02:15,540
+certo? E vamos criar esse predict. Então, logo depois do train model lá,
+
+49
+00:02:15,960 --> 00:02:19,000
+eu vou criar esse cara. Então, function, ele vai receber o model e vai
+
+50
+00:02:19,001 --> 00:02:21,380
+receber a pessoa. Então, salva aí,
+
+51
+00:02:21,500 --> 00:02:23,920
+vê se continua tudo funcionando. Continua funcionando, vamos cair para o código.
+
+52
+00:02:24,000 --> 00:02:26,280
+Agora é uma delícia, porque o modelo já foi treinado,
+
+53
+00:02:26,440 --> 00:02:28,260
+agora é só a gente passar os dados pra ele e ver se ele
+
+54
+00:02:28,261 --> 00:02:30,380
+vai retornar. Então, o que a gente precisa fazer? Primeiro,
+
+55
+00:02:30,540 --> 00:02:34,140
+a gente precisa transformar o array.js para o tensor,
+
+56
+00:02:34,520 --> 00:02:36,800
+né, no tensorflow.js. Então, vai ser como?
+
+57
+00:02:37,500 --> 00:02:41,140
+tf.input vai ser o tf, tensorflow.js 2D,
+
+58
+00:02:41,180 --> 00:02:43,300
+porque 2D são duas dimensões, um array de arrays,
+
+59
+00:02:43,420 --> 00:02:45,560
+e aí a gente passa essa pessoa. Beleza, o que mais? Cara,
+
+60
+00:02:45,620 --> 00:02:47,880
+agora só faz a predição. Então,
+
+61
+00:02:47,980 --> 00:02:52,660
+o output tem que ser o que, mano? Será um vetor de três probabilidades.
+
+62
+00:02:53,020 --> 00:02:55,980
+Então, vamos lá, const pred vai ser o que? model.predic.
+
+63
+00:02:57,040 --> 00:03:00,280
+predict e a gente vai passar o que esse tf input e aí pra
+
+64
+00:03:00,281 --> 00:03:02,640
+pegar os dados dele a gente usa um outro método então vai ser o
+
+65
+00:03:02,641 --> 00:03:07,120
+pad array vai ser o nosso pad ponto array e ele torna uma promise
+
+66
+00:03:07,121 --> 00:03:09,520
+se a gente for ver lá então dá um await nele e a gente
+
+67
+00:03:09,521 --> 00:03:11,280
+pode dar um console log já pra ver se funcionou né cara vamos ver
+
+68
+00:03:11,281 --> 00:03:14,460
+se ficou legal esse cara aí, pede arre e dá um ctrl s vamos
+
+69
+00:03:14,461 --> 00:03:17,260
+ver, opa, model.predit acho que a gente não passou certo,
+
+70
+00:03:17,320 --> 00:03:19,800
+model será? cadê, vamos descer tudo,
+
+71
+00:03:19,880 --> 00:03:22,720
+model o model tá vindo daqui, é que ele é uma promise né,
+
+72
+00:03:22,780 --> 00:03:26,300
+então tem que passar o await então passei await pro frame model e agora
+
+73
+00:03:26,301 --> 00:03:28,480
+ele retornou, olha que bacana né então aqui E o que que ele tá
+
+74
+00:03:28,481 --> 00:03:32,680
+passando, né? A primeira categoria é o Premium, então foi 0.08 A segunda foi
+
+75
+00:03:32,681 --> 00:03:36,140
+o Basic, que foi 0.13, né? Então a gente faz sempre vezes 100 Olha
+
+76
+00:03:36,141 --> 00:03:39,380
+que legal o último, né? O último foi 0.77 Então a gente já pode
+
+77
+00:03:39,381 --> 00:03:41,960
+se ligar que aparentemente funcionou, hein? Vamos ver isso na prática,
+
+78
+00:03:42,020 --> 00:03:44,600
+vamos normalizar isso aqui pra gente visualizar isso bonito.
+
+79
+00:03:45,080 --> 00:03:48,520
+Então vamos lá na nossa pré-edição, ao invés desse console.log eu vou fazer o
+
+80
+00:03:48,521 --> 00:03:51,040
+seguinte, eu vou retornar, tá vendo que retorna um array de arrays, né? Só
+
+81
+00:03:51,041 --> 00:03:52,940
+que o que a gente quer é os dados só da primeira posição aqui
+
+82
+00:03:52,941 --> 00:03:57,220
+do nosso primeiro array então vai ser o nosso pré-array na posição 0.map e
+
+83
+00:03:57,221 --> 00:03:59,700
+aí a gente tem dois dados, a gente tem a probabilidade e a gente
+
+84
+00:03:59,701 --> 00:04:01,840
+tem o índice dessa probabilidade. Então,
+
+85
+00:04:01,920 --> 00:04:05,420
+eu vou simplesmente retornar esse nosso prob e o índex,
+
+86
+00:04:05,840 --> 00:04:08,520
+e eu vou ignorar todo o resto que veio aí do nosso objeto do
+
+87
+00:04:08,521 --> 00:04:10,880
+TensorFlow. Perfeito? O que eu quero fazer agora?
+
+88
+00:04:10,960 --> 00:04:13,740
+Agora a gente precisa mapear esses dados. Então, lá embaixo,
+
+89
+00:04:14,140 --> 00:04:17,120
+a gente vai falar o seguinte, const predica, vai ser igual a,
+
+90
+00:04:17,121 --> 00:04:19,960
+eu comecei em português e to terminando em inglês, né? Predictions tamo aí,
+
+91
+00:04:20,020 --> 00:04:22,060
+então vou falar o seguinte vou colocar aqui const results,
+
+92
+00:04:22,360 --> 00:04:24,600
+vai ser igual a predictions ponto sort,
+
+93
+00:04:24,700 --> 00:04:27,940
+então primeiro eu quero mapear aí só por ordem,
+
+94
+00:04:28,020 --> 00:04:30,760
+né? vamos mapear aqui pelo maior, quem tiver a maior probabilidade pra aparecer primeiro,
+
+95
+00:04:31,120 --> 00:04:35,260
+então vai ser o B ponto print a.probe-a.probe isso aí é uma função do
+
+96
+00:04:35,261 --> 00:04:38,940
+JavaScript, sempre uma gambeta pra fazer sorte, né cara? vou mapear esses resultados aí
+
+97
+00:04:38,941 --> 00:04:41,640
+vamos fazer o seguinte, antes da gente mapear vamos já deixar um console.log aqui
+
+98
+00:04:41,641 --> 00:04:43,760
+pra gente já ir vendo, né? porque se mudar a gente já sabe o
+
+99
+00:04:43,761 --> 00:04:46,400
+que aconteceu então, ele retornou o índice 2,
+
+100
+00:04:46,460 --> 00:04:48,540
+a probabilidade tá maior se eu soltar Se salvar de novo,
+
+101
+00:04:48,900 --> 00:04:50,780
+já apareceu o setente, você pode ver que ele vai mudando né cara, porque
+
+102
+00:04:50,781 --> 00:04:53,720
+tem pouco dado né, se tivesse mais dado, com dados diferenciados ele ia aprender
+
+103
+00:04:53,721 --> 00:04:56,380
+muito melhor. Então vamos lá, map, então o que a gente vai fazer,
+
+104
+00:04:56,540 --> 00:04:59,040
+vamos colocar aqui o nosso label, os nomes,
+
+105
+00:04:59,160 --> 00:05:02,760
+então vai ser nessa posição do index, e eu vou colocar aqui entre parênteses
+
+106
+00:05:02,761 --> 00:05:07,540
+o nosso p.probe vezes 100 para ele normalizar e aí eu vou colocar entre
+
+107
+00:05:07,541 --> 00:05:10,620
+parênteses esses caras também para a gente só pegar até a segunda casa decimal
+
+108
+00:05:10,621 --> 00:05:13,320
+então eu vou colocar aqui 2 e aí lá no final,
+
+109
+00:05:13,700 --> 00:05:15,820
+antes do parênteses, a gente coloca 1% então se eu salvar,
+
+110
+00:05:15,980 --> 00:05:18,740
+vamos ver o que já aparece ele apareceu um array agora o basic veio
+
+111
+00:05:18,741 --> 00:05:21,200
+primeiro por alguma razão o medium veio veio depois e o premium veio depois.
+
+112
+00:05:21,360 --> 00:05:23,720
+Se eu salvar de novo, a gente vê que a probabilidade tá ficando no
+
+113
+00:05:23,721 --> 00:05:26,160
+basic aí por alguma razão. Beleza, vamos fazer uma última coisa, vamos fazer um
+
+114
+00:05:26,161 --> 00:05:30,160
+join e vamos fazer um barra n. Então o basic é 82%,
+
+115
+00:05:30,161 --> 00:05:32,560
+cara, ele tem quase certeza que esse cara deveria ser o basic.
+
+116
+00:05:32,660 --> 00:05:35,300
+Vamos ver lá o que deveria ser, né? Se a gente olhar,
+
+117
+00:05:35,440 --> 00:05:37,460
+o Carlos é 82%. é basic hein, o Carlos é basic,
+
+118
+00:05:37,680 --> 00:05:40,680
+então se a gente olhar aqui que o Carlos é basic,
+
+119
+00:05:40,880 --> 00:05:43,480
+o Carlos tem a cor preferida verde e ele é de Curitiba,
+
+120
+00:05:43,700 --> 00:05:46,480
+deu ele, vou fazer o seguinte, eu vou trocar a localização aqui ó,
+
+121
+00:05:46,520 --> 00:05:49,680
+então ele tá em Curitiba, certo, eu vou mandar ele pra São Paulo,
+
+122
+00:05:49,760 --> 00:05:51,900
+então eu vou colocar 0 pra Curitiba e 1 pra São Paulo, vamos ver
+
+123
+00:05:51,901 --> 00:05:55,220
+como ele se comporta. Repara que já mudou, cara. Já mudou pra 42% agora
+
+124
+00:05:55,221 --> 00:05:57,600
+Premium. Por quê? Porque, Vamos ver quem tá em Premium lá,
+
+125
+00:05:57,660 --> 00:05:59,800
+né? Vamos ver como é que tá lá. Então, ó, o Premium é o
+
+126
+00:05:59,801 --> 00:06:03,140
+Eric. O Eric tá em São Paulo e a idade dele é próxima do
+
+127
+00:06:03,141 --> 00:06:05,560
+28, né? Que é a idade que a gente tá usando aqui pra ele.
+
+128
+00:06:05,900 --> 00:06:07,980
+Beleza, vamos trocar agora a cor, né? Vou tirar a cor verde.
+
+129
+00:06:08,000 --> 00:06:11,000
+e vou colocar a cor azul, vamos ver como ele se comporta ó,
+
+130
+00:06:11,060 --> 00:06:14,580
+ele continua achando que é 90 porque ele tem dois parâmetros que são bem
+
+131
+00:06:14,581 --> 00:06:16,860
+parecidos aí da pessoa, putz Eric e se eu trocar mano,
+
+132
+00:06:16,940 --> 00:06:19,040
+colocar um padrão que talvez ele nem conheça ainda vamos ver como ele se
+
+133
+00:06:19,041 --> 00:06:21,420
+comporta salvei, continua premium,
+
+134
+00:06:21,600 --> 00:06:23,560
+ó o premium ta lá mas você pode ver que ele ta bem balanceado
+
+135
+00:06:23,561 --> 00:06:25,540
+né, ele não sai Ainda não direito, ainda não consegue falar assim, cara, sem
+
+136
+00:06:25,541 --> 00:06:28,580
+ter certeza que é esse dado mesmo, porque a gente só mandou 3 né
+
+137
+00:06:28,581 --> 00:06:30,920
+cara, a gente deveria mandar vários e vários exemplos pra ele, mas aí a
+
+138
+00:06:30,921 --> 00:06:33,460
+gente vai realmente categorizando ele. Então, nessa aula,
+
+139
+00:06:33,580 --> 00:06:36,200
+olha que louco que você fez mano, você criou uma rede neural do zero,
+
+140
+00:06:36,340 --> 00:06:38,400
+pra categorizar as pessoas, usando o TensorFlow.js,
+
+141
+00:06:38,540 --> 00:06:42,980
+usando tensores, treinando, modelo adicionando camadas de redes neurais,
+
+142
+00:06:43,080 --> 00:06:47,380
+retornando dados, categorizando todas as informações e ainda validando aí qual que é a
+
+143
+00:06:47,381 --> 00:06:50,000
+categoria de cada um deles. Me conta nos comentários o que você achou disso,
+
+144
+00:06:50,220 --> 00:06:53,860
+porque na próxima aula preparei coisas ainda mais incríveis e um pouquinho mais complexas
+
+145
+00:06:53,861 --> 00:06:55,980
+que essa. É mano, isso aqui é poderosíssimo, é exatamente isso.
+
+146
+00:06:56,000 --> 00:06:58,420
+Exatamente dessa forma que as inteligências artificiais são treinadas,
+
+147
+00:06:58,540 --> 00:07:01,020
+e agora você entendeu o porquê desse nome, usando redes neurais, neurônios,
+
+148
+00:07:01,220 --> 00:07:04,180
+processos de aprendizagem e mais. Aqui na descrição eu deixei alguns links como leitura
+
+149
+00:07:04,181 --> 00:07:06,640
+complementar, eles explicam a história de onde saíram esses termos,
+
+150
+00:07:06,720 --> 00:07:09,040
+e claro, mais coisas pra você absorver. Na próxima aula eu vou avançar um
+
+151
+00:07:09,041 --> 00:07:12,960
+pouco mais, criando um sistema de recomendação inteligente no navegador usando o TensorFlow.js.
+
+152
+00:07:13,140 --> 00:07:15,760
+Eu prometo que vai valer a pena e algo aplicável ao seu dia-a-dia.
+
+153
+00:07:15,820 --> 00:07:18,260
+Espero que essa aula tenha superado as suas expectativas. Eu sou o Eric Wendell
+
+154
+00:07:18,261 --> 00:07:19,120
+e te vejo na próxima aula.

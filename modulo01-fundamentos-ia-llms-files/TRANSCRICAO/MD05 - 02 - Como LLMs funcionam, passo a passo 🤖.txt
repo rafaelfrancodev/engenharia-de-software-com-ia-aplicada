@@ -1,0 +1,951 @@
+1
+00:00:01,540 --> 00:00:01,820
+Legendas pela comunidade Amara.org
+
+2
+00:00:16,480 --> 00:00:19,060
+Meu novo melhor amigo, o chat de EFT. Se você me acompanhava há alguns
+
+3
+00:00:19,061 --> 00:00:21,240
+anos, provavelmente viu meus vídeos recriando novos JTs do Zero e outras ferramentas que
+
+4
+00:00:21,241 --> 00:00:24,000
+desenvolvedores web usam no dia a dia e eu sempre fui muito curioso sobre.
+
+5
+00:00:24,080 --> 00:00:26,060
+Eu acho que o vídeo que eu gravei que teve mais popularidade até o
+
+6
+00:00:26,061 --> 00:00:29,020
+momento que eu gravei esse vídeo foi o Implementando o Protocolo WebSocket do Zero.
+
+7
+00:00:29,120 --> 00:00:31,620
+Ele já bateu mais de 600 mil visualizações e foi dos quais eu mais
+
+8
+00:00:31,621 --> 00:00:33,760
+sofri pessoalmente. para produzir por falta de informação na internet. E depois que a
+
+9
+00:00:33,761 --> 00:00:36,200
+AI se tornou acessível, eu consegui investir cada vez mais tempo em como as
+
+10
+00:00:36,201 --> 00:00:39,000
+coisas eram criadas e até hoje eu fico maluco como a nossa humanidade conseguiu
+
+11
+00:00:39,001 --> 00:00:42,120
+alcançar algo tão grandioso quanto uma ferramenta que varre a internet várias vezes ao
+
+12
+00:00:42,121 --> 00:00:44,260
+ano e consegue informações sobre qualquer assunto nesse mundo.
+
+13
+00:00:44,360 --> 00:00:47,160
+O ChatPT é ainda o recordista em tempo em alcançar milhão de usuários.
+
+14
+00:00:47,260 --> 00:00:49,980
+Pensando que a natividade, Netflix. Teve uma trajetória impressionante de conseguir essa marca em
+
+15
+00:00:49,981 --> 00:00:52,760
+quase 3 anos e meio, o ChatGPT alcançou isso em apenas 5 dias.
+
+16
+00:00:52,900 --> 00:00:55,140
+É claro que não dá nem pra comparar, porque o ChatGPT quando lançou ele
+
+17
+00:00:55,141 --> 00:00:57,440
+era de graça e teve todo apelo de tecnologia nunca antes visto.
+
+18
+00:00:57,560 --> 00:00:59,680
+Eu lembro que nessa época o rumor é que a OpenAI, a empresa por
+
+19
+00:00:59,681 --> 00:01:02,340
+trás do GPT, gastava mais de 1 milhão de dólares por dia pra manter
+
+20
+00:01:02,341 --> 00:01:04,980
+o serviço no ar, e que poderia falhar em 2021. 2024. Já passamos há
+
+21
+00:01:04,981 --> 00:01:07,600
+muito tempo, 2024, e a empresa ainda não faliu, mas ao momento que eu
+
+22
+00:01:07,601 --> 00:01:10,040
+gravo esse vídeo, ainda não é sustentável. Prevêm que ainda vão gastar mais de
+
+23
+00:01:10,041 --> 00:01:12,600
+100 bilhões de dólares antes de atingir a lucratividade de 2029.
+
+24
+00:01:12,740 --> 00:01:15,080
+Mano, chega de ser loucura. O chat APT, assim como o Gemini e vários
+
+25
+00:01:15,081 --> 00:01:18,800
+concorrentes, é chatbot de LLM. A SIG LLM vem de large language model.
+
+26
+00:01:18,920 --> 00:01:21,560
+É modelo treinado que uma grande quantidade de texto para entender e gerar linguagem
+
+27
+00:01:21,561 --> 00:01:26,220
+humana. O GPT em chat, GPT significa Generative Pre-trained Transformer e está diretamente ligado
+
+28
+00:01:26,221 --> 00:01:28,440
+com o processo de gerar texto, sendo Generative,
+
+29
+00:01:28,580 --> 00:01:30,660
+o gerador, ele gera texto, token por token,
+
+30
+00:01:30,840 --> 00:01:33,080
+Pre-trained, o pré-treinado, antes de virar assistente,
+
+31
+00:01:33,160 --> 00:01:36,300
+ele é treinado com uma quantidade enorme de texto para aprender a padrões gerais
+
+32
+00:01:36,301 --> 00:01:39,020
+da linguagem. Transformer é a arquitetura usada por dentro,
+
+33
+00:01:39,120 --> 00:01:42,020
+famosa por conseguir prestar atenção em partes importantes do texto,
+
+34
+00:01:42,160 --> 00:01:44,780
+ou também conhecido como attention. E agora, sobre como a LLM pensa.
+
+35
+00:01:44,900 --> 00:01:47,480
+O processo de gerar texto costuma seguir essa lógica. Primeiro, a tokenização.
+
+36
+00:01:47,700 --> 00:01:50,500
+O texto é quebrado em tokens. Pensa como pedaços de palavras.
+
+37
+00:01:50,660 --> 00:01:53,160
+Isso existe porque o modelo do O modelo não trabalha diretamente com letras ou
+
+38
+00:01:53,161 --> 00:01:55,280
+palavras como humanos, mas com unidades numéricas.
+
+39
+00:01:55,400 --> 00:01:57,840
+Uma curiosidade é que muitas palavras correspondem a único token,
+
+40
+00:01:58,100 --> 00:02:02,500
+mas pontuação, por exemplo, tem seus próprios tokens e espaços são concatenados a palavras.
+
+41
+00:02:02,720 --> 00:02:04,940
+E por que isso importa? Se você tentar usar uma API que diz que
+
+42
+00:02:04,941 --> 00:02:07,800
+está limitada a 4.000 tokens, não necessariamente são 4.000 em palavras.
+
+43
+00:02:07,900 --> 00:02:10,680
+Pela forma que é dividido, normalmente a quantidade de tokens é sempre maior do
+
+44
+00:02:10,681 --> 00:02:12,820
+que palavras, porque tokens são unidades menores em palavras.
+
+45
+00:02:13,000 --> 00:02:15,460
+2. Embedings. Cada palavra vira vetor de números,
+
+46
+00:02:15,520 --> 00:02:18,920
+ou representação. Esses vetores são como coordenadas que carregam significado aproximado,
+
+47
+00:02:19,000 --> 00:02:23,140
+e ajudam o modelo a perceber similaridades. Esses IDs representam internamente coordenadas de embedimentos.
+
+48
+00:02:23,160 --> 00:02:26,700
+de contexto semântico. O significado de uma palavra para o modelo vem muito do
+
+49
+00:02:26,701 --> 00:02:29,740
+contexto em que ela costuma aparecer. Se duas palavras aparecerem em contextos parecidos,
+
+50
+00:02:29,860 --> 00:02:32,680
+seus embeddings tendem a ficar parecidos. Uma forma de pensar é,
+
+51
+00:02:32,800 --> 00:02:36,360
+a palavra não significa algo isoladamente, ela é definida por quem ela anda.
+
+52
+00:02:36,620 --> 00:02:38,980
+exemplo de proximidade por contexto, imagine que no seu conjunto de línguas,
+
+53
+00:02:39,000 --> 00:02:41,740
+textos apareçam muitas frases como comprei carro novo,
+
+54
+00:02:41,860 --> 00:02:44,840
+o veículo estava estacionado, o carro precisa de manutenção,
+
+55
+00:02:45,040 --> 00:02:49,160
+esse veículo é econômico. Como carro e veículo aparece em situações parecidas,
+
+56
+00:02:49,300 --> 00:02:53,080
+comprar, estacionar, manutenção, econômico, o modelo aprende que elas são parecidas,
+
+57
+00:02:53,200 --> 00:02:56,180
+no espaço vetorial elas ficam próximas. Agora compare com o carro e banana.
+
+58
+00:02:56,380 --> 00:02:59,340
+Os contextos não se misturam, então os invariants ficam distantes.
+
+59
+00:02:59,560 --> 00:03:02,740
+Outro exemplo simples é médico e hospital. Não são sinônimos, mas aparecem juntos com
+
+60
+00:03:02,741 --> 00:03:06,140
+frequência. O médico trabalha no hospital. O hospital contratou o médico.
+
+61
+00:03:06,320 --> 00:03:08,560
+Por isso eles ficam relacionados semanticamente, por associação,
+
+62
+00:03:08,680 --> 00:03:11,760
+mesmo não sendo a mesma coisa. Isso é o coração de do contexto semântico.
+
+63
+00:03:11,900 --> 00:03:15,420
+Embeddings capturam similaridade e relacionamento. E como embeddings aprendem isso?
+
+64
+00:03:15,720 --> 00:03:19,700
+Modelos de linguagem, ou modelos de embeddings, são treinados para tarefas como prever uma
+
+65
+00:03:19,701 --> 00:03:22,900
+palavra que está faltando, prever quais palavras costumam aparecer perto,
+
+66
+00:03:22,980 --> 00:03:26,540
+dentro do mesmo contexto. Para fazer isso bem, eles acabam criando representações internas.
+
+67
+00:03:26,620 --> 00:03:29,860
+Onde? Onde palavras usadas de forma parecida ficam próximas.
+
+68
+00:03:30,100 --> 00:03:32,360
+Relações recorrentes viram direções no espaço.
+
+69
+00:03:32,420 --> 00:03:35,800
+A demonstração clássica, rei menos homem mais mulher é igual a rainha.
+
+70
+00:03:35,860 --> 00:03:39,160
+Esse exemplo é bem famoso na comunidade e debugando a intuição é.
+
+71
+00:03:39,320 --> 00:03:41,920
+Existe uma direção no espaço que captura a diferença de gênero,
+
+72
+00:03:41,960 --> 00:03:45,440
+sendo homem e mulher. Existe uma direção que captura a ideia de realeza,
+
+73
+00:03:45,660 --> 00:03:49,660
+rei, rainha, príncipe e princesa. Quando você faz rei menos homem mais mulher,
+
+74
+00:03:49,900 --> 00:03:53,220
+você está tentando dizer, pegue o conceito de rei, remova o componente masculino e
+
+75
+00:03:53,221 --> 00:03:56,740
+adicione o componente feminino. O vetor resultante tende a cair perto de rainha,
+
+76
+00:03:56,820 --> 00:03:59,540
+porque o Emberyn aprendeu que rei e rainha aparecem no é sem contextos muito
+
+77
+00:03:59,541 --> 00:04:03,320
+parecidos, coroa, trono, monarquia. Mas diferem na dimensão e direção,
+
+78
+00:04:03,420 --> 00:04:06,200
+associado a masculino contra feminino. Pense que rei,
+
+79
+00:04:06,400 --> 00:04:10,520
+na verdade, é a realeza mais o masculino. Rainha é a realeza mais feminino.
+
+80
+00:04:10,740 --> 00:04:12,820
+Se o embedding separa razoavelmente bem esses componentes,
+
+81
+00:04:12,940 --> 00:04:17,220
+a conta faz sentido. Outros exemplos famosos. París menos França mais Itália é igual
+
+82
+00:04:17,221 --> 00:04:20,360
+a Roma Você tem a cidade de París, remove o componente País e adiciona
+
+83
+00:04:20,361 --> 00:04:22,820
+a Itália O modelo entende que París é a capital da França e deve
+
+84
+00:04:22,821 --> 00:04:27,160
+buscar a capital da Itália Assim, sendo Roma Príncipe menos homem mais mulher é
+
+85
+00:04:27,161 --> 00:04:30,100
+igual a princesa Você remove o componente masculino de Príncipe e adiciona o componente
+
+86
+00:04:30,101 --> 00:04:32,920
+feminino ao Príncipe então será princesa. O padrão é o mesmo,
+
+87
+00:04:33,080 --> 00:04:35,960
+relações frequentes viram uma espécie de lugar consciente no espaço.
+
+88
+00:04:36,120 --> 00:04:40,540
+Resumindo em uma frase, embettings representam palavras como vetores e a posição desses vetores
+
+89
+00:04:40,541 --> 00:04:44,760
+é moldada pelo contexto semântico. Palavras que aparecem em contextos parecidos ficam próximas.
+
+90
+00:04:44,761 --> 00:04:46,800
+Relações concorrentes como Gênero, Capital, País.
+
+91
+00:04:46,820 --> 00:04:49,300
+singular, plural, podem virar direções do espaço,
+
+92
+00:04:49,380 --> 00:04:51,720
+permitindo operações como rei menos homem mais mulher igual a rainha.
+
+93
+00:04:51,800 --> 00:04:55,680
+3. Transformer processa o contexto. O próximo passo após converter os tokens e representações
+
+94
+00:04:55,681 --> 00:04:59,320
+numéricas é passar pelo Transformer. O Transformer analisa os tokens do contexto e calcula
+
+95
+00:04:59,321 --> 00:05:01,580
+quais partes são mais importantes para prever o próximo token.
+
+96
+00:05:01,700 --> 00:05:04,860
+É uma arquitetura de rede neuronal. Feita para processar sequências de texto,
+
+97
+00:05:05,000 --> 00:05:08,600
+usando mecanismo chamado Attention Que permite ao modelo decidir quais partes do contexto são
+
+98
+00:05:08,601 --> 00:05:12,260
+mais relevantes para interpretar ou gerar cada toque Ele é o cérebro da LLM
+
+99
+00:05:12,261 --> 00:05:14,580
+Ah, e o Transformer foi salto enorme Antes do Transformer,
+
+100
+00:05:14,660 --> 00:05:16,680
+modelos de sequência tinham dois problemas práticos Primeiro,
+
+101
+00:05:16,700 --> 00:05:19,680
+dificuldade com longas distâncias Lembrar a altura no começo do texto,
+
+102
+00:05:19,780 --> 00:05:22,520
+era muito difícil. E treino pouco paralisável, ele processava token por token,
+
+103
+00:05:22,640 --> 00:05:26,520
+dificultando acelerar o treino em hardware moderna. O Transformer resolveu isso ao analisar todos
+
+104
+00:05:26,521 --> 00:05:30,740
+os tokens de uma só vez, em paralelo. Permitir relações diretas entre tokens distantes
+
+105
+00:05:30,741 --> 00:05:34,360
+via attention. O que entra no Transformer? Você já tem o texto convertido em
+
+106
+00:05:34,361 --> 00:05:37,040
+token Você tem tokens convertidos em vetores,
+
+107
+00:05:37,220 --> 00:05:39,900
+e as views da attention, o modelo normalmente adiciona informação de posição,
+
+108
+00:05:40,060 --> 00:05:42,280
+porque os embellings por si só não dizem a ordem.
+
+109
+00:05:42,460 --> 00:05:45,800
+O Transformer precisa saber que cachorro mordeu o homem é diferente de homem morder
+
+110
+00:05:45,801 --> 00:05:49,220
+o cachorro. Então ele soma ou combina os embellings com algo que represente a
+
+111
+00:05:49,221 --> 00:05:52,200
+posição. O coração do Transformer é é algo chamado de self-attention.
+
+112
+00:05:52,320 --> 00:05:56,020
+Self-attention significa que cada token pode olhar para os outros tokens da mesma frase
+
+113
+00:05:56,021 --> 00:05:58,560
+e decidir o que que importa. Dar pesos diferentes para cada deles.
+
+114
+00:05:58,720 --> 00:06:01,560
+Se liga nessa frase. A Maria contou para a Ana que ela foi promovida.
+
+115
+00:06:01,700 --> 00:06:03,820
+O token ela pode se referir a Maria ou a Ana.
+
+116
+00:06:03,980 --> 00:06:06,460
+O modelo usa attention para dar mais peso aos tokens relevantes.
+
+117
+00:06:06,480 --> 00:06:08,780
+e referir qual a referência é mais provável naquele contexto.
+
+118
+00:06:08,920 --> 00:06:11,680
+exemplo clássico é a frase O gato sentou no tapete porque estava cansado.
+
+119
+00:06:11,740 --> 00:06:14,260
+Quem estava cansado? O gato ou o tapete? O gato,
+
+120
+00:06:14,380 --> 00:06:16,920
+não o tapete. E é isso que esse attention faz. Ele seta peso maior
+
+121
+00:06:16,921 --> 00:06:20,500
+pro gato e menor pro tapete. Mesmo que a palavra tapete esteja mais próxima
+
+122
+00:06:20,501 --> 00:06:22,940
+na frase. O modelo aprendeu a partir de milhares de, vários e milhares de
+
+123
+00:06:22,941 --> 00:06:26,380
+exemplos, que estar cansado é padrão mais aproximado a animais que objetos.
+
+124
+00:06:26,580 --> 00:06:29,280
+Outro tema importante é ter várias atenções em paralelo,
+
+125
+00:06:29,400 --> 00:06:31,920
+ou multihead attention. Em vez de uma única atenção,
+
+126
+00:06:32,080 --> 00:06:35,460
+o Transformer usa várias cabeças, e esse processo de definir pesos e capturar relações
+
+127
+00:06:35,461 --> 00:06:38,760
+são executadas em paralelo. Por que isso ajuda? Porque cada cabeça é pode aprender
+
+128
+00:06:38,761 --> 00:06:42,280
+tipo diferente de relação. Por exemplo, concordância gramatical ou sintaxe.
+
+129
+00:06:42,400 --> 00:06:46,040
+Referência, ela, aponta pra quem? Relação entre tópico e detalhes.
+
+130
+00:06:46,240 --> 00:06:48,540
+Padrões de código, abrir e fechar chaves, chamadas,
+
+131
+00:06:48,680 --> 00:06:50,980
+imports. E no final, ele junta tudo num vetor mais rico. Então,
+
+132
+00:06:51,080 --> 00:06:54,140
+em Bearings, colocam palavras ou tokens no espaço numérico com semanal.
+
+133
+00:06:54,640 --> 00:06:57,980
+Transformer pega esses vetores e criam versões contextualizadas deles,
+
+134
+00:06:58,140 --> 00:07:00,660
+ou seja, o embedding da palavra banco sozinha é ambígua,
+
+135
+00:07:00,700 --> 00:07:04,220
+não significa nada. O Transformer necessariamente precisa resolver com frases,
+
+136
+00:07:04,280 --> 00:07:06,840
+né? Então, sentei no banco, qual que é o contexto? É assento.
+
+137
+00:07:07,000 --> 00:07:09,300
+O banco aprovou o crédito, qual que é o contexto?
+
+138
+00:07:09,720 --> 00:07:11,920
+Instituição. O embedding é o ponto de partida.
+
+139
+00:07:12,020 --> 00:07:14,220
+O transformer é que dá o sentido no contexto. 4.
+
+140
+00:07:14,640 --> 00:07:16,720
+Probabilidades do próximo token. Depois que ele aprendeu o contexto,
+
+141
+00:07:16,820 --> 00:07:19,420
+usei passo para gerar as possíveis respostas para o próximo token.
+
+142
+00:07:19,540 --> 00:07:23,420
+O modelo não decide uma única resposta imediatamente. Ele gera uma lista de probabilidades
+
+143
+00:07:23,421 --> 00:07:26,440
+para milhares de tokens possíveis. Vamos partir do princípio que alguns tokens tokens já
+
+144
+00:07:26,441 --> 00:07:29,820
+foram gerados na resposta e o modelo precisa determinar o próximo token e ele
+
+145
+00:07:29,821 --> 00:07:35,000
+já respondeu o céu é o modelo pode chamar algo assim azul probabilidade 055
+
+146
+00:07:35,001 --> 00:07:39,800
+nublado probabilidade em 018 claro probabilidade em 010
+
+147
+00:07:39,801 --> 00:07:43,620
+bonito probabilidade 007 azul A decisão depende do método de decoding,
+
+148
+00:07:43,720 --> 00:07:46,340
+que geralmente você configura antes de executar prompt. Não se preocupe que eu vou
+
+149
+00:07:46,341 --> 00:07:49,820
+te mostrar nas próximas aulas. Mas os parâmetros usados para gerar prompt são Temperature,
+
+150
+00:07:49,940 --> 00:07:54,520
+TopQ e TopP. A Temperature controla o grau de aleatoriedade na seleção de tokens.
+
+151
+00:07:55,000 --> 00:07:57,860
+Temperaturas mais baixas são adequadas para prompts que exigem uma resposta rápida.
+
+152
+00:07:57,880 --> 00:08:02,020
+mais determinísticas ou menos abertas, enquanto temperaturas mais altas podem levar aos resultados mais
+
+153
+00:08:02,021 --> 00:08:05,340
+diversos ou aleatórios. Uma temperatura baixa também é conhecida como método Greedy,
+
+154
+00:08:05,560 --> 00:08:08,900
+ou em tradução literal seria método ganancioso, ele escolhe sempre o topo mais provável.
+
+155
+00:08:09,000 --> 00:08:11,540
+Definindo A como 0, por exemplo, 0 é determinístico,
+
+156
+00:08:11,640 --> 00:08:14,180
+o que significa que a resposta com maior probabilidade é C. sempre selecionada.
+
+157
+00:08:14,340 --> 00:08:16,380
+Seguindo a mesma ideia, dado o prompt, o céu é,
+
+158
+00:08:16,700 --> 00:08:19,020
+definindo uma temperatura baixa, azul sempre aparece,
+
+159
+00:08:19,100 --> 00:08:22,240
+porque é bastante previsível e aparece com mais frequência em frases sobre o céu.
+
+160
+00:08:22,400 --> 00:08:24,720
+Com a temperatura média, repara que existem mais variações,
+
+161
+00:08:24,860 --> 00:08:27,580
+como o céu é claro ou nublado. Azul nem sempre vai se repetir.
+
+162
+00:08:27,740 --> 00:08:30,000
+Já uma temperatura alta é quando ele pode ser viajar,
+
+163
+00:08:30,120 --> 00:08:32,740
+ser mais variada e aleatória, mas ainda dentro do mesmo contexto.
+
+164
+00:08:32,920 --> 00:08:35,980
+Os outros parâmetros ajudam também no tempo de processamento de uma resposta.
+
+165
+00:08:36,120 --> 00:08:39,280
+O Top Kill, ou Top Resultado, né, seria só como limitar a quantidade de
+
+166
+00:08:39,281 --> 00:08:41,380
+resultados, onde esse K seria a quantidade. Então,
+
+167
+00:08:41,680 --> 00:08:44,200
+se você quer escolher aí os Top 3 mais prováveis, seria azul,
+
+168
+00:08:44,360 --> 00:08:46,720
+nublado e claro. E aí ele evita também o também os tokens mais estranhos.
+
+169
+00:08:46,940 --> 00:08:49,640
+Existe também uma propriedade chamada TopP, que não é tão popular de se ver
+
+170
+00:08:49,641 --> 00:08:52,420
+por aí, mas é bem simples de explicar. Vamos supor que você definiu TopP
+
+171
+00:08:52,421 --> 00:08:55,780
+como 0.9 de confiança. É como se você pegasse toda a lista dos possíveis
+
+172
+00:08:55,781 --> 00:08:58,520
+tokens e você for somando linha a linha até chegar ao número 0.9.
+
+173
+00:08:58,600 --> 00:09:00,800
+Se o modelo estiver confiante, a lista pode ser pequena, mas se ele estiver
+
+174
+00:09:00,801 --> 00:09:02,820
+incerto, a lista pode ser crescer e você tem mais opções.
+
+175
+00:09:03,040 --> 00:09:05,280
+De novo, não se preocupe em decorar essa nomenclatura toda por agora, que na
+
+176
+00:09:05,281 --> 00:09:07,860
+próxima aula eu vou te mostrar isso funcionando na prática e vai ficar muito
+
+177
+00:09:07,861 --> 00:09:10,900
+mais claro. Mas, tudo isso é a chave pra você obter resultados mais satisfatórios
+
+178
+00:09:10,901 --> 00:09:13,820
+quando usando APIs de AI. A fim de curiosidade, as temperaturas para gerar código
+
+179
+00:09:13,821 --> 00:09:16,300
+ou conteúdo técnico é usado de 0.2 a 0.4,
+
+180
+00:09:16,400 --> 00:09:19,400
+que você precisa de precisão, tá ligado? Refas do dia-a-dia 0.7 a 1.0,
+
+181
+00:09:19,520 --> 00:09:21,960
+porque pode balancear a variedade de opções Escrevendo textos,
+
+182
+00:09:22,080 --> 00:09:25,160
+gerar histórias e mais, você quer uma riqueza nas palavras Mais variações de tokens
+
+183
+00:09:25,161 --> 00:09:28,940
+5. Definição do próximo token, ou sampling O último passo é o que chamamos
+
+184
+00:09:28,941 --> 00:09:32,000
+de sampling É obter a lista de possíveis tokens e escolher Pra gerar parágrafo,
+
+185
+00:09:32,020 --> 00:09:34,480
+por exemplo, o modelo vai passar por cráteres cada uma dessas tarefas e,
+
+186
+00:09:34,580 --> 00:09:37,080
+afinal, ele gera apenas token por vez. É como dizer que na primeira etapa
+
+187
+00:09:37,081 --> 00:09:40,440
+do prompt, o céu é, ele roda, define que o próximo token é azul.
+
+188
+00:09:40,720 --> 00:09:42,820
+Depois disso, com a frase completa o céu é azul,
+
+189
+00:09:42,940 --> 00:09:45,700
+ele usa para definir o próximo token. Ou seja, ele pega sempre o texto
+
+190
+00:09:45,701 --> 00:09:47,900
+completo, calcula as probabilidades do próximo token,
+
+191
+00:09:48,160 --> 00:09:50,680
+escolhe token e anexa ao final do contexto. Em seguida,
+
+192
+00:09:50,760 --> 00:09:52,960
+falo desse mesmo ciclo de novo com esse contexto maior. Por isso que o
+
+193
+00:09:52,961 --> 00:09:55,860
+custo e o tempo crescem com a quantidade de tokens. Quanto maior o prompt,
+
+194
+00:09:56,040 --> 00:09:59,320
+mais tokens de entrada, mais trabalho pra começar. Quanto maior a resposta,
+
+195
+00:09:59,560 --> 00:10:01,920
+mais tokens gerados. Mais iterações e mais custo.
+
+196
+00:10:01,980 --> 00:10:04,700
+E quanto maior a janela de contexto, mais memória o sistema precisa ter.
+
+197
+00:10:04,720 --> 00:10:07,420
+manter durante a geração. E isso se conecta direto com alucinações.
+
+198
+00:10:07,600 --> 00:10:10,000
+O modelo não mente no sentido humano. É que não tem intenção,
+
+199
+00:10:10,200 --> 00:10:12,420
+ele não tem objetivos, ele não tem consciência do que é verdade. Ele só
+
+200
+00:10:12,421 --> 00:10:14,960
+faz uma coisa, calcular probabilidades do próximo token,
+
+201
+00:10:15,160 --> 00:10:18,180
+dado o contexto. Então, quando falta informação ou o contexto é ambíguo,
+
+202
+00:10:18,300 --> 00:10:20,540
+ele ainda precisa escolher algum próximo token. E ele vai e escolhe o que
+
+203
+00:10:20,541 --> 00:10:23,480
+parece ser. mais provável de soar correto. Por isso acontecem as alacenações,
+
+204
+00:10:23,620 --> 00:10:26,260
+falta de dados no contexto, se a resposta não tá no prompt ou em
+
+205
+00:10:26,261 --> 00:10:29,220
+sua base de conhecimento, o modelo completa com padrões aprendidos.
+
+206
+00:10:29,580 --> 00:10:31,640
+Ambiguidade, se existem várias interpretações possíveis,
+
+207
+00:10:31,880 --> 00:10:34,700
+ele pode seguir uma sem avisar. Pressão por completude,
+
+208
+00:10:35,020 --> 00:10:38,360
+prompts do tipo responda com certeza e não incentivam afirmações sem base.
+
+209
+00:10:38,480 --> 00:10:42,660
+E a aparência de confiança. Uma sequência pode ser linguisticamente bem informada e convincente,
+
+210
+00:10:42,860 --> 00:10:46,560
+mesmo quando é factualmente errada. É basicamente dizer que ele mentia com muita confiança.
+
+211
+00:10:46,680 --> 00:10:49,200
+Mas é só probabilidade. Em resumo, ele não escolhe a frase mais verdadeira.
+
+212
+00:10:49,380 --> 00:10:52,700
+Ele escolhe a continuação mais provável. E provável não é sinônimo de fato.
+
+213
+00:10:52,720 --> 00:10:55,520
+Por isso, pra reduzir alucinações, a chave é dar contexto,
+
+214
+00:10:55,620 --> 00:10:57,860
+como fontes e exemplos, e permitir que ele diga não sei,
+
+215
+00:10:57,960 --> 00:11:01,160
+quando a informação não estiver disponível. Alguns pontos importantes que acabam confundindo muita gente
+
+216
+00:11:01,161 --> 00:11:04,400
+é que o parâmetro temperature não é criatividade humana.
+
+217
+00:11:04,500 --> 00:11:07,580
+Ela só ajusta o grau de aleatoriedade na escolha do próximo toque.
+
+218
+00:11:07,720 --> 00:11:11,000
+Temperature alta faz o motivo pegar opções menos prováveis com mais frequência.
+
+219
+00:11:11,100 --> 00:11:13,840
+Isso pode parecer criativo, mas é apenas variação estatística,
+
+220
+00:11:13,960 --> 00:11:16,460
+não intenção ou imaginação. E o limite do contexto é computacional.
+
+221
+00:11:16,640 --> 00:11:19,720
+Quanto mais tokens no contexto, mais memória e processamento o modelo precisa.
+
+222
+00:11:19,900 --> 00:11:22,640
+Então, tamanho do contexto é teto de hardware, latência e custo,
+
+223
+00:11:22,840 --> 00:11:25,310
+não uma limitação intelectual. Bom,
+
+224
+00:11:25,610 --> 00:11:28,390
+eu acho que deu pra entender que não existe mágica, existe tecnologia.
+
+225
+00:11:28,630 --> 00:11:31,010
+E da próxima vez que você for fazer uma pergunta pra alguma LLM,
+
+226
+00:11:31,310 --> 00:11:33,470
+pense em cada passo que ela tá fazendo nesse pipeline.
+
+227
+00:11:33,650 --> 00:11:36,250
+E olha, eu sei que é bastante informação. O ideal é que você assista
+
+228
+00:11:36,251 --> 00:11:39,070
+a esse vídeo repetidas vezes pra fixar melhor ainda a cada ponto.
+
+229
+00:11:39,190 --> 00:11:41,560
+Na próxima aula eu vou mostrar esses passos na parte, prática, mostrar cada desses
+
+230
+00:11:41,561 --> 00:11:44,340
+parâmetros funcionando na prática, assim vai clarear muito o seu entendimento.
+
+231
+00:11:44,480 --> 00:11:46,800
+Em resumo, é de sua importância que você entenda esse passo a passo,
+
+232
+00:11:47,020 --> 00:11:50,560
+principalmente a parte de tokenização, porque é ela que vai definir quanto você e
+
+233
+00:11:50,561 --> 00:11:52,980
+a sua empresa vão gastar no fim do mês a integrar a page de
+
+234
+00:11:52,981 --> 00:11:56,420
+inteligência artificial. Como de costume, deixei links de referência que eu usei aqui para
+
+235
+00:11:56,421 --> 00:11:58,920
+produzir esse dessa aula e leitura complementar pra você estender o seu conhecimento.
+
+236
+00:11:59,060 --> 00:12:01,320
+Dá uma checada que eu tenho certeza que vai clarear cada vez mais a
+
+237
+00:12:01,321 --> 00:12:03,780
+sua mente por aí. Espero que essa aula tenha superado as suas expectativas,
+
+238
+00:12:04,060 --> 00:12:05,380
+eu sou Eric Wendel e, ó, te vejo na próxima aula.

@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentacao - Sistema de Recomendacao E-commerce com TensorFlow.js</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2333;
+            --bg-code: #0d1117;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #bc8cff;
+            --accent-cyan: #39d2c0;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        .sidebar h5 {
+            color: var(--text-primary);
+            padding: 0 20px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 6px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: var(--text-primary);
+            background-color: rgba(88, 166, 255, 0.08);
+            border-left-color: var(--accent-blue);
+        }
+
+        .sidebar a.sub {
+            padding-left: 36px;
+            font-size: 0.82rem;
+        }
+
+        .content {
+            margin-left: 280px;
+            max-width: 900px;
+            padding: 40px 50px 80px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--accent-blue);
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--accent-purple);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        a {
+            color: var(--accent-blue);
+        }
+
+        code {
+            background-color: rgba(110, 118, 129, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            color: var(--accent-cyan);
+        }
+
+        pre {
+            background-color: var(--bg-code) !important;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        .card-doc {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .card-doc.tip {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .card-doc.warning {
+            border-left: 3px solid var(--accent-orange);
+        }
+
+        .card-doc.info {
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .card-doc.formula {
+            border-left: 3px solid var(--accent-purple);
+            background-color: rgba(188, 140, 255, 0.05);
+        }
+
+        .card-doc h4 {
+            margin-top: 0;
+        }
+
+        .badge-cat {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin: 2px 4px 2px 0;
+        }
+
+        .badge-blue {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .badge-green {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-orange {
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--accent-orange);
+        }
+
+        .badge-purple {
+            background: rgba(188, 140, 255, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .badge-red {
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--accent-red);
+        }
+
+        .badge-cyan {
+            background: rgba(57, 210, 192, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background-color: rgba(88, 166, 255, 0.04);
+        }
+
+        .tree {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .tree .folder {
+            color: var(--accent-blue);
+        }
+
+        .tree .file {
+            color: var(--text-secondary);
+        }
+
+        .tree .desc {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .flow-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .flow-arrow {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+
+        .nn-layer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 8px 0;
+        }
+
+        .nn-layer .layer-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 20px;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .nn-layer .layer-box .units {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .nn-layer .layer-box .activation {
+            font-size: 0.8rem;
+            color: var(--accent-green);
+        }
+
+        .nn-layer .layer-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .weight-bar {
+            display: flex;
+            align-items: center;
+            margin: 4px 0;
+        }
+
+        .weight-bar .bar {
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+            transition: width 0.5s;
+        }
+
+        .weight-bar .label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            min-width: 100px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <h5>Navegacao</h5>
+        <a href="#intro">Introducao</a>
+        <a href="#oque-e">O Que e Este Projeto?</a>
+        <a href="#arquitetura">Arquitetura (MVC)</a>
+        <a href="#estrutura">Estrutura de Pastas</a>
+        <a href="#passo-a-passo">Passo a Passo</a>
+        <a href="#passo1" class="sub">1. Carregar Dados</a>
+        <a href="#passo2" class="sub">2. Montar Interface</a>
+        <a href="#passo3" class="sub">3. Criar Contexto</a>
+        <a href="#passo4" class="sub">4. Codificar Features</a>
+        <a href="#passo5" class="sub">5. Criar Dados de Treino</a>
+        <a href="#passo6" class="sub">6. Configurar Rede Neural</a>
+        <a href="#passo7" class="sub">7. Treinar o Modelo</a>
+        <a href="#passo8" class="sub">8. Gerar Recomendacoes</a>
+        <a href="#tensor-basico">O Basico do Tensor</a>
+        <a href="#formulas">Formulas e Porques</a>
+        <a href="#formulas-normalizacao" class="sub">Normalizacao</a>
+        <a href="#formulas-onehot" class="sub">One-Hot Encoding</a>
+        <a href="#formulas-pesos" class="sub">Pesos (Weights)</a>
+        <a href="#formulas-relu" class="sub">ReLU</a>
+        <a href="#formulas-sigmoid" class="sub">Sigmoid</a>
+        <a href="#formulas-loss" class="sub">Binary Crossentropy</a>
+        <a href="#formulas-adam" class="sub">Adam Optimizer</a>
+        <a href="#js-metodos">Metodos JavaScript</a>
+        <a href="#tf-metodos">Metodos TensorFlow.js</a>
+        <a href="#fluxo-dados">Fluxo de Dados</a>
+        <a href="#dados">Dados (JSON)</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <!-- =========================================================== -->
+        <h1 id="intro">Sistema de Recomendacao E-commerce</h1>
+        <p class="lead">
+            Documentacao completa do projeto que implementa um sistema de recomendacao de produtos
+            usando <strong>TensorFlow.js</strong> e uma rede neural treinada diretamente no navegador.
+        </p>
+
+        <!-- =========================================================== -->
+        <h2 id="oque-e">O Que e Este Projeto?</h2>
+        <p>
+            Este e um sistema web de e-commerce que <strong>recomenda produtos personalizados</strong> para cada
+            usuario.
+            Diferente de sistemas tradicionais que usam regras fixas ("quem comprou X tambem comprou Y"), este
+            projeto usa <strong>Machine Learning (aprendizado de maquina)</strong> com uma rede neural para
+            aprender padroes de compra e prever quais produtos cada usuario tem mais chance de gostar.
+        </p>
+
+        <div class="card-doc info">
+            <h4>O que o torna especial?</h4>
+            <p>
+                Todo o treinamento da rede neural acontece <strong>diretamente no navegador</strong>, sem
+                necessidade de servidor backend com Python ou GPU. Isso e possivel gracas ao
+                <strong>TensorFlow.js</strong>, que roda operacoes de Machine Learning usando a CPU ou WebGL
+                do computador do usuario.
+            </p>
+        </div>
+
+        <h3>Tecnologias Utilizadas</h3>
+        <table>
+            <tr>
+                <th>Tecnologia</th>
+                <th>Versao</th>
+                <th>Para que serve</th>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-blue">JavaScript</span></td>
+                <td>ES Modules</td>
+                <td>Linguagem principal &mdash; toda logica da aplicacao</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-green">TensorFlow.js</span></td>
+                <td>4.22.0</td>
+                <td>Biblioteca de Machine Learning que roda no navegador</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-purple">tfjs-vis</span></td>
+                <td>1.5.1</td>
+                <td>Visualizacao de graficos de treinamento (acuracia e perda)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-cyan">Bootstrap</span></td>
+                <td>5.3.0</td>
+                <td>Framework CSS para layout e componentes visuais</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-orange">Web Workers</span></td>
+                <td>API nativa</td>
+                <td>Thread em segundo plano para nao travar a tela durante o treino</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-red">BrowserSync</span></td>
+                <td>3.0.4</td>
+                <td>Servidor de desenvolvimento com live-reload</td>
+            </tr>
+        </table>
+
+        <!-- =========================================================== -->
+        <h2 id="arquitetura">Arquitetura do Projeto (MVC)</h2>
+        <p>
+            O projeto segue o padrao <strong>MVC (Model-View-Controller)</strong>, um padrao classico de organizacao
+            de codigo que separa responsabilidades:
+        </p>
+
+        <table>
+            <tr>
+                <th>Camada</th>
+                <th>Pasta</th>
+                <th>Responsabilidade</th>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-blue">Model/Service</span></td>
+                <td><code>src/service/</code></td>
+                <td>Acessa e gerencia os dados (busca produtos, salva usuarios)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-green">View</span></td>
+                <td><code>src/view/</code></td>
+                <td>Manipula o HTML/DOM (renderiza cards, atualiza botoes)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-purple">Controller</span></td>
+                <td><code>src/controller/</code></td>
+                <td>Conecta tudo: recebe eventos, chama services, atualiza views</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-orange">Events</span></td>
+                <td><code>src/events/</code></td>
+                <td>Sistema de comunicacao desacoplada entre componentes</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-red">Worker</span></td>
+                <td><code>src/workers/</code></td>
+                <td>Thread separada onde roda o treinamento de ML</td>
+            </tr>
+        </table>
+
+        <div class="card-doc tip">
+            <h4>Por que usar eventos?</h4>
+            <p>
+                Os componentes nao se conhecem diretamente. Quando o usuario compra algo, o
+                <code>ProductController</code> dispara um evento <code>purchase:added</code>.
+                O <code>UserController</code> escuta esse evento e atualiza a lista de compras.
+                Isso permite adicionar ou remover funcionalidades sem quebrar o resto do sistema.
+            </p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="estrutura">Estrutura de Pastas</h2>
+        <div class="tree">
+            <pre>
+<span class="folder">parte05-ecommerce-recomendations-with-tensorflow/</span>
+ ├── <span class="folder">data/</span>
+ │   ├── <span class="file">products.json</span>          <span class="desc"># 10 produtos (nome, categoria, preco, cor)</span>
+ │   └── <span class="file">users.json</span>             <span class="desc"># 5 usuarios com historico de compras</span>
+ ├── <span class="folder">src/</span>
+ │   ├── <span class="file">index.js</span>               <span class="desc"># Ponto de entrada &mdash; inicializa tudo</span>
+ │   ├── <span class="folder">controller/</span>
+ │   │   ├── <span class="file">UserController.js</span>      <span class="desc"># Selecao de usuario e compras</span>
+ │   │   ├── <span class="file">ProductController.js</span>   <span class="desc"># Exibicao e compra de produtos</span>
+ │   │   ├── <span class="file">ModelTrainingController.js</span> <span class="desc"># Orquestra treino do modelo</span>
+ │   │   ├── <span class="file">TFVisorController.js</span>   <span class="desc"># Dashboard de visualizacao</span>
+ │   │   └── <span class="file">WorkerController.js</span>    <span class="desc"># Ponte main thread &harr; Worker</span>
+ │   ├── <span class="folder">service/</span>
+ │   │   ├── <span class="file">UserService.js</span>         <span class="desc"># CRUD de usuarios (sessionStorage)</span>
+ │   │   └── <span class="file">ProductService.js</span>      <span class="desc"># Busca de produtos (fetch)</span>
+ │   ├── <span class="folder">view/</span>
+ │   │   ├── <span class="file">View.js</span>                <span class="desc"># Classe base (carrega templates)</span>
+ │   │   ├── <span class="file">UserView.js</span>            <span class="desc"># UI do perfil do usuario</span>
+ │   │   ├── <span class="file">ProductView.js</span>         <span class="desc"># UI dos cards de produto</span>
+ │   │   ├── <span class="file">ModelTrainingView.js</span>   <span class="desc"># UI de treinamento e progresso</span>
+ │   │   ├── <span class="file">TFVisorView.js</span>         <span class="desc"># Graficos do tfjs-vis</span>
+ │   │   └── <span class="folder">templates/</span>
+ │   │       ├── <span class="file">product-card.html</span>  <span class="desc"># Template do card de produto</span>
+ │   │       └── <span class="file">past-purchase.html</span> <span class="desc"># Template do historico</span>
+ │   ├── <span class="folder">events/</span>
+ │   │   ├── <span class="file">constants.js</span>           <span class="desc"># Nomes dos eventos</span>
+ │   │   └── <span class="file">events.js</span>              <span class="desc"># Sistema pub/sub com CustomEvent</span>
+ │   └── <span class="folder">workers/</span>
+ │       └── <span class="file">modelTrainingWorker.js</span> <span class="desc"># Rede neural (o coracao do ML)</span>
+ ├── <span class="file">index.html</span>                 <span class="desc"># Pagina principal</span>
+ ├── <span class="file">style.css</span>                  <span class="desc"># Estilos customizados</span>
+ └── <span class="file">package.json</span>               <span class="desc"># Dependencias e scripts</span></pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="passo-a-passo">Passo a Passo: Como o Sistema Funciona</h2>
+
+        <!-- Passo 1 -->
+        <h3 id="passo1">Passo 1 &mdash; Carregar os Dados</h3>
+        <p>
+            Ao abrir a pagina, o <code>index.js</code> inicializa os servicos e carrega os dados de
+            <code>products.json</code> e <code>users.json</code>.
+        </p>
+        <pre><code class="language-javascript">// src/index.js
+const userService = new UserService();
+const productService = new ProductService();
+
+// Carrega 5 usuarios pre-cadastrados do users.json
+const users = await userService.getDefaultUsers();
+
+// Ja dispara o primeiro treinamento automaticamente
+w.triggerTrain(users);</code></pre>
+        <p>
+            Os dados ficam salvos no <code>sessionStorage</code> do navegador, permitindo que compras
+            feitas durante a sessao sejam persistidas sem backend.
+        </p>
+
+        <!-- Passo 2 -->
+        <h3 id="passo2">Passo 2 &mdash; Montar a Interface</h3>
+        <p>
+            Cada Controller inicializa sua View correspondente e registra escutadores de eventos.
+            O usuario ve:
+        </p>
+        <ul>
+            <li><strong>Dropdown de usuarios</strong> &mdash; seleciona um perfil para personalizar recomendacoes</li>
+            <li><strong>Historico de compras</strong> &mdash; mostra o que o usuario ja comprou</li>
+            <li><strong>Botao "Train Model"</strong> &mdash; inicia o treinamento da rede neural</li>
+            <li><strong>Botao "Run Recommendation"</strong> &mdash; gera recomendacoes apos treino</li>
+            <li><strong>Lista de produtos</strong> &mdash; cards com botao "Buy Now"</li>
+        </ul>
+
+        <!-- Passo 3 -->
+        <h3 id="passo3">Passo 3 &mdash; Criar o Contexto (<code>makeContext</code>)</h3>
+        <p>
+            Antes de treinar, precisamos preparar os dados. A funcao <code>makeContext</code> analisa
+            todos os produtos e usuarios e cria um "dicionario" com informacoes de referencia:
+        </p>
+        <pre><code class="language-javascript">function makeContext(products, users) {
+    // Descobre os limites de idade e preco para normalizar
+    const ages = users.map(u => u.age)       // [25, 27, 30, 22, 28]
+    const prices = products.map(p => p.price) // [129.99, 199.99, ...]
+
+    const minAge = Math.min(...ages)   // 22
+    const maxAge = Math.max(...ages)   // 30
+
+    // Descobre todas as categorias e cores unicas
+    const categories = [...new Set(products.map(p => p.category))]
+    // ['eletronicos', 'vestuario', 'calcados', 'acessorios']
+
+    const colors = [...new Set(products.map(p => p.color))]
+    // ['preto', 'prata', 'azul', 'branco', ...]
+
+    // Cria indice: { 'eletronicos': 0, 'vestuario': 1, ... }
+    const categoriesIndex = Object.fromEntries(
+        categories.map((cat, i) => [cat, i])
+    )
+
+    // Calcula a media de idade de quem comprou cada produto
+    // (ajuda a personalizar por faixa etaria)
+    // ...
+}</code></pre>
+
+        <div class="card-doc info">
+            <h4>Por que o contexto e importante?</h4>
+            <p>
+                A rede neural so entende numeros entre 0 e 1. O contexto guarda os valores
+                minimos/maximos (para normalizacao), os indices das categorias (para one-hot encoding)
+                e as medias de idade por produto. Sem isso, nao conseguimos converter dados
+                humanos em dados que a maquina entende.
+            </p>
+        </div>
+
+        <!-- Passo 4 -->
+        <h3 id="passo4">Passo 4 &mdash; Codificar as Features (Vetores Numericos)</h3>
+        <p>
+            Cada produto e cada usuario sao convertidos em um <strong>vetor numerico</strong> (array de numeros).
+            A funcao <code>encodeProduct</code> transforma um produto assim:
+        </p>
+
+        <pre><code class="language-javascript">// Exemplo: "Fones de Ouvido Sem Fio"
+// { category: 'eletronicos', price: 129.99, color: 'preto' }
+
+// ANTES (humano entende):
+"Fones de Ouvido Sem Fio, eletronicos, R$129.99, preto"
+
+// DEPOIS (maquina entende):
+[0.112, 0.06, 0.4, 0, 0, 0, 0.3, 0, 0, 0, 0, 0, 0]
+// |preco| |age| |--categorias--| |------cores------|</code></pre>
+
+        <p>Cada parte do vetor tem um <strong>peso</strong> que define a importancia daquela feature:</p>
+
+        <div style="margin: 20px 0;">
+            <div class="weight-bar">
+                <span class="label">Categoria</span>
+                <div class="bar" style="width: 40%; background: var(--accent-blue);"></div>
+                <span style="color: var(--accent-blue); font-weight: 600;">0.4 (40%)</span>
+            </div>
+            <div class="weight-bar">
+                <span class="label">Cor</span>
+                <div class="bar" style="width: 30%; background: var(--accent-green);"></div>
+                <span style="color: var(--accent-green); font-weight: 600;">0.3 (30%)</span>
+            </div>
+            <div class="weight-bar">
+                <span class="label">Preco</span>
+                <div class="bar" style="width: 20%; background: var(--accent-orange);"></div>
+                <span style="color: var(--accent-orange); font-weight: 600;">0.2 (20%)</span>
+            </div>
+            <div class="weight-bar">
+                <span class="label">Idade</span>
+                <div class="bar" style="width: 10%; background: var(--accent-purple);"></div>
+                <span style="color: var(--accent-purple); font-weight: 600;">0.1 (10%)</span>
+            </div>
+        </div>
+
+        <div class="card-doc tip">
+            <h4>Por que a categoria tem mais peso?</h4>
+            <p>
+                Se um usuario compra muitos <em>eletronicos</em>, a categoria e o sinal mais forte de que
+                ele vai gostar de outros eletronicos. A cor e o segundo sinal mais forte (quem compra tudo preto
+                provavelmente vai gostar de mais coisas pretas). O preco e a idade tem menos impacto isolado.
+            </p>
+        </div>
+
+        <p>Para o <strong>usuario</strong>, a funcao <code>encodeUser</code> faz a <strong>media</strong>
+            de todos os produtos que ele ja comprou:</p>
+        <pre><code class="language-javascript">function encodeUser(user, context) {
+    if (user.purchases.length) {
+        // Codifica cada produto comprado e tira a media
+        return tf.stack(
+            user.purchases.map(
+                product => encodeProduct(product, context)
+            )
+        ).mean(0)  // media ao longo do eixo 0 = "perfil medio"
+    }
+
+    // Usuario novo sem compras: so usa a idade
+    return tf.concat1d([
+        tf.zeros([1]),           // preco ignorado
+        tf.tensor1d([idadeNorm]),// apenas idade
+        tf.zeros([numCategorias]),
+        tf.zeros([numCores]),
+    ])
+}</code></pre>
+
+        <!-- Passo 5 -->
+        <h3 id="passo5">Passo 5 &mdash; Criar os Dados de Treino</h3>
+        <p>
+            A funcao <code>createTrainingData</code> monta os pares
+            <strong>[usuario + produto]</strong> com a resposta certa (<strong>1</strong> = comprou,
+            <strong>0</strong> = nao comprou):
+        </p>
+
+        <pre><code class="language-javascript">function createTrainingData(context) {
+    const inputs = []
+    const labels = []
+
+    // Para cada usuario que tem compras...
+    context.users
+        .filter(u => u.purchases.length)
+        .forEach(user => {
+            const userVector = encodeUser(user, context)
+
+            // Para CADA produto do catalogo...
+            context.products.forEach(product => {
+                const productVector = encodeProduct(product, context)
+
+                // Resposta: 1 se comprou, 0 se nao comprou
+                const label = user.purchases.some(
+                    p => p.name === product.name ? 1 : 0
+                )
+
+                // Junta vetor do usuario + vetor do produto
+                inputs.push([...userVector, ...productVector])
+                labels.push(label)
+            })
+        })
+
+    return {
+        xs: tf.tensor2d(inputs),          // Entradas
+        ys: tf.tensor2d(labels, [N, 1]),  // Respostas esperadas
+    }
+}</code></pre>
+
+        <div class="card-doc warning">
+            <h4>Exemplo concreto</h4>
+            <p>
+                Com 5 usuarios e 10 produtos, temos <strong>50 pares de treino</strong>.
+                Cada par e: <code>[vetorUsuario(N) + vetorProduto(N)]</code> &rarr; <code>0 ou 1</code>.
+                <br>
+                A rede neural aprende: "quando o vetor de entrada se parece com ISSO, a resposta e 1 (comprou)".
+            </p>
+        </div>
+
+        <!-- Passo 6 -->
+        <h3 id="passo6">Passo 6 &mdash; Configurar a Rede Neural</h3>
+        <p>
+            A rede neural e construida com 4 camadas. Pense nela como um <strong>funil</strong>
+            que vai comprimindo informacao ate chegar em uma unica resposta:
+        </p>
+
+        <div style="margin: 24px 0;">
+            <div class="nn-layer">
+                <div class="layer-box">
+                    <div class="units">128 neuronios</div>
+                    <div class="activation">ativacao: ReLU</div>
+                </div>
+                <div class="layer-desc">
+                    <strong>Camada de Entrada</strong> &mdash; Recebe o vetor [usuario + produto].
+                    128 "olhos" procurando padroes iniciais nos dados.
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--accent-blue); margin: 4px 0;">&#x25BC;</div>
+            <div class="nn-layer">
+                <div class="layer-box">
+                    <div class="units">64 neuronios</div>
+                    <div class="activation">ativacao: ReLU</div>
+                </div>
+                <div class="layer-desc">
+                    <strong>Camada Oculta 1</strong> &mdash; Comprime os padroes mais relevantes.
+                    Comeca a descartar ruido.
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--accent-blue); margin: 4px 0;">&#x25BC;</div>
+            <div class="nn-layer">
+                <div class="layer-box">
+                    <div class="units">32 neuronios</div>
+                    <div class="activation">ativacao: ReLU</div>
+                </div>
+                <div class="layer-desc">
+                    <strong>Camada Oculta 2</strong> &mdash; Destila os sinais mais fortes.
+                    Mantem apenas o essencial.
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--accent-blue); margin: 4px 0;">&#x25BC;</div>
+            <div class="nn-layer">
+                <div class="layer-box">
+                    <div class="units">1 neuronio</div>
+                    <div class="activation">ativacao: Sigmoid</div>
+                </div>
+                <div class="layer-desc">
+                    <strong>Camada de Saida</strong> &mdash; Produz um numero entre 0 e 1.
+                    <br>0.9 = "esse usuario provavelmente vai gostar"
+                    <br>0.1 = "esse usuario provavelmente nao vai gostar"
+                </div>
+            </div>
+        </div>
+
+        <pre><code class="language-javascript">const model = tf.sequential()
+
+// Camada 1: entrada com 128 neuronios
+model.add(tf.layers.dense({
+    inputShape: [inputDim],  // tamanho do vetor de entrada
+    units: 128,
+    activation: 'relu'
+}))
+
+// Camada 2: 64 neuronios
+model.add(tf.layers.dense({ units: 64, activation: 'relu' }))
+
+// Camada 3: 32 neuronios
+model.add(tf.layers.dense({ units: 32, activation: 'relu' }))
+
+// Camada 4: saida com 1 neuronio (score de 0 a 1)
+model.add(tf.layers.dense({ units: 1, activation: 'sigmoid' }))
+
+// Compilar: definir como o modelo vai aprender
+model.compile({
+    optimizer: tf.train.adam(0.01),  // velocidade de aprendizado
+    loss: 'binaryCrossentropy',       // funcao de erro para sim/nao
+    metrics: ['accuracy']             // metrica: % de acertos
+})</code></pre>
+
+        <!-- Passo 7 -->
+        <h3 id="passo7">Passo 7 &mdash; Treinar o Modelo</h3>
+        <p>
+            O treinamento roda em um <strong>Web Worker</strong> (thread separada) para nao travar a tela.
+            O modelo ve os dados <strong>100 vezes</strong> (100 epochs), embaralhando a cada vez:
+        </p>
+
+        <pre><code class="language-javascript">await model.fit(trainData.xs, trainData.ys, {
+    epochs: 100,     // quantas vezes ve todos os dados
+    batchSize: 32,   // quantos exemplos por vez
+    shuffle: true,   // embaralha para nao decorar a ordem
+    callbacks: {
+        onEpochEnd: (epoch, logs) => {
+            // Envia progresso para a tela (grafico de acuracia)
+            postMessage({
+                type: 'training:log',
+                epoch: epoch,
+                loss: logs.loss,      // erro do modelo
+                accuracy: logs.acc    // % de acertos
+            });
+        }
+    }
+})</code></pre>
+
+        <div class="card-doc info">
+            <h4>O que e uma epoch?</h4>
+            <p>
+                Uma <strong>epoch</strong> e uma passagem completa por todos os dados de treino.
+                Na primeira epoch, o modelo erra muito. A cada epoch, ele ajusta seus pesos internos
+                para errar menos. Apos 100 epochs, geralmente atinge uma boa acuracia.
+            </p>
+        </div>
+
+        <!-- Passo 8 -->
+        <h3 id="passo8">Passo 8 &mdash; Gerar Recomendacoes</h3>
+        <p>
+            Quando o usuario clica em "Run Recommendation", o sistema:
+        </p>
+
+        <pre><code class="language-javascript">function recommend({ user }) {
+    // 1. Codifica o usuario em vetor numerico
+    const userVector = encodeUser(user, context).dataSync()
+
+    // 2. Para cada produto, cria par [usuario + produto]
+    const inputs = context.productVectors.map(({ vector }) => {
+        return [...userVector, ...vector]
+    })
+
+    // 3. Converte para Tensor e roda a previsao
+    const inputTensor = tf.tensor2d(inputs)
+    const predictions = _model.predict(inputTensor)
+
+    // 4. Extrai os scores (0 a 1) para cada produto
+    const scores = predictions.dataSync()
+
+    // 5. Ordena do maior score para o menor
+    const sortedItems = recommendations
+        .sort((a, b) => b.score - a.score)
+
+    // 6. Envia para a tela
+    postMessage({
+        type: 'recommend',
+        recommendations: sortedItems
+    })
+}</code></pre>
+
+        <div class="flow-diagram">
+            <div class="flow-box">Usuario selecionado</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">encodeUser()</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Pares [user + produto]</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">model.predict()</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Scores 0&ndash;1</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Ordena e exibe</div>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="tensor-basico">O Basico do Tensor</h2>
+        <p>
+            Um <strong>Tensor</strong> e a estrutura de dados fundamental do TensorFlow. Pense nele como
+            um <strong>array com superpoderes matematicos</strong>.
+        </p>
+
+        <h3>Dimensoes de um Tensor</h3>
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Dimensao</th>
+                <th>Exemplo</th>
+                <th>No projeto</th>
+            </tr>
+            <tr>
+                <td><strong>Escalar</strong></td>
+                <td>0D</td>
+                <td><code>5</code></td>
+                <td>Score de recomendacao: <code>0.87</code></td>
+            </tr>
+            <tr>
+                <td><strong>Vetor</strong></td>
+                <td>1D</td>
+                <td><code>[1, 2, 3]</code></td>
+                <td>Vetor de um produto: <code>[0.11, 0.06, 0.4, 0, ...]</code></td>
+            </tr>
+            <tr>
+                <td><strong>Matriz</strong></td>
+                <td>2D</td>
+                <td><code>[[1,2],[3,4]]</code></td>
+                <td>Dados de treino: cada linha e um par [user+produto]</td>
+            </tr>
+        </table>
+
+        <pre><code class="language-javascript">// Escalar (0 dimensoes)
+const escalar = tf.scalar(42)
+
+// Vetor 1D (uma lista de numeros)
+const vetor = tf.tensor1d([0.2, 0.8, 0.0, 0.4])
+
+// Matriz 2D (tabela de numeros)
+const matriz = tf.tensor2d([
+    [0.1, 0.2, 0.3],  // usuario 1 + produto A
+    [0.4, 0.5, 0.6],  // usuario 1 + produto B
+])</code></pre>
+
+        <div class="card-doc tip">
+            <h4>Por que Tensores e nao Arrays normais?</h4>
+            <p>
+                Tensores permitem operacoes matematicas <strong>em massa e otimizadas</strong>.
+                Somar dois arrays de 1 milhao de numeros com <code>for</code> e lento.
+                Somar dois tensores e ultra-rapido porque usa a GPU ou operacoes vetorizadas da CPU.
+                Alem disso, o TensorFlow usa tensores para calcular <strong>gradientes automaticamente</strong>
+                (o "truque" que permite a rede neural aprender).
+            </p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="formulas">Formulas e Porques</h2>
+
+        <!-- Normalizacao -->
+        <h3 id="formulas-normalizacao">Normalizacao (Min-Max)</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+valor_normalizado = (valor - min) / (max - min)</pre>
+            <p><strong>O que faz:</strong> Transforma qualquer numero em um valor entre 0 e 1.</p>
+            <p><strong>Por que:</strong> Sem normalizacao, o preco (39.99 a 199.99) dominaria sobre a idade (22 a 30).
+                A rede neural "pensaria" que preco e muito mais importante so por ter numeros maiores.
+                Normalizar coloca tudo na mesma escala.</p>
+            <p><strong>Exemplo:</strong></p>
+            <pre><code class="language-javascript">// preco = 129.99, min = 39.99, max = 199.99
+normalize(129.99, 39.99, 199.99)
+// = (129.99 - 39.99) / (199.99 - 39.99)
+// = 90.00 / 160.00
+// = 0.5625</code></pre>
+        </div>
+
+        <!-- One-Hot -->
+        <h3 id="formulas-onehot">One-Hot Encoding</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+one_hot(indice, tamanho) = vetor com 1 na posicao do indice, 0 no resto</pre>
+            <p><strong>O que faz:</strong> Transforma categorias em vetores binarios.</p>
+            <p><strong>Por que:</strong> A maquina nao entende "eletronicos" ou "vestuario". Mas entende
+                <code>[1, 0, 0, 0]</code> vs <code>[0, 1, 0, 0]</code>.
+                Cada categoria vira uma posicao no vetor.
+            </p>
+            <p><strong>Exemplo:</strong></p>
+            <pre><code class="language-javascript">// categorias: ['eletronicos', 'vestuario', 'calcados', 'acessorios']
+// indices:      0              1            2           3
+
+"eletronicos" => [1, 0, 0, 0]
+"vestuario"   => [0, 1, 0, 0]
+"calcados"    => [0, 0, 1, 0]
+"acessorios"  => [0, 0, 0, 1]
+
+// No codigo com peso:
+oneHotWeighted(0, 4, 0.4) => [0.4, 0, 0, 0]
+// O peso 0.4 indica que categoria e a feature mais importante</code></pre>
+            <p><strong>Por que nao usar numeros simples (1, 2, 3, 4)?</strong> Porque a rede neural interpretaria
+                que "acessorios" (4) e "maior" que "eletronicos" (1), criando uma relacao falsa.
+                One-hot garante que todas as categorias sao <strong>igualmente diferentes</strong>.</p>
+        </div>
+
+        <!-- Pesos -->
+        <h3 id="formulas-pesos">Pesos (Weights) das Features</h3>
+        <div class="card-doc formula">
+            <h4>Valores definidos</h4>
+            <pre><code class="language-javascript">const WEIGHTS = {
+    category: 0.4,  // Categoria e o sinal mais forte
+    color: 0.3,     // Cor e o segundo mais forte
+    price: 0.2,     // Preco tem importancia moderada
+    age: 0.1,       // Idade tem menor impacto
+};</code></pre>
+            <p><strong>Por que esses valores?</strong> Sao uma decisao de design baseada na intuicao do dominio
+                de e-commerce:</p>
+            <ul>
+                <li>Quem compra eletronicos provavelmente quer mais eletronicos (categoria = 0.4)</li>
+                <li>Quem compra coisas pretas provavelmente gosta de preto (cor = 0.3)</li>
+                <li>Faixa de preco importa, mas menos que gosto (preco = 0.2)</li>
+                <li>Idade influencia pouco quando ja temos historico de compras (idade = 0.1)</li>
+            </ul>
+            <p><strong>Soma:</strong> 0.4 + 0.3 + 0.2 + 0.1 = <strong>1.0</strong> (100% da importancia distribuida)</p>
+        </div>
+
+        <!-- ReLU -->
+        <h3 id="formulas-relu">Funcao de Ativacao: ReLU</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+ReLU(x) = max(0, x)</pre>
+            <p><strong>O que faz:</strong> Se o numero for positivo, mantem. Se for negativo, vira 0.</p>
+            <p><strong>Por que:</strong> Sem funcao de ativacao, uma rede neural seria apenas uma equacao linear
+                (uma reta). ReLU adiciona <strong>nao-linearidade</strong>, permitindo que a rede aprenda
+                padroes complexos como "usuario jovem que gosta de eletronicos pretos baratos".</p>
+            <p><strong>Exemplo:</strong></p>
+            <pre><code class="language-javascript">ReLU(3.5)  = 3.5   // positivo: mantem
+ReLU(-2.0) = 0     // negativo: vira zero
+ReLU(0)    = 0     // zero: mantem</code></pre>
+            <p><strong>Analogia:</strong> Imagine que cada neuronio e um "detector". Se o sinal e positivo
+                ("encontrei algo relevante"), ele repassa. Se e negativo ("nada aqui"), ele silencia.
+                Isso ajuda a rede a focar apenas nos sinais uteis.</p>
+        </div>
+
+        <!-- Sigmoid -->
+        <h3 id="formulas-sigmoid">Funcao de Ativacao: Sigmoid</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+sigmoid(x) = 1 / (1 + e^(-x))</pre>
+            <p><strong>O que faz:</strong> Comprime qualquer numero para o intervalo entre 0 e 1.</p>
+            <p><strong>Por que:</strong> A camada de saida precisa devolver uma <strong>probabilidade</strong>.
+                0.92 significa "92% de chance de recomendar". Sigmoid garante que o resultado
+                nunca ultrapasse 1 ou fique abaixo de 0.</p>
+            <p><strong>Exemplo:</strong></p>
+            <pre><code class="language-javascript">sigmoid(-10) = 0.00005  // muito negativo → quase 0
+sigmoid(0)   = 0.5      // neutro → 50%
+sigmoid(5)   = 0.9933   // muito positivo → quase 1
+sigmoid(10)  = 0.99995  // extremamente positivo → quase 1</code></pre>
+            <p><strong>Usada apenas na ultima camada</strong> porque nas camadas intermediarias a ReLU
+                e mais eficiente (sigmoid pode causar o problema de "gradiente que desaparece").</p>
+        </div>
+
+        <!-- Binary Crossentropy -->
+        <h3 id="formulas-loss">Funcao de Perda: Binary Crossentropy</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+Loss = -[y * log(p) + (1-y) * log(1-p)]</pre>
+            <p>Onde <code>y</code> e a resposta certa (0 ou 1) e <code>p</code> e a previsao do modelo.</p>
+            <p><strong>O que faz:</strong> Mede o quao "errado" o modelo esta. Quanto menor o loss, melhor.</p>
+            <p><strong>Por que Binary Crossentropy?</strong> Porque nosso problema e binario: o usuario
+                comprou (1) ou nao comprou (0). Esta funcao penaliza fortemente previsoes confiantes
+                mas erradas:</p>
+            <pre><code class="language-javascript">// Cenario 1: Modelo diz 0.95, resposta certa e 1 (comprou)
+// Loss = -[1 * log(0.95)] = 0.05  ← baixo (bom!)
+
+// Cenario 2: Modelo diz 0.95, resposta certa e 0 (nao comprou)
+// Loss = -[0 + 1 * log(1-0.95)] = -log(0.05) = 3.0  ← alto (ruim!)
+
+// Cenario 3: Modelo diz 0.5, resposta certa e 1
+// Loss = -[1 * log(0.5)] = 0.69  ← medio (inseguro)</code></pre>
+            <p>Isso forca o modelo a nao apenas acertar, mas a ser <strong>confiante</strong> nos acertos.</p>
+        </div>
+
+        <!-- Adam -->
+        <h3 id="formulas-adam">Otimizador: Adam</h3>
+        <div class="card-doc formula">
+            <h4>Configuracao</h4>
+            <pre><code class="language-javascript">tf.train.adam(0.01)  // learning rate = 0.01</code></pre>
+            <p><strong>O que faz:</strong> Decide <em>como</em> e <em>quanto</em> ajustar os pesos da rede neural
+                a cada etapa de treinamento.</p>
+            <p><strong>Por que Adam?</strong> E o otimizador mais popular porque combina duas tecnicas:</p>
+            <ul>
+                <li><strong>Momentum</strong> &mdash; "lembra" a direcao dos ajustes anteriores (como uma bola
+                    rolando ladeira abaixo que ganha velocidade)</li>
+                <li><strong>Adaptativo</strong> &mdash; ajusta o tamanho do passo automaticamente para cada peso
+                    (pesos que mudam pouco recebem passos maiores, pesos que mudam muito recebem passos menores)</li>
+            </ul>
+            <p><strong>Learning rate 0.01:</strong> E o "tamanho do passo". Um valor muito grande (ex: 1.0) faz o
+                modelo "pular" a resposta certa. Um valor muito pequeno (ex: 0.0001) faz o modelo aprender
+                devagar demais. 0.01 e um bom valor inicial para a maioria dos casos.</p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="js-metodos">Principais Metodos JavaScript Utilizados</h2>
+        <p>
+            Estes sao os metodos nativos do JavaScript mais importantes usados neste projeto,
+            com explicacoes simples:
+        </p>
+
+        <h3><code>Array.map()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Transforma cada item de um array em outra coisa, criando um novo array.</p>
+            <pre><code class="language-javascript">// Pegar so os precos dos produtos
+const precos = products.map(p => p.price)
+// [129.99, 199.99, 89.99, 49.99, ...]
+
+// Usado no projeto para criar vetores de features
+users.map(u => u.age)  // [25, 27, 30, 22, 28]</code></pre>
+        </div>
+
+        <h3><code>Array.filter()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Retorna apenas os itens que passam em uma condicao.</p>
+            <pre><code class="language-javascript">// Pegar so usuarios que tem compras
+context.users.filter(u => u.purchases.length)
+// Remove usuarios sem historico (nao servem para treinar)</code></pre>
+        </div>
+
+        <h3><code>Array.forEach()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa uma acao para cada item do array (sem criar um novo array).</p>
+            <pre><code class="language-javascript">// Para cada usuario, para cada produto, criar par de treino
+context.users.forEach(user => {
+    context.products.forEach(product => {
+        inputs.push([...userVector, ...productVector])
+        labels.push(label)
+    })
+})</code></pre>
+        </div>
+
+        <h3><code>Array.some()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Retorna <code>true</code> se pelo menos UM item do array atende a condicao.
+            </p>
+            <pre><code class="language-javascript">// Verificar se o usuario comprou este produto
+const comprou = user.purchases.some(
+    p => p.name === product.name
+)
+// true se o produto esta no historico, false se nao</code></pre>
+        </div>
+
+        <h3><code>Array.sort()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Ordena os itens do array segundo uma funcao de comparacao.</p>
+            <pre><code class="language-javascript">// Ordenar recomendacoes do maior score para o menor
+recommendations.sort((a, b) => b.score - a.score)
+// Produto com score 0.95 aparece antes de 0.32</code></pre>
+        </div>
+
+        <h3><code>Math.min() / Math.max()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Retorna o menor/maior valor entre os argumentos.</p>
+            <pre><code class="language-javascript">// Encontrar os limites para normalizacao
+const minPrice = Math.min(...prices)  // 39.99
+const maxPrice = Math.max(...prices)  // 199.99
+
+// O spread (...) "espalha" o array como argumentos individuais</code></pre>
+        </div>
+
+        <h3><code>new Set()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria uma colecao de valores unicos (remove duplicatas).</p>
+            <pre><code class="language-javascript">// Descobrir todas as categorias sem repetir
+const categories = [...new Set(products.map(p => p.category))]
+// ['eletronicos', 'vestuario', 'calcados', 'acessorios']
+
+// Sem Set: ['eletronicos', 'eletronicos', 'eletronicos', 'vestuario', ...]</code></pre>
+        </div>
+
+        <h3><code>Object.fromEntries()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Converte uma lista de pares <code>[chave, valor]</code> em um objeto.</p>
+            <pre><code class="language-javascript">// Criar indice de categorias
+Object.fromEntries(
+    categories.map((cat, i) => [cat, i])
+)
+// { 'eletronicos': 0, 'vestuario': 1, 'calcados': 2, 'acessorios': 3 }
+
+// Usado para saber rapidamente: "eletronicos e a posicao 0 no one-hot"</code></pre>
+        </div>
+
+        <h3><code>Spread Operator (...)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> "Espalha" os elementos de um array ou objeto.</p>
+            <pre><code class="language-javascript">// Juntar dois vetores em um so
+inputs.push([...userVector, ...productVector])
+// Se userVector = [0.1, 0.2] e productVector = [0.3, 0.4]
+// Resultado: [0.1, 0.2, 0.3, 0.4]
+
+// Copiar objeto com campos extras
+{ ...product, score: 0.85 }</code></pre>
+        </div>
+
+        <h3><code>Web Worker</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa codigo em uma thread separada, sem travar a interface.</p>
+            <pre><code class="language-javascript">// Criando o Worker (thread principal)
+const mlWorker = new Worker('/src/workers/modelTrainingWorker.js', {
+    type: 'module'
+});
+
+// Enviando dados para o Worker
+mlWorker.postMessage({ action: 'train:model', users: [...] })
+
+// Recebendo resultados do Worker
+mlWorker.onmessage = (e) => {
+    console.log(e.data)  // { type: 'recommend', recommendations: [...] }
+}
+
+// Dentro do Worker: enviando de volta
+self.onmessage = (e) => { /* processa */ }
+postMessage({ type: 'resultado', data: [...] })</code></pre>
+            <p><strong>Por que:</strong> Treinar uma rede neural e pesado computacionalmente.
+                Sem Worker, a tela congela durante o treino. Com Worker, o usuario
+                pode interagir normalmente enquanto o modelo treina em segundo plano.</p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="tf-metodos">Principais Metodos do TensorFlow.js</h2>
+        <p>
+            Estes sao os metodos da biblioteca <code>@tensorflow/tfjs</code> usados neste projeto:
+        </p>
+
+        <h3><code>tf.tensor1d(valores)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um tensor de 1 dimensao (vetor) a partir de um array.</p>
+            <pre><code class="language-javascript">// Criar vetor de preco normalizado
+const price = tf.tensor1d([0.5625 * 0.2])
+// Tensor: [0.1125]
+
+// Usado para representar cada feature numerica do produto</code></pre>
+        </div>
+
+        <h3><code>tf.tensor2d(valores, shape?)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um tensor de 2 dimensoes (matriz). Cada linha e um exemplo de treino.
+            </p>
+            <pre><code class="language-javascript">// Criar matriz de dados de treino
+const xs = tf.tensor2d(inputs)      // [50 exemplos x N features]
+const ys = tf.tensor2d(labels, [50, 1])  // [50 respostas x 1]
+
+// Cada linha de xs e um par [usuario + produto] codificado
+// Cada linha de ys e 0 (nao comprou) ou 1 (comprou)</code></pre>
+        </div>
+
+        <h3><code>tf.oneHot(indice, profundidade)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um vetor onde a posicao do indice e 1 e o resto e 0.</p>
+            <pre><code class="language-javascript">tf.oneHot(0, 4).print()  // [1, 0, 0, 0]  (eletronicos)
+tf.oneHot(2, 4).print()  // [0, 0, 1, 0]  (calcados)
+
+// Com peso aplicado:
+tf.oneHot(0, 4).cast('float32').mul(0.4)
+// [0.4, 0, 0, 0]  (categoria eletronicos com peso 40%)</code></pre>
+        </div>
+
+        <h3><code>tf.concat1d(tensores)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Junta varios tensores 1D em um so vetor.</p>
+            <pre><code class="language-javascript">// Juntando todas as features de um produto
+tf.concat1d([price, age, category, color])
+// [0.11, 0.06, 0.4, 0, 0, 0, 0.3, 0, 0, 0, 0, 0, 0]
+// |preco|age | |--categorias--| |------cores------|</code></pre>
+        </div>
+
+        <h3><code>tf.stack(tensores)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Empilha uma lista de tensores em uma nova dimensao (cria uma matriz).</p>
+            <pre><code class="language-javascript">// Empilhar vetores de todos os produtos comprados
+const vetores = user.purchases.map(p => encodeProduct(p, ctx))
+const empilhados = tf.stack(vetores)
+// Resultado: matriz onde cada LINHA e um produto comprado
+
+// Depois .mean(0) calcula a media de cada coluna
+// = "perfil medio" do usuario</code></pre>
+        </div>
+
+        <h3><code>tensor.mean(eixo)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Calcula a media ao longo de um eixo.</p>
+            <pre><code class="language-javascript">// Eixo 0 = media das linhas (por coluna)
+// Se Ana comprou 2 produtos:
+// Produto 1: [0.4, 0.0, 0.1, 0.3]
+// Produto 2: [0.4, 0.0, 0.2, 0.0]
+// Media:     [0.4, 0.0, 0.15, 0.15]  ← "perfil medio da Ana"</code></pre>
+        </div>
+
+        <h3><code>tensor.reshape(novaForma)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Muda o formato do tensor sem alterar os dados.</p>
+            <pre><code class="language-javascript">// Transformar vetor 1D em matriz com 1 linha
+vetor.reshape([1, N])
+// De: [0.1, 0.2, 0.3, 0.4]      (1D, 4 elementos)
+// Para: [[0.1, 0.2, 0.3, 0.4]]  (2D, 1 linha x 4 colunas)
+
+// Necessario porque o modelo espera entrada 2D</code></pre>
+        </div>
+
+        <h3><code>tensor.dataSync()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Extrai os dados do tensor para um array JavaScript normal.</p>
+            <pre><code class="language-javascript">const scores = predictions.dataSync()
+// De: Tensor [0.95, 0.87, 0.32, ...]
+// Para: Float32Array [0.95, 0.87, 0.32, ...]
+
+// Necessario para usar os valores fora do TensorFlow
+// (ordenar, exibir na tela, etc.)</code></pre>
+        </div>
+
+        <h3><code>tf.zeros(forma)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um tensor preenchido com zeros.</p>
+            <pre><code class="language-javascript">tf.zeros([4])  // [0, 0, 0, 0]
+
+// Usado para usuario sem compras:
+// categorias e cores ficam zeradas (nao sabemos o gosto)
+tf.zeros([numCategorias])  // [0, 0, 0, 0] = nenhuma preferencia</code></pre>
+        </div>
+
+        <h3><code>tensor.cast(tipo)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Converte o tipo dos dados do tensor.</p>
+            <pre><code class="language-javascript">// oneHot retorna inteiros (0, 1), mas precisamos de decimais
+tf.oneHot(0, 4)                  // Tensor int32: [1, 0, 0, 0]
+tf.oneHot(0, 4).cast('float32')  // Tensor float32: [1.0, 0.0, 0.0, 0.0]
+
+// Necessario para multiplicar por pesos (numeros decimais)</code></pre>
+        </div>
+
+        <h3><code>tensor.mul(valor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Multiplica todos os elementos do tensor por um valor.</p>
+            <pre><code class="language-javascript">// Aplicar peso da categoria
+tf.oneHot(0, 4).cast('float32').mul(0.4)
+// [1.0, 0.0, 0.0, 0.0] * 0.4 = [0.4, 0.0, 0.0, 0.0]</code></pre>
+        </div>
+
+        <h3><code>tf.sequential()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um modelo sequencial &mdash; as camadas sao empilhadas uma apos a outra.
+            </p>
+            <pre><code class="language-javascript">const model = tf.sequential()
+// Modelo vazio, pronto para receber camadas
+// "Sequencial" = os dados passam da camada 1 → 2 → 3 → saida</code></pre>
+        </div>
+
+        <h3><code>tf.layers.dense(config)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria uma camada "densa" (totalmente conectada) &mdash; cada neuronio
+                recebe entrada de TODOS os neuronios da camada anterior.</p>
+            <pre><code class="language-javascript">tf.layers.dense({
+    inputShape: [20],     // so na primeira camada: tamanho da entrada
+    units: 128,           // quantos neuronios nesta camada
+    activation: 'relu'    // funcao de ativacao (filtro)
+})
+
+// 128 neuronios = 128 "detectores de padroes"
+// Cada um aprende a reconhecer uma combinacao diferente de features</code></pre>
+        </div>
+
+        <h3><code>model.compile(config)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Configura COMO o modelo vai aprender (antes de iniciar o treino).</p>
+            <pre><code class="language-javascript">model.compile({
+    optimizer: tf.train.adam(0.01),  // COMO ajustar pesos
+    loss: 'binaryCrossentropy',       // COMO medir o erro
+    metrics: ['accuracy']             // O QUE reportar (% acertos)
+})</code></pre>
+        </div>
+
+        <h3><code>model.fit(xs, ys, config)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Treina o modelo! Mostra os dados repetidamente ate ele aprender.</p>
+            <pre><code class="language-javascript">await model.fit(trainData.xs, trainData.ys, {
+    epochs: 100,     // ver todos os dados 100 vezes
+    batchSize: 32,   // processar 32 exemplos por vez
+    shuffle: true,   // embaralhar para nao decorar a ordem
+    callbacks: {     // funcoes chamadas durante o treino
+        onEpochEnd: (epoch, logs) => {
+            // logs.loss = erro atual
+            // logs.acc  = % de acertos
+        }
+    }
+})</code></pre>
+            <p><strong>batchSize 32:</strong> Em vez de ajustar pesos apos cada exemplo individual (lento)
+                ou apos todos os exemplos (impreciso), usa lotes de 32 &mdash; um bom equilibrio.</p>
+        </div>
+
+        <h3><code>model.predict(tensor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Roda os dados pelo modelo treinado e retorna as previsoes.</p>
+            <pre><code class="language-javascript">// Depois de treinado, perguntar: "qual o score de cada produto?"
+const inputTensor = tf.tensor2d(inputs)
+const predictions = model.predict(inputTensor)
+// Retorna: Tensor [0.95, 0.87, 0.32, 0.11, ...]
+// Cada numero e a probabilidade de recomendacao</code></pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="fluxo-dados">Fluxo Completo dos Dados</h2>
+        <p>Resumo visual de como os dados caminham pelo sistema:</p>
+
+        <div class="card-doc">
+            <pre style="border: none; background: transparent; font-size: 0.85rem; line-height: 1.8;">
+ ┌─────────────────────────────────────────────────────────────────────┐
+ │                        CARREGAMENTO INICIAL                         │
+ │  users.json ──→ UserService ──→ sessionStorage                      │
+ │  products.json ──→ ProductService ──→ memoria                       │
+ └────────────────────────┬────────────────────────────────────────────┘
+                          │
+ ┌────────────────────────▼────────────────────────────────────────────┐
+ │                     PREPARACAO DOS DADOS                             │
+ │  makeContext()                                                       │
+ │  ├── calcula min/max de precos e idades                             │
+ │  ├── descobre categorias e cores unicas                             │
+ │  ├── cria indices para one-hot encoding                             │
+ │  └── calcula media de idade por produto                             │
+ └────────────────────────┬────────────────────────────────────────────┘
+                          │
+ ┌────────────────────────▼────────────────────────────────────────────┐
+ │                     CODIFICACAO (ENCODING)                           │
+ │                                                                      │
+ │  encodeProduct():                                                    │
+ │  "Fones de Ouvido" ──→ [0.11, 0.06, 0.4, 0, 0, 0, 0.3, 0, ...]   │
+ │                                                                      │
+ │  encodeUser():                                                       │
+ │  "Ana Lima" ──→ media dos vetores dos produtos que ela comprou      │
+ └────────────────────────┬────────────────────────────────────────────┘
+                          │
+ ┌────────────────────────▼────────────────────────────────────────────┐
+ │                   DADOS DE TREINAMENTO                               │
+ │  createTrainingData():                                               │
+ │  Para cada usuario × cada produto:                                   │
+ │    entrada: [vetorUsuario + vetorProduto]                           │
+ │    resposta: 1 (comprou) ou 0 (nao comprou)                        │
+ │  Resultado: 50 pares de treino (5 usuarios × 10 produtos)          │
+ └────────────────────────┬────────────────────────────────────────────┘
+                          │
+ ┌────────────────────────▼────────────────────────────────────────────┐
+ │                   REDE NEURAL (Web Worker)                           │
+ │  128 ──→ 64 ──→ 32 ──→ 1 (sigmoid)                                │
+ │  100 epochs, Adam optimizer, binaryCrossentropy                     │
+ │  Aprende: "que combinacoes de [usuario+produto] resultam em 1"     │
+ └────────────────────────┬────────────────────────────────────────────┘
+                          │
+ ┌────────────────────────▼────────────────────────────────────────────┐
+ │                   RECOMENDACAO                                       │
+ │  recommend():                                                        │
+ │  1. Codifica usuario selecionado                                    │
+ │  2. Cria pares com TODOS os produtos                                │
+ │  3. model.predict() ──→ score 0-1 para cada produto                │
+ │  4. Ordena por score decrescente                                    │
+ │  5. Exibe na tela os mais recomendados primeiro                     │
+ └─────────────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="dados">Dados do Sistema</h2>
+
+        <h3>Produtos (products.json)</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preco</th>
+                <th>Cor</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Fones de Ouvido Sem Fio</td>
+                <td><span class="badge-cat badge-blue">eletronicos</span></td>
+                <td>R$ 129,99</td>
+                <td>preto</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Relogio Inteligente</td>
+                <td><span class="badge-cat badge-blue">eletronicos</span></td>
+                <td>R$ 199,99</td>
+                <td>prata</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Caixa de Som Bluetooth</td>
+                <td><span class="badge-cat badge-blue">eletronicos</span></td>
+                <td>R$ 89,99</td>
+                <td>azul</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Camiseta Estampada</td>
+                <td><span class="badge-cat badge-green">vestuario</span></td>
+                <td>R$ 49,99</td>
+                <td>branco</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Calca Jeans Slim</td>
+                <td><span class="badge-cat badge-green">vestuario</span></td>
+                <td>R$ 99,99</td>
+                <td>azul</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Tenis Esportivo</td>
+                <td><span class="badge-cat badge-orange">calcados</span></td>
+                <td>R$ 149,99</td>
+                <td>vermelho</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Sandalia Casual</td>
+                <td><span class="badge-cat badge-orange">calcados</span></td>
+                <td>R$ 69,99</td>
+                <td>bege</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Bone Estiloso</td>
+                <td><span class="badge-cat badge-purple">acessorios</span></td>
+                <td>R$ 39,99</td>
+                <td>preto</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Mochila Executiva</td>
+                <td><span class="badge-cat badge-purple">acessorios</span></td>
+                <td>R$ 159,99</td>
+                <td>cinza</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Oculos de Sol</td>
+                <td><span class="badge-cat badge-purple">acessorios</span></td>
+                <td>R$ 89,99</td>
+                <td>marrom</td>
+            </tr>
+        </table>
+
+        <h3>Usuarios (users.json)</h3>
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Compras</th>
+                <th>Perfil</th>
+            </tr>
+            <tr>
+                <td>Ana Lima</td>
+                <td>25</td>
+                <td>Fones de Ouvido, Relogio Inteligente</td>
+                <td><span class="badge-cat badge-blue">Fa de eletronicos</span></td>
+            </tr>
+            <tr>
+                <td>Bruno Ferreira</td>
+                <td>27</td>
+                <td>Fones de Ouvido, Caixa de Som</td>
+                <td><span class="badge-cat badge-blue">Audio enthusiast</span></td>
+            </tr>
+            <tr>
+                <td>Camila Souza</td>
+                <td>30</td>
+                <td>Camiseta, Calca Jeans</td>
+                <td><span class="badge-cat badge-green">Focada em moda</span></td>
+            </tr>
+            <tr>
+                <td>Diego Almeida</td>
+                <td>22</td>
+                <td>Relogio, Caixa de Som, Tenis</td>
+                <td><span class="badge-cat badge-cyan">Multi-categoria</span></td>
+            </tr>
+            <tr>
+                <td>Eduarda Nunes</td>
+                <td>28</td>
+                <td>Fones, Tenis, Calca Jeans</td>
+                <td><span class="badge-cat badge-cyan">Preferencias variadas</span></td>
+            </tr>
+        </table>
+
+        <br><br>
+        <hr style="border-color: var(--border-color);">
+        <p style="text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+            Documentacao gerada para o projeto <strong>E-commerce Recommendations com TensorFlow.js</strong>
+            &mdash; Modulo 01: Fundamentos de IA e LLMs para Programadores
+        </p>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

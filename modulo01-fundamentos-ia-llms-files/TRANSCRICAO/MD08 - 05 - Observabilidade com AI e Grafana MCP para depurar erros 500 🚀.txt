@@ -1,0 +1,959 @@
+1
+00:00:02,030 --> 00:00:04,090
+E legal essas ferramentas serem gratuitas,
+
+2
+00:00:04,130 --> 00:00:06,270
+né mano? Eu tô pirando. Bom, por hoje é tudo isso.
+
+3
+00:00:06,510 --> 00:00:08,770
+Eu sou o Eric Wengel, espero que essa aula tenha superado suas expectativas,
+
+4
+00:00:08,930 --> 00:00:12,150
+e te vejo na próxima aula. Quando falamos em observabilidade,
+
+5
+00:00:12,270 --> 00:00:14,660
+muita gente ainda pensa em ter log, e rezar. Só que em app de
+
+6
+00:00:14,661 --> 00:00:17,100
+verdade, com tráfego, concorrência e banco de dados,
+
+7
+00:00:17,220 --> 00:00:20,040
+isso vira uma loteria. O bug aparece, some, aparece de novo e você fica
+
+8
+00:00:20,041 --> 00:00:23,060
+caçando no escuro. Nessa aula você vai fazer diferente. Vai usar telemetria como fonte
+
+9
+00:00:23,061 --> 00:00:25,880
+de dados e colocar AI pra trabalhar como detetive, cruzando sinais de traces,
+
+10
+00:00:26,060 --> 00:00:29,360
+logs e métricas pra chegar numa conclusão sólida. Eu já deixei projeto pronto pra
+
+11
+00:00:29,361 --> 00:00:31,900
+você. produzir os dados de telemetria. Ele tá aqui na descrição e eu já
+
+12
+00:00:31,901 --> 00:00:34,200
+vou usá-lo como se fosse uma aplicação em produção em tempo real.
+
+13
+00:00:34,320 --> 00:00:36,820
+Eu usei dashboard pra monitorar os status HTTP de endpoints e ele vai ser
+
+14
+00:00:36,821 --> 00:00:39,800
+o nosso ponto-chave de investigação pra mandar nosso LLM fazer toda a investigação.
+
+15
+00:00:39,880 --> 00:00:42,520
+Esse projeto já tá instrumentado com o OpenTelemetry, que é o padrão mais usado
+
+16
+00:00:42,521 --> 00:00:45,100
+hoje pra coletar telemetria de forma consistente. Se eu tô falando grego,
+
+17
+00:00:45,160 --> 00:00:48,300
+telemetria de e observabilidade, tem a ver com relacionar todos os diferentes estados da
+
+18
+00:00:48,301 --> 00:00:51,100
+aplicação. exemplo, mostrar dash em qual que é o tempo médio de endpoint de
+
+19
+00:00:51,101 --> 00:00:53,980
+API é uma métrica. Entender que endpoint foi chamado e saber toda a cadeia
+
+20
+00:00:53,981 --> 00:00:56,780
+de chamadas com quais funções do código foi executada, quais queries de banco de
+
+21
+00:00:56,781 --> 00:00:59,000
+dados foram chamadas, quais serviços foram disparados,
+
+22
+00:00:59,120 --> 00:01:01,220
+esse rastro se chama o termo tracing. E,
+
+23
+00:01:01,280 --> 00:01:03,340
+por fim, temos os logs, que é o que se auto explica. São textos
+
+24
+00:01:03,341 --> 00:01:05,340
+que você vai imprimindo no seu código pra saber que esse dado passou por
+
+25
+00:01:05,341 --> 00:01:08,060
+uma região do seu sistema. Então, essa aplicação vai enviar métricas, traces e logs
+
+26
+00:01:08,061 --> 00:01:11,320
+pra OpenTelemetry Collector e ele vai enviar pra outros serviços open source de monitoramento,
+
+27
+00:01:11,420 --> 00:01:14,000
+como ProMedius, pra métricas e alertas, Grafana Tempo pra traces,
+
+28
+00:01:14,280 --> 00:01:17,040
+Grafana Lock pra logs. E tudo isso fica centralizado e visualizado.
+
+29
+00:01:17,060 --> 00:01:19,180
+canalizável no Grafana. Dashboards, explorador de logs,
+
+30
+00:01:19,340 --> 00:01:22,940
+consulta de traces e correlação entre sinais. Sim, é algo relativamente complexo e algo
+
+31
+00:01:22,941 --> 00:01:25,260
+que abstrai de grande projeto que eu tô envolvido no momento. Mas não se
+
+32
+00:01:25,261 --> 00:01:28,320
+preocupe, é pensar que toda atividade que tá rolando na aplicação está sendo enviada
+
+33
+00:01:28,321 --> 00:01:31,820
+nessas ferramentas e a AI vai usá-las a partir de servidor MCP pra relacionar
+
+34
+00:01:31,821 --> 00:01:34,460
+cada uma dessas métricas e devolver. ver a investigação. Bora ver na prática a
+
+35
+00:01:34,461 --> 00:01:36,500
+parada funcionar. Então chega de falar e bora pra dentro.
+
+36
+00:01:36,660 --> 00:01:38,860
+Então aqui na descrição já tem exemplo dessa aula, mas eu vou te mostrar
+
+37
+00:01:38,861 --> 00:01:41,740
+ela funcionando. Já tem regime bem bacana aqui, mas basicamente a gente tem toda
+
+38
+00:01:41,741 --> 00:01:44,520
+a infraestrutura, né, são vários serviços de monitoramento que a gente vai precisar usar
+
+39
+00:01:44,521 --> 00:01:47,680
+e claro tem a aplicação que vai gerar aí as informações pra gente,
+
+40
+00:01:47,740 --> 00:01:49,980
+vai gerar o erro também pra gente poder ver. visualizar depois. Então,
+
+41
+00:01:50,300 --> 00:01:52,740
+primeiro, a gente vai precisar ir nesse exemplo grafana. Tem que ter o Docker
+
+42
+00:01:52,741 --> 00:01:55,440
+rodando na sua máquina também. Eu vou entrar agora no infra.
+
+43
+00:01:55,680 --> 00:01:57,840
+Vai ser o Aluminus, né? Vai ser infra.
+
+44
+00:01:58,000 --> 00:02:01,340
+A gente tem o nosso Docker Compose. Menos F. Aí vai ser o infra.
+
+45
+00:02:01,580 --> 00:02:04,120
+Acho que dá pra passar o menos-leite pra gente esperar todo mundo subir.
+
+46
+00:02:04,380 --> 00:02:06,460
+Então, nesse momento, a Então ele vai baixar cada uma das imagens, dos serviços
+
+47
+00:02:06,461 --> 00:02:08,460
+que a gente precisa, então tem aí o Grafana, tem o Tempo, tem o
+
+48
+00:02:08,461 --> 00:02:10,800
+Prometheus, tem o sistema de alertas, inclusive se você quiser você pode até copiar
+
+49
+00:02:10,801 --> 00:02:12,840
+esse projeto aí, pra poder usar na sua empresa né cara,
+
+50
+00:02:12,960 --> 00:02:15,480
+eu ia fazer treinamento sobre isso também, mas acabei não seguindo,
+
+51
+00:02:15,540 --> 00:02:18,340
+mas eu tenho uma demo completa já, com cada dos itens sendo monitorados,
+
+52
+00:02:18,460 --> 00:02:20,760
+vamos esperar agora ele baixar tudo né, beleza, aqui se a gente for dentro
+
+53
+00:02:20,761 --> 00:02:24,920
+de infra, você vai reparar que eu já deixei o grafana mcp aqui também
+
+54
+00:02:24,921 --> 00:02:28,760
+então olha que bacana, aqui tem o mcp do grafana que basicamente ele vai
+
+55
+00:02:28,761 --> 00:02:31,500
+executar dentro do nosso vscode, daqui a pouco a gente vai colocar a configuração
+
+56
+00:02:31,501 --> 00:02:34,120
+desse mcp também e a gente vai basicamente no local roxo 8000 pra gente
+
+57
+00:02:34,121 --> 00:02:36,700
+poder visualizar os dados desse grafana. Beleza, como que a gente sabe se está
+
+58
+00:02:36,701 --> 00:02:39,680
+funcionando. Vai lá no localhost 3000 e aí a gente tem que ver este
+
+59
+00:02:39,681 --> 00:02:43,000
+grafano. Então se a gente entrar em dashboards, tem aqui o monitoramento painel completo,
+
+60
+00:02:43,120 --> 00:02:46,120
+mas não tem nada ainda de dados. Tem métricas já do próprio blackbox e
+
+61
+00:02:46,121 --> 00:02:48,880
+algumas ferramentas de monitoramento que a gente colocou, mas repara que o resto não
+
+62
+00:02:48,881 --> 00:02:51,280
+vai ter nada porque a gente não está com a aplicação rodando. Beleza?
+
+63
+00:02:51,360 --> 00:02:53,540
+Mas é isso que a gente precisa. Então volto ao uma pasta.
+
+64
+00:02:53,820 --> 00:02:56,720
+Vamos entrar agora nesse Aluminos. Então aqui eu tenho toda a minha estrutura.
+
+65
+00:02:56,780 --> 00:02:58,900
+Dá npm ci para ele restaurar as dependências,
+
+66
+00:02:59,120 --> 00:03:02,120
+certo? E se a gente olhar o package.json dele, ele já tem lá como
+
+67
+00:03:02,121 --> 00:03:05,280
+rodar esse projeto. Então é só rodar o npm start. Então npm start.
+
+68
+00:03:05,700 --> 00:03:08,520
+Então nesse momento ele vai começar a girar as métricas e vai salvar a
+
+69
+00:03:08,521 --> 00:03:12,000
+igreja. dentro do banco de dados, vai mandar as informações de métricas e etc.
+
+70
+00:03:12,100 --> 00:03:14,560
+Então repara que já tem uns erros acontecendo aqui e são uns erros propositais,
+
+71
+00:03:14,680 --> 00:03:16,420
+mas eu não vou olhar o log, eu vou fingir que eu nem sei,
+
+72
+00:03:16,580 --> 00:03:18,900
+que eu nem sei que aconteceu esse problema. Vamos partir da investigação,
+
+73
+00:03:19,000 --> 00:03:21,460
+quando a gente está em produção a gente vai, teoricamente, olhar painel e ver
+
+74
+00:03:21,461 --> 00:03:23,880
+que o erro aconteceu. Então eu vou dar aqui os 5 minutos, vou fazer
+
+75
+00:03:23,881 --> 00:03:26,780
+refresh aqui. aqui. Às vezes demora pouquinho para ele começar a enviar os dados.
+
+76
+00:03:27,000 --> 00:03:29,400
+Ó, começou a enviar, então a primeira coisa que eu vejo aqui na minha
+
+77
+00:03:29,401 --> 00:03:33,480
+investigação, quase que 100% dos requests para essa rota deram erro 500,
+
+78
+00:03:33,560 --> 00:03:36,800
+tá vendo? Então, significa que tem algum problema aí que eu não sei o
+
+79
+00:03:36,801 --> 00:03:38,840
+que pode ser. Se eu entrar nos logs manualmente,
+
+80
+00:03:38,920 --> 00:03:41,140
+pô, isso é coisa do passado, né? Mas vamos supor que você fizesse isso,
+
+81
+00:03:41,200 --> 00:03:42,960
+você queria entender os logs, pô, você já pode ver aqui que deu erro,
+
+82
+00:03:43,080 --> 00:03:45,260
+você poderia entrar Se eu quisesse ver os traces, ó, entender,
+
+83
+00:03:45,580 --> 00:03:47,900
+ó, o vermelho aqui já mostra pra mim que alguma coisa está errada,
+
+84
+00:03:47,940 --> 00:03:50,060
+eu posso clicar nele e ver aqui o que está acontecendo Mas eu não
+
+85
+00:03:50,061 --> 00:03:51,780
+quero fazer isso, eu não quero ter que fazer isso na mão, eu não
+
+86
+00:03:51,781 --> 00:03:54,020
+quero tentar entender métricas, eu não quero tentar entender logs Eu quero usar a
+
+87
+00:03:54,021 --> 00:03:57,060
+AI pra ela se virar e me retornar relatório A única informação que a
+
+88
+00:03:57,061 --> 00:03:59,920
+gente sabe, que a gente tem certeza, é que tá retornando o EO-500 nesse
+
+89
+00:03:59,921 --> 00:04:02,660
+endpoint. Bom, se a gente olhar a indox aqui, você vai ver que existem
+
+90
+00:04:02,661 --> 00:04:06,100
+vários prompts que eu coloquei pra você fazer requests individuais pro Grafana MCP.
+
+91
+00:04:06,280 --> 00:04:08,580
+Então tem esse prompt pra ele e pro Prometheus pra entender os status HTTP,
+
+92
+00:04:08,860 --> 00:04:11,500
+como que tão sendo feitos esses requests e etc. Então tem vários exemplos aqui,
+
+93
+00:04:11,740 --> 00:04:13,840
+mas o mais interessante é interessante é este prompt que eu tenho aqui.
+
+94
+00:04:13,960 --> 00:04:16,360
+Então, nesse prompt, eu coloquei toda uma investigação, né, que ele vai fazer,
+
+95
+00:04:16,600 --> 00:04:18,660
+que é basicamente partindo do princípio que a gente só viu os erros 500
+
+96
+00:04:18,661 --> 00:04:21,480
+naquela rota específica. Então, qual que é a ideia? Eu estou vendo erros 500
+
+97
+00:04:21,481 --> 00:04:24,440
+nesta rota específica, por favor, investigue e crie relatório pra mim.
+
+98
+00:04:24,640 --> 00:04:27,180
+Então, ele vai lá no Prometheus pra obter as métricas, ele vai no log
+
+99
+00:04:27,181 --> 00:04:29,900
+pra, no log para ver os logs, ele vai ver o tempo para ver
+
+100
+00:04:29,901 --> 00:04:32,920
+os traces e ele vai identificar pra mim qual que é o problema principal
+
+101
+00:04:32,921 --> 00:04:35,100
+de tudo isso e, claro, gerar documento pra gente.
+
+102
+00:04:35,280 --> 00:04:37,980
+Bom, pra gente fazer com que seja mais difícil pra ele, porque aqui ele
+
+103
+00:04:37,981 --> 00:04:41,020
+tem código fonte, né, então ele poderia tentar relacionar, entrar no código fonte antes
+
+104
+00:04:41,021 --> 00:04:43,800
+de bater no mcp, então eu quero fazer diferente, eu quero que necessariamente ele
+
+105
+00:04:43,801 --> 00:04:45,960
+tenha E faça tudo isso sem ter acesso ao repositório. Bom, uma coisa que
+
+106
+00:04:45,961 --> 00:04:48,660
+a gente precisa fazer é configurar o nosso MCP do Grafana.
+
+107
+00:04:48,900 --> 00:04:51,420
+Se a gente vir no Readme aqui ó, eu coloquei a configuração dele em
+
+108
+00:04:51,421 --> 00:04:53,540
+algum lugar aqui embaixo, quer ver? Aqui ó.
+
+109
+00:04:53,800 --> 00:04:56,400
+Então a gente vai copiar esse cara, porque ele vai usar a partir do
+
+110
+00:04:56,401 --> 00:04:59,060
+nosso Docker Compose, né? Então se eu clicar aqui na ferramentinha de novo,
+
+111
+00:04:59,440 --> 00:05:01,640
+posso clicar na instalação. engrenagem e eu posso ver que eu já até coloquei
+
+112
+00:05:01,641 --> 00:05:03,280
+o meu aqui ó, não sei se tá igual hein, deixa eu ver se
+
+113
+00:05:03,281 --> 00:05:05,460
+tá igual se não eu altero, se não eu altero no readme lá,
+
+114
+00:05:05,660 --> 00:05:07,880
+é ó, ele tá diferente, vou colocar aqui ó pra gente saber que é
+
+115
+00:05:07,881 --> 00:05:11,180
+assim que funciona no VSCode né, então no VSCode é o type sse e
+
+116
+00:05:11,181 --> 00:05:13,340
+a gente passa esta url, beleza,
+
+117
+00:05:13,540 --> 00:05:16,300
+então eu vou lá no VSCode de novo, aaaah abriu ele,
+
+118
+00:05:16,820 --> 00:05:19,260
+e vou colar aqui, certo? Agora vou dar start, dei start,
+
+119
+00:05:19,380 --> 00:05:22,540
+a gente pode dar more, show output, verificar que ele está funcionando,
+
+120
+00:05:22,780 --> 00:05:25,340
+perfeito? Então é isso, ele está funcionando, eu vou fazer o seguinte agora,
+
+121
+00:05:25,460 --> 00:05:28,620
+eu vou copiar aquele prompt que eu tenho lá dentro do nosso objeto prompt,
+
+122
+00:05:28,860 --> 00:05:31,400
+vou pegar todo esse texto aqui, e eu vou abrir num módulo,
+
+123
+00:05:31,420 --> 00:05:34,040
+num módulo novo contexto do VSCode, certo? Eu vou colocar,
+
+124
+00:05:34,140 --> 00:05:37,420
+sei lá, vou colocar uma pasta X aqui, que não tem nenhuma informação sobre
+
+125
+00:05:37,421 --> 00:05:39,660
+isso, né? Deixa eu ver se tem alguma coisa, Não, aqui vai ter também.
+
+126
+00:05:39,840 --> 00:05:42,880
+Vou fazer o seguinte, ó, eu vou abrir uma nova aba aqui do nosso
+
+127
+00:05:42,881 --> 00:05:45,380
+projeto, vou abrir uma nova aqui, vou criar uma pastinha,
+
+128
+00:05:45,420 --> 00:05:48,260
+sei lá, chamada Ent, e vou entrar dentro desse dessa ente,
+
+129
+00:05:48,360 --> 00:05:50,520
+vou falar pra ele acessar no vscode essa ente, e eu vou falar o
+
+130
+00:05:50,521 --> 00:05:52,540
+seguinte né, como ele não tem acesso ao repositório que ele tá dentro, eu
+
+131
+00:05:52,541 --> 00:05:54,960
+não quero que ele tente olhar pra fora, então ele vai ir no escuro
+
+132
+00:05:54,961 --> 00:05:57,840
+né, ele vai tentar gerar esses relatórios somente batendo no mcp do grafana.
+
+133
+00:05:58,080 --> 00:06:00,300
+Como a gente sabe se o mcp do grafana funcionou, a gente pode vir
+
+134
+00:06:00,301 --> 00:06:03,220
+aqui e checar ele. Então ele já falou pra gente que a gente tem
+
+135
+00:06:03,221 --> 00:06:05,580
+ferramenta para ferramentas demais conectadas, então eu vou desabilitar,
+
+136
+00:06:05,660 --> 00:06:07,960
+por exemplo, pode desabilitar o Contributions do Eric aqui,
+
+137
+00:06:08,120 --> 00:06:10,260
+só para ele parar de reclamar que tem ferramentas demais criadas,
+
+138
+00:06:10,320 --> 00:06:13,520
+mas olha o tanto de coisa que tem na do Grafana, é loucura.
+
+139
+00:06:13,740 --> 00:06:16,420
+Beleza, então habilitei o do Grafana, ele já está rodando aqui,
+
+140
+00:06:16,980 --> 00:06:19,160
+vou dar ok e vou colar aquele prompt.
+
+141
+00:06:19,720 --> 00:06:21,780
+Então, colei o prompt, eu quero que ele faça o que? Eu quero que
+
+142
+00:06:21,781 --> 00:06:24,420
+ele gere o relatório nessa minha pasta vazia. Ele não vai ter acesso ao
+
+143
+00:06:24,421 --> 00:06:26,020
+código fonte, mas ele vai ter que entender qual que é o problema do
+
+144
+00:06:26,021 --> 00:06:28,460
+porquê está dando os erros 500. Então, dei Enter, e a gente vai ver
+
+145
+00:06:28,461 --> 00:06:31,180
+ele trabalhando. Repara, eu não falei quais são as colunas que a gente guardou
+
+146
+00:06:31,181 --> 00:06:33,520
+de métricas, eu não falei qual é o nome da database, eu só falei,
+
+147
+00:06:33,580 --> 00:06:35,800
+cara, tem erro 500 acontecendo nessa rota, se, e vira,
+
+148
+00:06:35,880 --> 00:06:38,060
+vai trazer os dados pra mim. Então, olha que bacana. Primeiro de tudo que
+
+149
+00:06:38,061 --> 00:06:40,300
+ele fez, ó. Ele já rodou a lista de usuários. Então, ele já trouxe
+
+150
+00:06:40,301 --> 00:06:43,040
+aqui os meus usuários do local host. Ele já criou aqui o nosso to-do-list,
+
+151
+00:06:43,120 --> 00:06:44,960
+ó. Então, ele já vê o que que ele vai fazer, ó. Ele vai
+
+152
+00:06:44,961 --> 00:06:46,980
+verificar os data sources, o que que tá disponível. Então, ó.
+
+153
+00:06:47,000 --> 00:06:49,420
+Ele já viu que o Grafana tá ok. Que o Prometheus está ok.
+
+154
+00:06:49,600 --> 00:06:52,360
+Foi ver o nome das colunas dele também. que eu falei, no MCP ele
+
+155
+00:06:52,361 --> 00:06:54,820
+pode fazer várias chamadas aninhadas, olha a investigação dele acontecendo,
+
+156
+00:06:55,200 --> 00:06:57,600
+tá indo lá no Prometheus, Prometheus, pegando labels,
+
+157
+00:06:57,680 --> 00:07:00,000
+ele falou ó, eu já encontrei os erros 500, deixa eu ver os endpoints
+
+158
+00:07:00,001 --> 00:07:02,960
+com erros 500, tá retornando vazio por algum motivo e ele vai trabalhando,
+
+159
+00:07:03,060 --> 00:07:05,480
+vamos ver ele trabalhando até o final, olha lá, agora ele vai olhar o
+
+160
+00:07:05,481 --> 00:07:08,100
+lock, que é de logs, então ele já encontrou erros Enviou a métrica e
+
+161
+00:07:08,101 --> 00:07:10,560
+retornou o ServiceName, retornou pra mim o nome do projeto,
+
+162
+00:07:10,660 --> 00:07:13,760
+que é a Luminous, Entendeu o serviço, deixa eu fazer a query de 500,
+
+163
+00:07:14,020 --> 00:07:16,120
+então ele tem que relacionar tudo, né? Ele vai relacionar o que que é
+
+164
+00:07:16,121 --> 00:07:18,180
+métrica, o que que é log e o que que é tracing pra gente
+
+165
+00:07:18,181 --> 00:07:21,080
+nesse caso. Então vamos lá, tá fazendo, por algum motivo esse aqui deu algum
+
+166
+00:07:21,081 --> 00:07:24,540
+erro, ó, retornou status 400, Ele deu erro de sintaxe por algum motivo,
+
+167
+00:07:24,620 --> 00:07:26,880
+não sei o que está acontecendo, e vou deixar ele se virar, vamos ver
+
+168
+00:07:26,881 --> 00:07:29,900
+lá o que ele consegue, ele conseguiu ver os logs que estão disponíveis agora,
+
+169
+00:07:30,140 --> 00:07:32,380
+está mudando o time range, encontrou o crítico,
+
+170
+00:07:32,980 --> 00:07:35,780
+já começou a entender o que é o problema, vai batendo o tempo agora
+
+171
+00:07:35,781 --> 00:07:38,440
+para ver os atributos, e ele vai fazendo toda a tarefa né cara,
+
+172
+00:07:38,620 --> 00:07:41,000
+isso aqui a gente poderia aprender que seria toda uma investigação que nós como
+
+173
+00:07:41,001 --> 00:07:43,280
+usuários poderíamos fazer, mas nesse caso ele está se virando,
+
+174
+00:07:43,360 --> 00:07:45,540
+vamos lá rodar, deixa ele trabalhar aí e a gente vai vendo,
+
+175
+00:07:45,640 --> 00:07:48,840
+então de 5 e de 6 ele já gerou, aparentemente ele já até entendeu,
+
+176
+00:07:49,080 --> 00:07:52,040
+já sabe o que aconteceu e ele vai gerar o nosso report final para
+
+177
+00:07:52,041 --> 00:07:54,140
+poder entender, e vamos ver se vai dar certo né, vamos ver se ele
+
+178
+00:07:54,141 --> 00:07:55,860
+vai salvar esse arquivo, é isso Eu acho que eu não falei pra ele
+
+179
+00:07:55,861 --> 00:07:58,320
+salvar no arquivo, ele retornou todo o relatório pra gente E eu vou falar
+
+180
+00:07:58,321 --> 00:08:01,600
+pra ele salvar aqui Então eu vou falar pra ele, please, save this report
+
+181
+00:08:01,601 --> 00:08:03,740
+in this folder Pra gente conseguir analisar melhor,
+
+182
+00:08:03,741 --> 00:08:06,780
+né E eu vou deixar esse diagnóstico também aqui na descrição Pra você ver
+
+183
+00:08:06,781 --> 00:08:09,040
+o final, né Pra você ver se funcionou legal pra você também, se ele
+
+184
+00:08:09,041 --> 00:08:12,240
+conseguiu retornar os dados Lembrando que eu continuo usando o mesmo modo agente,
+
+185
+00:08:12,380 --> 00:08:15,560
+do próprio editor, e estou usando o Cloud SONET para fazer tudo pra gente.
+
+186
+00:08:16,240 --> 00:08:18,960
+Perfeito, então vamos ver o que ele falou pra gente aí.
+
+187
+00:08:19,120 --> 00:08:21,400
+Vou minimizar isso aqui. A gente pode ver que ele gerou aí formato de
+
+188
+00:08:21,401 --> 00:08:23,420
+relatório mesmo, colocou a data de hoje, hoje é dia 12,
+
+189
+00:08:23,760 --> 00:08:26,000
+qual que é o endpoint, então olha o que ele falou, as métricas,
+
+190
+00:08:26,100 --> 00:08:28,360
+pô mano, todos estão falhando e tudo tão tomando quase segundo,
+
+191
+00:08:28,460 --> 00:08:31,040
+né, pra retornar. Tá dando o limite de timeout,
+
+192
+00:08:31,340 --> 00:08:33,560
+múltiplos erros 500, logs. O que que ele encontrou? Ó,
+
+193
+00:08:33,640 --> 00:08:35,820
+ele já encontrou que ele não conseguiu conectar com o banco de dados,
+
+194
+00:08:35,900 --> 00:08:38,380
+tá dando timeout no banco de dados nessa linha específica que a gente vai
+
+195
+00:08:38,381 --> 00:08:41,000
+olhar já já. Beleza, Traces, foi lá e encontrou cada Repara,
+
+196
+00:08:41,100 --> 00:08:43,780
+mano, ele vai batendo em várias ferramentas, né? Olha que incrível! incrível que é
+
+197
+00:08:43,781 --> 00:08:46,580
+trabalhar com isso aqui em produção. Beleza, o que mais tem lá?
+
+198
+00:08:46,940 --> 00:08:50,180
+Bom, primeiro problema, pode ser com o Connection Pool aí do seu banco de
+
+199
+00:08:50,181 --> 00:08:53,260
+dados. Então, a linha crítica é a linha 52 deste arquivo.
+
+200
+00:08:53,360 --> 00:08:55,680
+Então, eu vou pegar esse arquivo, vou abrir lá no outro editor e lá,
+
+201
+00:08:55,940 --> 00:08:57,500
+e ele falou qual que era a linha para a gente, né? Deixa eu
+
+202
+00:08:57,501 --> 00:09:00,720
+minimizar isso aqui também. Qual que era a que ele falou na linha 52.
+
+203
+00:09:01,320 --> 00:09:03,880
+Vamos lá na 52. Então, 52. Então,
+
+204
+00:09:04,000 --> 00:09:06,440
+significa que ele criou uma conexão aqui e,
+
+205
+00:09:06,680 --> 00:09:10,360
+basicamente, ele tá criando aí uma nova conexão a partir do request,
+
+206
+00:09:10,480 --> 00:09:12,900
+né? Parece que é isso, né? Vamos ver. Então, ele falou que ele criou
+
+207
+00:09:12,901 --> 00:09:14,920
+essa chamada aí e, na linha 84,
+
+208
+00:09:14,960 --> 00:09:18,340
+ele O que ele está fazendo?
+
+209
+00:09:18,500 --> 00:09:21,700
+Ele criou pool de conexões aqui na inicialização do projeto,
+
+210
+00:09:22,160 --> 00:09:25,480
+só que a cada request, a cada endpoint, ele está criando uma nova conexão.
+
+211
+00:09:25,560 --> 00:09:28,080
+Então é exatamente isso que está escrito aqui. Ele criou bug para ele gerar
+
+212
+00:09:28,081 --> 00:09:30,860
+e quando ele alcança o limite de conexões é quando ele deve parar. Ele
+
+213
+00:09:30,861 --> 00:09:33,160
+entendeu o que é esse problema, ele falou, olha cara, é leak de conexão,
+
+214
+00:09:33,240 --> 00:09:35,280
+você tá só gerando novas conexões e você não encerra,
+
+215
+00:09:35,360 --> 00:09:38,440
+você não reutiliza. Trouxe o nome da classe, trouxe qual que é o timeout
+
+216
+00:09:38,441 --> 00:09:41,160
+e o impacto disso em todo o projeto. Então, ele trouxe a correlação,
+
+217
+00:09:41,200 --> 00:09:43,900
+olha que legal né cara, trouxe a correlação entre métricas, logs e traces,
+
+218
+00:09:44,260 --> 00:09:46,660
+conseguiu identificar os traces e id e trouxe toda a,
+
+219
+00:09:46,680 --> 00:09:48,720
+o diagnóstico para a gente, para a gente poder entender,
+
+220
+00:09:48,940 --> 00:09:50,760
+e olha que bacana né cara, ele já trouxe lá, ó cara, qual que
+
+221
+00:09:50,761 --> 00:09:53,460
+é o problema? O problema ocorrente é que ele tá criando uma nova conexão
+
+222
+00:09:53,461 --> 00:09:57,420
+né, então, a conexão finalizada é sempre liberar aí a conexão do pool,
+
+223
+00:09:57,460 --> 00:09:59,940
+se você quiser criar uma do zero né, e olha que legal isso aqui
+
+224
+00:09:59,941 --> 00:10:02,060
+né, então colocamos a AI pra trabalhar né cara, ela foi lá,
+
+225
+00:10:02,260 --> 00:10:05,420
+em várias instâncias, fontes de dados diferentes, a gente não deu qualquer contexto,
+
+226
+00:10:05,500 --> 00:10:07,080
+olha que legal, eu não falei do ponto de vista de programação, eu não
+
+227
+00:10:07,081 --> 00:10:08,960
+falei pra ele quais são as chaves, eu não falei que tipo de banco
+
+228
+00:10:08,961 --> 00:10:11,020
+de dados, eu não falei que tipo de projeto eu tô trabalhando, eu só
+
+229
+00:10:11,021 --> 00:10:13,680
+falei, cara, essas são as minhas fontes de dados, identifica, gera relatório pra mim
+
+230
+00:10:13,681 --> 00:10:15,780
+e me ajuda a entender o problema. É, meus amigos,
+
+231
+00:10:15,960 --> 00:10:18,600
+não estamos pra brincadeira aqui, hein? Você acredita que todo o conteúdo,
+
+232
+00:10:18,620 --> 00:10:20,860
+do que eu te mostrei até agora, faz parte apenas da introdução desse curso?
+
+233
+00:10:21,040 --> 00:10:23,100
+É, mano, tem muito mais pra vir, hein? Eu, pessoalmente,
+
+234
+00:10:23,120 --> 00:10:25,940
+ando usando esse MCP do Grafana quase todos os dias em minhas investigações de
+
+235
+00:10:25,941 --> 00:10:28,560
+performance de aplicações no UJS, entendendo melhor a minha infraestrutura,
+
+236
+00:10:28,660 --> 00:10:32,100
+e essa prática, inclusive, eu usei pra resolver uma vulnerabilidade grave na minha infraestrutura
+
+237
+00:10:32,101 --> 00:10:34,600
+da IWK. Chega a ser ilegal essas ferramentas serem gratuitas!
+
+238
+00:10:34,620 --> 00:10:36,960
+né mano, eu tô pirando. Bom, por hoje é tudo isso,
+
+239
+00:10:37,220 --> 00:10:39,700
+eu sou o Eric Leng, espero que essa aula tenha superado suas expectativas e
+
+240
+00:10:39,701 --> 00:10:40,400
+te vejo na próxima aula.

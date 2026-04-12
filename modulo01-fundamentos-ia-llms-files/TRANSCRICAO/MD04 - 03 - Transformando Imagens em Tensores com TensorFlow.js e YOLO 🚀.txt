@@ -1,0 +1,795 @@
+1
+00:00:08,170 --> 00:00:11,190
+Agora que você tem um template funcionando na sua máquina,
+
+2
+00:00:11,470 --> 00:00:15,970
+tudo executando da forma que deveria, chegou a hora de transformar essa imagem.
+
+3
+00:00:16,000 --> 00:00:18,760
+a gente transformar esse bitmap que a gente transformou pra o que?
+
+4
+00:00:18,940 --> 00:00:23,980
+Pra tensores, então a gente usar o TensorFlow.js pra identificar objetos
+
+5
+00:00:23,981 --> 00:00:26,080
+usando o modelo YOLO. E aí,
+
+6
+00:00:26,300 --> 00:00:30,840
+bora ver? Perfeito, então vamos lá pra assistir a Machine Learning e o
+
+7
+00:00:30,841 --> 00:00:34,260
+Orker. A primeira coisa que a gente precisa fazer com esse projeto é a
+
+8
+00:00:34,261 --> 00:00:38,500
+gente carregar esse modelo e verificar que está funcionando da forma que a gente
+
+9
+00:00:38,501 --> 00:00:40,800
+espera. Então, antes de tudo,
+
+10
+00:00:40,880 --> 00:00:43,340
+eu vou colocar aqui já o nosso Async Function,
+
+11
+00:00:43,620 --> 00:00:46,460
+Load Model and Labels.
+
+12
+00:00:46,980 --> 00:00:49,160
+E aí ó, já deu. chama ele aqui embaixo,
+
+13
+00:00:49,920 --> 00:00:52,980
+certo? A gente já executa ele aí e a gente já vai ver se
+
+14
+00:00:52,981 --> 00:00:55,160
+vai dar algum problema ou não. Então,
+
+15
+00:00:55,340 --> 00:00:59,700
+primeira coisa, a gente precisa certificar que o nosso TensorFlow.js está pronto,
+
+16
+00:00:59,900 --> 00:01:03,980
+então vai ser o tef.ready e a gente começa carregando os nossos dados.
+
+17
+00:01:04,000 --> 00:01:08,960
+os itens então aqui em cima eu vou criar uma variável global chamada labels,
+
+18
+00:01:09,200 --> 00:01:13,840
+vou criar como let a gente pode substituir e vai ser o let model
+
+19
+00:01:13,841 --> 00:01:16,120
+também que vai ser nu,
+
+20
+00:01:16,600 --> 00:01:19,260
+então Então, perfeito. Primeiro, vamos carregar as labels.
+
+21
+00:01:20,000 --> 00:01:23,740
+Então, vai ser igual ao await, aí a gente dá um await de novo,
+
+22
+00:01:25,400 --> 00:01:29,740
+patch labelsPath.json e já coloca um debugger aí.
+
+23
+00:01:30,180 --> 00:01:33,000
+Então, certifica que o projeto está funcional.
+
+24
+00:01:33,200 --> 00:01:35,980
+Então, se ele não estiver funcionando, só dar um npm start.
+
+25
+00:01:36,000 --> 00:01:39,560
+ele vai abrir o nosso navegador, então aparentemente está funcionando,
+
+26
+00:01:39,640 --> 00:01:43,840
+vamos abrir o inspecionar elemento vou até puxar bem esse zoom pra gente ver
+
+27
+00:01:43,841 --> 00:01:46,740
+aqui, então a gente pode ver que os logs estão certinhos mas ele não
+
+28
+00:01:46,741 --> 00:01:51,100
+tinha parado, agora ele parou no nosso loadModules e a gente pode ver que
+
+29
+00:01:51,101 --> 00:01:54,080
+carregou tudo certinho Então, é isso que a gente espera.
+
+30
+00:01:54,220 --> 00:01:57,740
+Então, uma vez que carregou ele, vamos carregar também o model.
+
+31
+00:01:58,060 --> 00:02:03,460
+Então, vai ser a weight tf.loadGraphModel
+
+32
+00:02:03,461 --> 00:02:05,780
+passando o nosso modelPath.
+
+33
+00:02:06,100 --> 00:02:10,100
+E, de novo, põe um debugger lá. salva e vamos ver se ele vai
+
+34
+00:02:10,101 --> 00:02:14,920
+parar atualizei modo eu tá lá aparentemente tá certíssimo
+
+35
+00:02:14,921 --> 00:02:19,120
+aparentemente já tem o dado lá do iolo e a gente tá pronto para
+
+36
+00:02:19,121 --> 00:02:23,020
+continuar então se o modelo não carregou se já estourou algum erro dá uma
+
+37
+00:02:23,021 --> 00:02:25,480
+olhada aí porque não é para pra ter nenhum tipo de erro aqui,
+
+38
+00:02:25,780 --> 00:02:29,900
+beleza? Então perfeito, uma boa prática com esse objeto aí é a gente fazer
+
+39
+00:02:29,901 --> 00:02:33,780
+o que a gente fala de aquecimento, né? Vamos aquecer o nosso modelo,
+
+40
+00:02:33,860 --> 00:02:37,020
+então a gente vai mandar um dado meio fixo pra ele,
+
+41
+00:02:37,280 --> 00:02:39,900
+só pra ele aquecer pra que nas próximas ele seja mais rápido,
+
+42
+00:02:39,980 --> 00:02:43,020
+né? porque na primeira ele carrega todos os objetos e deixa em cache.
+
+43
+00:02:43,280 --> 00:02:49,100
+Então, eu vou chamar de const dummy input vai ser igual ao nosso tf.ones
+
+44
+00:02:49,101 --> 00:02:53,780
+e aí a gente pega do model.inputs na posição 0,
+
+45
+00:02:54,020 --> 00:02:57,100
+a gente pega o shape para que os tensores, Esse tensor que a gente
+
+46
+00:02:57,101 --> 00:02:59,480
+vai gerar aqui, seja todo de 1s,
+
+47
+00:02:59,660 --> 00:03:01,820
+seguindo o shape do modelo.
+
+48
+00:03:02,280 --> 00:03:04,820
+Então, se quiser colocar um debugger, a gente atualiza lá,
+
+49
+00:03:05,040 --> 00:03:07,580
+e olha como vai aparecer o nosso Dummy Input. Olha lá,
+
+50
+00:03:07,980 --> 00:03:10,380
+o shape são 4 posições, então,
+
+51
+00:03:10,600 --> 00:03:15,740
+aparentemente é isso. shape 4 posições é 640 por 640
+
+52
+00:03:15,741 --> 00:03:19,180
+que é o nosso tamanho da tela né que a gente vai trabalhar então
+
+53
+00:03:19,181 --> 00:03:22,240
+já vou colocar aqui como o arm up né então só para a gente
+
+54
+00:03:22,241 --> 00:03:26,860
+saber que é só aquecimento que mais aí agora a gente pode executar esse
+
+55
+00:03:26,861 --> 00:03:31,880
+modelo aí então module execute async e
+
+56
+00:03:31,881 --> 00:03:34,860
+a gente passa o dummy input. E aí a gente tem que lembrar que
+
+57
+00:03:34,861 --> 00:03:38,080
+tem que limpar da memória né, se não dá vazamento de memória aí não
+
+58
+00:03:38,081 --> 00:03:40,640
+vai ficar legal. Então toda vez que a gente usar um tensor a gente
+
+59
+00:03:40,641 --> 00:03:43,500
+arranca ele da memória. Então a gente dá um dispose.
+
+60
+00:03:44,000 --> 00:03:47,160
+a gente passa o dummy input. E aí a gente já pode mandar um
+
+61
+00:03:47,161 --> 00:03:49,600
+postMessage, só se a gente quisesse usar mesmo,
+
+62
+00:03:49,720 --> 00:03:52,460
+mas eu vou colocar aqui modelLoaded.
+
+63
+00:03:52,880 --> 00:03:56,120
+E aí lá no front a gente podia atualizar ele se a gente quisesse,
+
+64
+00:03:56,180 --> 00:03:58,560
+mas vamos ver se está ok,
+
+65
+00:03:58,720 --> 00:04:00,940
+se não tem nenhum erro aqui. no nosso console,
+
+66
+00:04:01,140 --> 00:04:03,640
+aparentemente continua ok. Perfeito!
+
+67
+00:04:03,800 --> 00:04:07,620
+Modelo carregado, agora fica a parte mais fácil da parada.
+
+68
+00:04:08,060 --> 00:04:11,080
+Então, primeiro de tudo, a gente tem que cair lá no nosso predict,
+
+69
+00:04:11,260 --> 00:04:15,200
+né? Então, aqui é o nosso evento predict. Toda vez que o nosso main
+
+70
+00:04:15,201 --> 00:04:18,760
+aqui, ó, toda vez Toda vez que ele mandar esse predict passando a imagem,
+
+71
+00:04:18,980 --> 00:04:23,300
+passando o nosso print, a gente tem que transformar essa imagem para um tensor.
+
+72
+00:04:23,520 --> 00:04:26,660
+Então vou fazer o seguinte, se não tiver o modelo também,
+
+73
+00:04:27,060 --> 00:04:29,300
+eu vou dar um return, se não tiver o modelo.
+
+74
+00:04:29,460 --> 00:04:31,480
+Por que? Significa que o modelo não foi carregado ainda,
+
+75
+00:04:31,580 --> 00:04:33,740
+a nossa tela já foi já começou a mandar dado e a gente vai
+
+76
+00:04:33,741 --> 00:04:37,000
+conseguir prever nada enquanto não tiver carregado. Então se não tiver o modelo já
+
+77
+00:04:37,001 --> 00:04:40,340
+retorna ele. E eu vou falar o seguinte, eu vou dar um const input
+
+78
+00:04:40,341 --> 00:04:43,900
+e eu vou criar uma função chamada preprocess image,
+
+79
+00:04:44,360 --> 00:04:46,640
+que ele vai ter o nosso data.image.
+
+80
+00:04:46,800 --> 00:04:49,400
+Pô Eric, como que você sabe que é data? .image aqui ó a gente
+
+81
+00:04:49,401 --> 00:04:54,320
+passou o image aqui que contém aí o nosso bitmap perfeito então vamos
+
+82
+00:04:54,321 --> 00:04:59,100
+criar esta função bonitona logo antes então a async function,
+
+83
+00:04:59,360 --> 00:05:03,660
+na verdade essa função vai ser síncrona porque é do tensorflow.js né ele não
+
+84
+00:05:03,661 --> 00:05:07,040
+tem aí é a nossa forma assíncrona para fazer a parada.
+
+85
+00:05:07,340 --> 00:05:10,960
+Perfeito, então a gente vai fazer o seguinte, vamos dar um tf.tide,
+
+86
+00:05:11,400 --> 00:05:14,260
+pra quê? Pra que a gente não precisa dar dispose em tudo que foi
+
+87
+00:05:14,261 --> 00:05:17,140
+criado dentro dessa função, então ele já faz automático.
+
+88
+00:05:17,420 --> 00:05:19,980
+Vou dar um image, vai ser o nosso tf.brown.
+
+89
+00:05:20,360 --> 00:05:23,940
+browser, from pixels, e aí a gente passa o nosso image,
+
+90
+00:05:24,340 --> 00:05:27,420
+na verdade eu vou chamar esse cara de input, só pra não confundir o
+
+91
+00:05:27,421 --> 00:05:29,660
+nome das variáveis, certo? Que mais?
+
+92
+00:05:30,000 --> 00:05:33,000
+Aí a gente vai fazer o seguinte, eu vou até colocar o comentário aqui
+
+93
+00:05:33,001 --> 00:05:35,980
+pra facilitar você entender o que que vai ser tudo.
+
+94
+00:05:36,000 --> 00:05:40,480
+Então, o fromPixels a gente usa pra converter lá o nosso bitmap pra o
+
+95
+00:05:40,481 --> 00:05:42,940
+tensor, né, então nas dimensões que a gente precisa.
+
+96
+00:05:43,460 --> 00:05:47,440
+E agora a gente vai usar umas funções um pouco mais interessantes do próprio
+
+97
+00:05:47,441 --> 00:05:51,160
+TensorFlow.js. Então a gente vai ter que criar essa variável aqui,
+
+98
+00:05:51,260 --> 00:05:54,440
+ó, input.js. que é a nossa dimensão da imagem.
+
+99
+00:05:54,640 --> 00:05:57,820
+Vamos colocar um debugger aqui só pra gente entender da onde é esse 640.
+
+100
+00:05:58,560 --> 00:06:02,160
+Vou atualizar aqui. E se a gente olhar aqui no inputs,
+
+101
+00:06:03,160 --> 00:06:07,600
+da posição 0, a gente vê aqui que as dimensões dele é 640 por
+
+102
+00:06:07,601 --> 00:06:11,300
+640. 640, a imagem que o modelo trabalha,
+
+103
+00:06:11,440 --> 00:06:16,480
+então a gente precisa converter essa imagem para este formato 640x640
+
+104
+00:06:16,481 --> 00:06:19,980
+para que ele consiga entender como trabalhar,
+
+105
+00:06:20,320 --> 00:06:23,980
+então vou colocar aqui, sei lá, é input mode,
+
+106
+00:06:24,000 --> 00:06:26,140
+Module Dimensions Certo?
+
+107
+00:06:26,220 --> 00:06:28,940
+Só pra você saber que é esse formato que o nosso modelo trabalha Perfeito!
+
+108
+00:06:29,020 --> 00:06:31,380
+Então o que a gente precisa agora? Tirei esse debugger daqui e agora a
+
+109
+00:06:31,381 --> 00:06:33,420
+gente vai usar esse cara pra fazer o resize, né?
+
+110
+00:06:33,460 --> 00:06:35,640
+Pra gente fazer aí um input que o modelo aceita. Então vou falar o
+
+111
+00:06:35,641 --> 00:06:39,360
+seguinte Vou dar um return tf.image.resize Nossa,
+
+112
+00:06:39,420 --> 00:06:41,680
+é esse nome gigantesco aqui né, resize bilinear,
+
+113
+00:06:41,860 --> 00:06:44,420
+aí a gente passa o nosso image, e aí a gente passa quais são
+
+114
+00:06:44,421 --> 00:06:46,860
+as dimensões, então vou passar aqui o nosso input dimensions,
+
+115
+00:06:47,120 --> 00:06:50,000
+input dimensions, ele vai ser sempre uma imagem quadrada pra gente poder trabalhar.
+
+116
+00:06:50,140 --> 00:06:52,680
+Depois ó, a gente vai usar esse div aqui ó, 255, pra ele normalizar
+
+117
+00:06:52,681 --> 00:06:54,720
+os valores entre 0 e 1, coisa que a gente viu fazendo na mão
+
+118
+00:06:54,721 --> 00:06:59,040
+bastante né, então 255. E eu vou usar o expandgens pra zero,
+
+119
+00:06:59,120 --> 00:07:01,200
+né? Ele fala que adiciona a dimensão aí, batch, né?
+
+120
+00:07:01,240 --> 00:07:03,800
+Então acho que vai processar três itens por vez. E o tidy é o
+
+121
+00:07:03,801 --> 00:07:05,440
+que eu falei. É pra garantir que tudo isso aqui é temporário, né? No
+
+122
+00:07:05,441 --> 00:07:07,320
+momento que ele executou, ele sai limpando todo mundo que foi criado aí pra
+
+123
+00:07:07,321 --> 00:07:09,880
+gente não precisar lembrar de dar um dispose em cada um deles. Então salva
+
+124
+00:07:09,881 --> 00:07:11,980
+aí. Vamos ver o que vai ter nesse debugger aqui de baixo. Então salva
+
+125
+00:07:11,981 --> 00:07:15,100
+aí. Salvei, atualizei a nossa tela, e agora o que tem no nosso input?
+
+126
+00:07:15,260 --> 00:07:17,860
+Ele trouxe várias informações que a gente não vai conseguir ver direito,
+
+127
+00:07:18,100 --> 00:07:20,960
+mas tem informações do próprio TensorFlow.js Tá,
+
+128
+00:07:21,100 --> 00:07:23,280
+então agora que a gente tem o formato do TensorFlow.js e não tem nenhum
+
+129
+00:07:23,281 --> 00:07:25,600
+tipo de erro, o que a gente vai fazer? Agora a gente pode verificar
+
+130
+00:07:25,601 --> 00:07:27,860
+se ele encontrou algum objeto a partir disso.
+
+131
+00:07:28,000 --> 00:07:31,220
+Então, primeira coisa, eu vou guardar aqui do nosso data.image,
+
+132
+00:07:31,660 --> 00:07:33,780
+vai ser o nosso width e o height.
+
+133
+00:07:34,160 --> 00:07:37,360
+E eu vou criar mais um aqui, chamado const inferenceResults,
+
+134
+00:07:37,820 --> 00:07:40,420
+e aí a gente vai rodar um await run inference.
+
+135
+00:07:40,800 --> 00:07:42,900
+E aí a gente passa o nosso input.
+
+136
+00:07:43,080 --> 00:07:45,120
+Então, qual que é a ideia? A gente presta atenção. processou ele para o
+
+137
+00:07:45,121 --> 00:07:49,320
+tensorFold.js, transformando todos os dados da imagem em tensores e agora a gente vai
+
+138
+00:07:49,321 --> 00:07:51,380
+usar esses dados aí para a gente detectar objetos ou não.
+
+139
+00:07:51,560 --> 00:07:54,120
+Vamos ver então, vamos criar essa funçãozinha, sempre antes aí,
+
+140
+00:07:54,360 --> 00:07:57,560
+coloca como async, ela recebe o input, é a asyncFunction né.
+
+141
+00:07:57,760 --> 00:07:59,980
+Então beleza, se quiser nomear como tensor, acho que fica mais bonitinho.
+
+142
+00:08:00,000 --> 00:08:02,340
+E agora, cara, é a forma mais fácil,
+
+143
+00:08:02,420 --> 00:08:04,760
+né? Agora que a gente já transformou pro próprio tensorflow.js, a gente pode ver
+
+144
+00:08:04,761 --> 00:08:07,180
+como que isso vai ser retornado no fim. Então, vai ser um const output,
+
+145
+00:08:07,640 --> 00:08:10,200
+vai ser um await model.execAsync,
+
+146
+00:08:10,540 --> 00:08:14,340
+passa o tensor, já dá um tf.dispose no nosso tensor,
+
+147
+00:08:14,440 --> 00:08:16,340
+pra gente já liberar a memória dele, e a gente pode, pode dar um
+
+148
+00:08:16,341 --> 00:08:19,760
+debugger para a gente entender o que está retornando deste objeto então atualiza a
+
+149
+00:08:19,761 --> 00:08:22,660
+página vamos ver lá, já caiu o que vem no nosso output?
+
+150
+00:08:22,780 --> 00:08:26,760
+olha, retornou 3, então são 4 respostas que a gente tem aí então vamos
+
+151
+00:08:26,761 --> 00:08:29,300
+ver aqui do nosso 0, o que tem dentro do 0? então a gente
+
+152
+00:08:29,301 --> 00:08:31,320
+tem aqui o shape vamos ver se a gente conseguiria pegar aqui,
+
+153
+00:08:31,380 --> 00:08:33,780
+então output na posição 0,
+
+154
+00:08:33,860 --> 00:08:36,200
+por exemplo. Vamos ver o que ele retorna. Ele retornou um dado ainda com
+
+155
+00:08:36,201 --> 00:08:39,520
+o TensorFlow.js, não tem muita informação aqui, então a gente precisa transformar do TensorFlow.js
+
+156
+00:08:39,521 --> 00:08:41,820
+para um objeto JavaScript que a gente consiga visualizar.
+
+157
+00:08:42,080 --> 00:08:44,160
+Então vamos lá. Eu vou retornar todo mundo com um array aqui,
+
+158
+00:08:44,500 --> 00:08:46,920
+e eu vou pegar esse output e eu vou pegar só os resultados aí
+
+159
+00:08:46,921 --> 00:08:50,080
+de 0 até 3. 3, e eu já comento porque são só os 3,
+
+160
+00:08:50,200 --> 00:08:52,540
+né? Então, a primeira posição desse cara vai vir os boxes,
+
+161
+00:08:52,780 --> 00:08:54,960
+então, por padrão, ele sempre retorna o quadradinho do objeto que ele retornou pra
+
+162
+00:08:54,961 --> 00:08:57,740
+gente. Então, vai ser os boxes, os scores e as classes,
+
+163
+00:08:57,800 --> 00:09:00,460
+né? Os objetos que ele retornou. Pra gente transformar pra nosso formato que a
+
+164
+00:09:00,461 --> 00:09:02,420
+gente quer de JavaScript mesmo, né? Eu vou até comentar aqui, ó. Vou colocar
+
+165
+00:09:02,421 --> 00:09:06,360
+aqui em cima. Então, vou dar um, Então as primeiras 3 saídas são caixas,
+
+166
+00:09:06,660 --> 00:09:09,260
+os scores e as classes, mas o output retorna mais informações se a gente
+
+167
+00:09:09,261 --> 00:09:11,460
+for ver lá também, mas eu quero só pegar eles por enquanto.
+
+168
+00:09:11,740 --> 00:09:13,880
+Então eu vou falar o seguinte, vai ser algo bem parecido aqui, vai ser
+
+169
+00:09:13,881 --> 00:09:16,300
+boxes, data, scores,
+
+170
+00:09:16,660 --> 00:09:18,780
+data e classes, data.
+
+171
+00:09:19,100 --> 00:09:22,350
+E aí a gente vai dar um await. promise.all e a gente vai falar
+
+172
+00:09:22,351 --> 00:09:26,830
+o seguinte a primeira posição disso aqui vai ser o nosso boxes.data e a
+
+173
+00:09:26,831 --> 00:09:29,890
+gente vai fazer para os três, então vai ser o scores e vai ser
+
+174
+00:09:29,891 --> 00:09:31,970
+o classes perfeito?
+
+175
+00:09:32,290 --> 00:09:35,970
+depois disso a gente só dá um output.forEach e aí a gente pega o
+
+176
+00:09:36,000 --> 00:09:38,620
+o nosso objeto que retornou, e só dar um dispose nele pra gente liberar
+
+177
+00:09:38,621 --> 00:09:41,340
+a memória, sempre lembrando disso. Vamos colocar um debugger aí pra gente ver se
+
+178
+00:09:41,341 --> 00:09:43,360
+funcionou. Então, primeiro, eu tô pegando da saída do modelo,
+
+179
+00:09:43,420 --> 00:09:46,340
+do YOLO, o que ele retornou, os dados aí que ele conseguiu encontrar de
+
+180
+00:09:46,341 --> 00:09:49,400
+caixas, de score e data, em seguida, a gente só dá um dispose pra
+
+181
+00:09:49,401 --> 00:09:51,420
+limpar esses dados. Vamos ver lá como vai funcionar. Então,
+
+182
+00:09:51,480 --> 00:09:54,000
+atualizei, caiu no debugger, o que que tem lá no nosso BoxesData?
+
+183
+00:09:54,440 --> 00:09:57,400
+Ó mano, só informação que a gente não consegue batendo o olho identificar né,
+
+184
+00:09:57,420 --> 00:09:59,740
+mas aparentemente é zero. Se eu dar um play de novo ó, ele vai
+
+185
+00:09:59,741 --> 00:10:02,140
+cair aqui várias vezes, porque a gente tá mandando vários frames. Vamos colocar aqui
+
+186
+00:10:02,141 --> 00:10:04,400
+esses scores ó, 010101 é mano,
+
+187
+00:10:04,480 --> 00:10:05,880
+bater no olho não vai dar pra gente ver, a gente vai ter que
+
+188
+00:10:05,881 --> 00:10:07,980
+fazer uma transformação desses dados, pra gente entender.
+
+189
+00:10:08,000 --> 00:10:11,160
+A partir do dado TensorFlow.js, o que ele está tendo a ver com as
+
+190
+00:10:11,161 --> 00:10:14,080
+nossas labels ou o resultado de saída. Mas garante que você chegou nessa mesma
+
+191
+00:10:14,081 --> 00:10:17,660
+etapa, vamos retornar esses objetos que na próxima aula a gente pré-processa esses dados.
+
+192
+00:10:17,800 --> 00:10:20,760
+Então boxes vai ser o nosso boxes data, scores,
+
+193
+00:10:21,140 --> 00:10:23,860
+mesma ideia, scores data e também o nosso classes.
+
+194
+00:10:24,180 --> 00:10:28,600
+vai ser o nosso classes data então garante que esse cara ta retornando os
+
+195
+00:10:28,601 --> 00:10:31,040
+dados como a gente quer aqui então vou colocar um debugger vou atualizar a
+
+196
+00:10:31,041 --> 00:10:34,980
+tela e vamos ver ó, aparentemente ta retornando lá os boxes como 0,0,0 se
+
+197
+00:10:34,981 --> 00:10:37,180
+eu dar mais um play ó, vamos ver se retorna diferente é, mas vamos
+
+198
+00:10:37,181 --> 00:10:39,600
+ter que processar esses dados aí pra gente entender o que que isso quer
+
+199
+00:10:39,601 --> 00:10:40,900
+dizer então vamos Bora para a próxima aula!

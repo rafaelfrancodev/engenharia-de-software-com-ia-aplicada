@@ -1,0 +1,1027 @@
+1
+00:00:01,760 --> 00:00:05,000
+Legendas pela comunidade Hoje você integra com a OpenAI.
+
+2
+00:00:05,260 --> 00:00:07,940
+Amanhã a Google lança modelo melhor e mais barato. Depois a Antropik solta outro.
+
+3
+00:00:08,040 --> 00:00:10,340
+Aí você começa a colecionar API Key para cada provedor.
+
+4
+00:00:10,400 --> 00:00:12,720
+SDK diferente ou variações do mesmo. Limites, formatos e mais.
+
+5
+00:00:12,740 --> 00:00:14,880
+e erros diferentes, dashboards de custo espalhados,
+
+6
+00:00:14,980 --> 00:00:17,720
+e no fim, você vira mais integrador de fornecedor do que deve.
+
+7
+00:00:17,800 --> 00:00:20,460
+Nessa aula, a ideia é te mostrar como orquestrar tudo isso com uma única
+
+8
+00:00:20,461 --> 00:00:22,700
+porta de entrada, o Open Router. E mano, nem é público,
+
+9
+00:00:22,880 --> 00:00:25,300
+você pode usar o orquestrador que quiser, mas esse foi o que mais gostei
+
+10
+00:00:25,301 --> 00:00:27,340
+e que eu venho usando para os meus próprios projetos. O Open Router é
+
+11
+00:00:27,341 --> 00:00:30,280
+uma API unificada para acessar centenas de de modelos de vários provedores por único
+
+12
+00:00:30,281 --> 00:00:32,320
+endpoint, com compatibilidade estilo OpenAI,
+
+13
+00:00:32,460 --> 00:00:34,900
+assim como o Llama. Além de endpoint, ele também entrega coisas bem úteis,
+
+14
+00:00:35,020 --> 00:00:37,280
+como fallback automático, se o modelo ou provedor falhar, ele tenta outro.
+
+15
+00:00:37,400 --> 00:00:40,580
+Roteamento por custo, latência, throughput, você define as configurações e ele escolhe.
+
+16
+00:00:40,640 --> 00:00:44,020
+E o menor pra mim, cobrança consolidada. Você pode trocar de provedor quando quiser,
+
+17
+00:00:44,140 --> 00:00:46,700
+e não precisar. de uma nova assinatura. A pior parte de viver só em
+
+18
+00:00:46,701 --> 00:00:48,800
+API direto do provedor é o lock-in operacional.
+
+19
+00:00:48,960 --> 00:00:50,980
+Você cria app inteiro acoplado no modelo específico,
+
+20
+00:00:51,040 --> 00:00:53,880
+aí aparece modelo duas vezes melhor ou duas vezes mais barato e migrar vira
+
+21
+00:00:53,881 --> 00:00:56,860
+projeto. Com o orquestrador, você transforma isso em algo muito mais saudável.
+
+22
+00:00:56,940 --> 00:00:59,380
+Sua aplicação fala com o API, o modelo é só uma escolha,
+
+23
+00:00:59,420 --> 00:01:02,940
+uma configuração e isso não importa. do jogo quando você está construindo algo comercialmente
+
+24
+00:01:02,941 --> 00:01:05,600
+viável. Você quer liberdade para otimizar custo e qualidade ao longo do tempo,
+
+25
+00:01:05,740 --> 00:01:09,800
+sem refactor de provedor toda semana. Uma vantagem grande do Open Router é que
+
+26
+00:01:09,801 --> 00:01:13,240
+ele oferece modelos gratuitos, que são aí os IDs com sufixo 2.3,
+
+27
+00:01:13,420 --> 00:01:15,840
+e também dá uma pequena franquia inicial para você testar os modelos mais pagos.
+
+28
+00:01:15,940 --> 00:01:17,720
+E foi por isso que eu escolhi o ele para ser o principal orquestrador
+
+29
+00:01:17,721 --> 00:01:21,040
+para usar nas demonstrações desse módulo. Dá inclusive para você usar os modelos premiums
+
+30
+00:01:21,041 --> 00:01:23,740
+com alguns limites aí. Então, você poderia usar, por exemplo, alguns pagos com 50
+
+31
+00:01:23,741 --> 00:01:26,240
+requisitões por dia ou você pode usar aí os free com contas aí sem
+
+32
+00:01:26,241 --> 00:01:28,540
+colocar cartão de crédito. Ou você pode usar os modelos com sufixo free e
+
+33
+00:01:28,541 --> 00:01:31,280
+não precisa pagar nada. Assim, você acompanha a aula sem precisar colocar o cartão
+
+34
+00:01:31,281 --> 00:01:33,380
+de crédito. Vai ter limite, é claro. mas pra demo é perfeito.
+
+35
+00:01:33,520 --> 00:01:36,080
+Ah, e uma observação nesta, esses modelos gratuitos, eles tem alguns limites,
+
+36
+00:01:36,160 --> 00:01:38,580
+né, cara, e normalmente eles não são indicados para a produção. O foco é
+
+37
+00:01:38,581 --> 00:01:41,180
+pra você criar os seus projetos, ter uma primeira versão e depois você paga
+
+38
+00:01:41,181 --> 00:01:43,540
+os modelos mais top quando realmente for pra produção.
+
+39
+00:01:43,700 --> 00:01:46,260
+Outra opção também é você usar os modelos do próprio GitHub, que você pode
+
+40
+00:01:46,261 --> 00:01:49,540
+usar os modelos mais impressionantes, mais próximos do que você vai usar em produção.
+
+41
+00:01:49,680 --> 00:01:51,920
+Mas, pelos meus testes, as cotas de uso são menores,
+
+42
+00:01:52,020 --> 00:01:53,720
+mano, e me deu pouco de dor de cabeça ao longo do tempo. Agora,
+
+43
+00:01:53,760 --> 00:01:55,760
+indo num lado pouco mais prático. Eu vou te mostrar como você pode criar
+
+44
+00:01:55,761 --> 00:01:58,020
+a sua conta e já usar em projeto pequeno, prático,
+
+45
+00:01:58,080 --> 00:02:00,500
+com modelos reais. Então, bora pra dentro. Bom,
+
+46
+00:02:00,560 --> 00:02:03,160
+tô aqui no sitezão do OpenRouter, né, cara? O mais legal,
+
+47
+00:02:03,220 --> 00:02:04,720
+você pode criar a conta, eu já tô logado aqui. mas você pode criar
+
+48
+00:02:04,721 --> 00:02:07,020
+sua conta gratuita, eu não pago ele né cara, acho que ele vai até
+
+49
+00:02:07,021 --> 00:02:09,080
+perguntar aqui se eu quero pagar alguma coisa, qualquer cartão de crédito,
+
+50
+00:02:09,180 --> 00:02:11,760
+não precisa fazer nada cara, simplesmente eu venho aqui, criei minha conta e eu
+
+51
+00:02:11,761 --> 00:02:13,920
+já estou logado aqui. O que eu posso fazer né cara, você pode navegar
+
+52
+00:02:13,921 --> 00:02:15,980
+nos modelos, então assim como o Olhama, é bem parecido,
+
+53
+00:02:16,040 --> 00:02:18,540
+até a cara dele né, até as cores dele, lembra bastante o Olhama.
+
+54
+00:02:18,760 --> 00:02:21,400
+Se você quiser saber os gratuitos, você pode vir aqui. e simplesmente reduzir,
+
+55
+00:02:21,760 --> 00:02:24,820
+vou colocar aqui free, 100% free, e aí tem monte que a gente pode
+
+56
+00:02:24,821 --> 00:02:27,040
+usar, então tem o lhama da meta, ó esse aqui,
+
+57
+00:02:27,140 --> 00:02:29,640
+ó, 405 bilhões de parâmetros, mano, que doideira,
+
+58
+00:02:29,740 --> 00:02:31,980
+hein? Pensa que minha máquina tava chorando aqui pra rodar 30,
+
+59
+00:02:32,060 --> 00:02:34,980
+né cara, e usar 405 bilhões de graça é outro nível,
+
+60
+00:02:35,020 --> 00:02:37,100
+né cara? Ó o lhama de 30. 3B, pequenininho né,
+
+61
+00:02:37,200 --> 00:02:40,420
+de B, 70B já é mais interessante, enfim, você pode navegar e só trocar
+
+62
+00:02:40,421 --> 00:02:42,660
+o nome do modelo depois, perfeito. Como eu falei,
+
+63
+00:02:42,780 --> 00:02:44,980
+tem modelos multimodais também, então você pode vir aqui de texto,
+
+64
+00:02:45,280 --> 00:02:47,380
+você pode escolher os de texto, repara que ele manteve o filtro do free,
+
+65
+00:02:47,460 --> 00:02:49,840
+né, então tem vários de texto aqui que a gente já usa, o de
+
+66
+00:02:49,841 --> 00:02:52,360
+imagem, eu acho que não tem nenhum gratuito, e de imagem não bettings,
+
+67
+00:02:52,420 --> 00:02:54,820
+eu acho que também não tem nenhum gratuito, mas na aula de Reg,
+
+68
+00:02:54,940 --> 00:02:57,700
+que vou ensinar você a criar realmente, usar a Integra.AI em uma aplicação real,
+
+69
+00:02:58,040 --> 00:03:00,560
+eu vou mostrar de uma forma bem diferente, como você pode fazer isso. Mas
+
+70
+00:03:00,561 --> 00:03:03,440
+beleza, até surgiu ícone novo, que eu não tinha visto. Tem ícone novo de
+
+71
+00:03:03,441 --> 00:03:05,560
+vídeo aqui, mas provavelmente não vai ter nada de free.
+
+72
+00:03:06,100 --> 00:03:08,560
+Perfeito, o que a gente precisa fazer? nesta etapa.
+
+73
+00:03:08,780 --> 00:03:10,820
+Bom, a gente precisa ir lá em Keys, e aqui eu já criei algumas
+
+74
+00:03:10,821 --> 00:03:13,240
+coisas aqui de testes, né cara, já tava brincando com as aulas aqui que
+
+75
+00:03:13,241 --> 00:03:15,500
+a gente vai ter já do final do curso, mas você vem aqui e
+
+76
+00:03:15,501 --> 00:03:18,020
+cria a sua API Key. É, eu vou até contar uma coisa legal que
+
+77
+00:03:18,021 --> 00:03:20,280
+aconteceu aqui, né. Quando eu criei essa API Key a primeira vez, eu sem
+
+78
+00:03:20,281 --> 00:03:22,580
+querer subi no GitHub, cara, e no momento que eu subi no GitHub, ele
+
+79
+00:03:22,581 --> 00:03:25,440
+já tirou o acesso daqui e desabilizou. Eu não sei como que eles fizeram
+
+80
+00:03:25,441 --> 00:03:27,500
+essa integração com o GitHub, mas achei bem interessante, porque se vazar essa chave
+
+81
+00:03:27,501 --> 00:03:29,900
+aqui e você tiver que socar de crédito, qualquer pessoa pode usar.
+
+82
+00:03:30,000 --> 00:03:32,480
+Então a gente não versiona as chaves de ambiente aí.
+
+83
+00:03:32,580 --> 00:03:36,000
+Mas eu vou colocar aqui, pós, grade, posso colocar limite de créditos,
+
+84
+00:03:36,100 --> 00:03:38,580
+limite em dólares, mas eu não vou colocar nada não. Inspiração,
+
+85
+00:03:38,620 --> 00:03:40,400
+se você quiser, em quanto tempo, Ele vai expirar, então no meu caso aqui
+
+86
+00:03:40,401 --> 00:03:42,780
+eu vou colocar 7 dias. Vou colocar dia mesmo, né? Porque aí você já
+
+87
+00:03:42,781 --> 00:03:45,200
+vai ver o token e ele já expira depois. Vou dar create.
+
+88
+00:03:45,560 --> 00:03:49,440
+Então, eu vou copiar esse token e vou abrir lá o nosso editor uma
+
+89
+00:03:49,441 --> 00:03:52,100
+vez mais. Então, eu vou criar agora o nosso exemplo.
+
+90
+00:03:52,400 --> 00:03:54,020
+Claro que, né, eu tô te mostrando exemplo, mas depois a gente vai ter
+
+91
+00:03:54,021 --> 00:03:56,620
+projeto completo usando isso. Tudo isso, né? OpenRouter.
+
+92
+00:03:56,920 --> 00:03:59,920
+Então eu vou criar aqui nosso arquivinho .env e vou colar ele aí pra
+
+93
+00:03:59,921 --> 00:04:05,580
+gente, perfeito? Então, eu vou usar o nome dessa chave aí como OpenRouterKey.
+
+94
+00:04:05,660 --> 00:04:08,200
+Vou deixar tudo dentro de aspas só porque eu tenho toque. Perfeito,
+
+95
+00:04:08,300 --> 00:04:10,820
+então ele vai ter o OpenRouterKey e a gente vai fazer algo similar que
+
+96
+00:04:10,821 --> 00:04:12,860
+a gente já tinha tinha feito para o olhama.
+
+97
+00:04:13,000 --> 00:04:16,120
+Então eu vou colocar aqui request.sh. Lembrando que linguagem de programação é o de
+
+98
+00:04:16,121 --> 00:04:18,400
+menus. A gente quiser usar javascript a gente pode usar, se a gente quiser
+
+99
+00:04:18,401 --> 00:04:20,860
+usar python poderia usar, porque no fim é HTTP. No fim é o que
+
+100
+00:04:20,861 --> 00:04:23,460
+a gente já está acostumado de fazer no dia a dia. Então nesse request
+
+101
+00:04:23,461 --> 00:04:26,240
+aí eu vou usar o source no .evm para simplesmente renderizar,
+
+102
+00:04:26,320 --> 00:04:28,860
+ele pegar essas variáveis que estão aqui dentro e adicionar para o mesmo contexto,
+
+103
+00:04:29,260 --> 00:04:31,420
+vou colocar aqui API URL, API URL dele,
+
+104
+00:04:31,720 --> 00:04:34,020
+eu vou copiar porque eu peguei da própria documentação deles, então essa é a
+
+105
+00:04:34,021 --> 00:04:36,820
+API URL deles, repara aqui ó, V1 chat complexions,
+
+106
+00:04:36,860 --> 00:04:39,420
+se a gente olhar o próprio Oliama, V1 chat complexions,
+
+107
+00:04:39,460 --> 00:04:42,280
+então todo mundo tenta seguir mais ou menos o padrão da OpenAI, porque as
+
+108
+00:04:42,281 --> 00:04:44,700
+bibliotecas, SDF, que a gente foi instalar, todo mundo segue esse padrão de URL,
+
+109
+00:04:45,000 --> 00:04:47,820
+então eles tentam seguir o mesmo pra não ter problema. Perfeito,
+
+110
+00:04:47,880 --> 00:04:50,240
+tem mais duas variáveis de ambiente que a gente tem que colocar que é
+
+111
+00:04:50,241 --> 00:04:52,600
+o site que a gente tá executando, então eu vou colocar localhost 3000, site
+
+112
+00:04:52,601 --> 00:04:54,880
+fictício a gente não tem URL, não tem nada, e o nome do site
+
+113
+00:04:54,881 --> 00:04:56,860
+aí que você pode colocar, isso aqui vai nos headers e geralmente a gente
+
+114
+00:04:56,861 --> 00:04:59,820
+divide aí as APs por chave que a a gente vai fazer essa utilização.
+
+115
+00:05:00,300 --> 00:05:02,560
+Beleza. Outro passo é a gente vir aqui,
+
+116
+00:05:03,120 --> 00:05:06,060
+ele já tinha criado, nunca usou ele ainda, a gente pode vir aqui nos
+
+117
+00:05:06,061 --> 00:05:08,700
+modelos, vamos selecionar os gratuitos,
+
+118
+00:05:08,780 --> 00:05:12,500
+vou lá no Prompt Pricing e eu vou selecionar o nosso gema.
+
+119
+00:05:12,880 --> 00:05:15,680
+Então eu vou nesse gema 27B, 27b,
+
+120
+00:05:15,720 --> 00:05:19,240
+são 27 bilhões de parâmetros, não é prompt tão grande,
+
+121
+00:05:19,520 --> 00:05:21,760
+mas cara, é muito decente. Eu fiz várias demonstrações aqui,
+
+122
+00:05:21,840 --> 00:05:24,520
+que eu vou mostrar também durante esse módulo, usando esse modelinho pequeno,
+
+123
+00:05:24,560 --> 00:05:27,400
+aparentemente, mas ele conseguiu fazer coisas que eu nem tinha imaginado.
+
+124
+00:05:27,620 --> 00:05:30,080
+Mas beleza, tem vários outros modelos, tem gema menor ainda,
+
+125
+00:05:30,180 --> 00:05:32,360
+4b. porque esse 4B deve rodar na web, né cara, por ser tão pequeno
+
+126
+00:05:32,361 --> 00:05:35,000
+assim, ó 2B acho que esse 2B é o que funciona no navegador e
+
+127
+00:05:35,001 --> 00:05:38,340
+assim por diante beleza, vamos pegar esse 27B então eu vou deixar ele na
+
+128
+00:05:38,341 --> 00:05:40,780
+descrição também, qualquer coisa, se você quiser já copiar direto você já vê como
+
+129
+00:05:40,781 --> 00:05:43,060
+ele funciona tamanho do contexto? 131 mil,
+
+130
+00:05:43,120 --> 00:05:46,280
+né então vai juntando todos os tokens que você pode colocar mais a pergunta,
+
+131
+00:05:46,380 --> 00:05:48,760
+vai dentro do dentro dele aí, o máximo de saída que ele pode sair,
+
+132
+00:05:49,080 --> 00:05:51,280
+provavelmente é o mesmo tamanho né cara, ele pode usar esse modelo e o
+
+133
+00:05:51,281 --> 00:05:53,700
+dele. Providers, tem alguma informação relevante?
+
+134
+00:05:54,320 --> 00:05:57,920
+Eu acho que não. Performance, tem algumas métricas aí de performance,
+
+135
+00:05:58,020 --> 00:06:00,500
+tipo quando que ele chega né cara, chega a 65 tokens por segundo né,
+
+136
+00:06:00,780 --> 00:06:02,860
+esses 65 tokens por segundo quando eu tava olhando, olhando, olhando, como aqui,
+
+137
+00:06:02,960 --> 00:06:05,120
+naquele chat de IPT20S, estava em 45, se eu não me engano,
+
+138
+00:06:05,140 --> 00:06:08,040
+na última aula, né? Então, 65 tokens por segundo é bem saudável pra gente
+
+139
+00:06:08,041 --> 00:06:10,600
+poder executar na nossa aplicação. Aplicativos usando,
+
+140
+00:06:10,700 --> 00:06:12,980
+né? Então, cara, tem gente usando em produção, né? Eu falei pra você que
+
+141
+00:06:12,981 --> 00:06:15,060
+talvez esses modelos gratuitos não sejam legais de usar em produção,
+
+142
+00:06:15,660 --> 00:06:18,020
+porque depende do tamanho do contexto, depende de monte de coisa, né? Mas, sim,
+
+143
+00:06:18,120 --> 00:06:20,180
+tem gente usando em Aqui está em prática.
+
+144
+00:06:20,420 --> 00:06:22,620
+Atividade, quem está usando, né cara, nossa,
+
+145
+00:06:23,200 --> 00:06:25,820
+são 100, será que é 1.3 bilhões de,
+
+146
+00:06:25,821 --> 00:06:29,880
+é mano, é isso mesmo, 1.80 milhões de tokens já foram gerados a partir
+
+147
+00:06:29,881 --> 00:06:32,160
+desse modelo, né cara, bem legal isso aqui. Perfeito,
+
+148
+00:06:32,161 --> 00:06:34,300
+uptime, e olha o que eu tinha falado pra você né cara, ele tem
+
+149
+00:06:34,301 --> 00:06:37,580
+aí, O próprio SDK do OpenRouter também, ele pode usar o SDK da própria
+
+150
+00:06:37,581 --> 00:06:39,820
+OpenAI se a gente quiser também. Mas eu não vou usar nada disso,
+
+151
+00:06:39,900 --> 00:06:42,580
+eu vou usar pra esse aqui o próprio CURL pra gente poder trabalhar assim
+
+152
+00:06:42,581 --> 00:06:44,740
+como a gente já estava fazendo no outro. Então, a única coisa que a
+
+153
+00:06:44,741 --> 00:06:46,840
+gente vai precisar do site é o nome do modelo, ó. Já tá até
+
+154
+00:06:46,841 --> 00:06:50,080
+disponível pra gente copiar aqui. Então eu vou colocar aqui como nlp-model,
+
+155
+00:06:50,240 --> 00:06:52,780
+que é de network. Natural Language Processing, né? Processamento de linguagem natural,
+
+156
+00:06:53,060 --> 00:06:56,360
+não sei porque eu coloco assim, mas beleza. Prefiro colocar do que só LLM.
+
+157
+00:06:56,440 --> 00:06:57,920
+Eu gosto de colocar NLP porque às vezes eu divido o que que é
+
+158
+00:06:57,921 --> 00:07:00,100
+texto para responder o usuário final, né? Então ele tem que responder como se
+
+159
+00:07:00,101 --> 00:07:02,080
+fosse ser humano. E eu tenho modelo, por exemplo, de Coder, né? Eu chamo
+
+160
+00:07:02,081 --> 00:07:04,180
+de Coder Module. Pô, é para gerar código, para jogar query de banco de
+
+161
+00:07:04,181 --> 00:07:07,400
+dados, acessar algum arquivo e tudo mais. Sempre dividir os nomes pra poder saber
+
+162
+00:07:07,401 --> 00:07:09,800
+qual que é a responsabilidade de cada modelo, nesse caso. E agora é a
+
+163
+00:07:09,801 --> 00:07:11,480
+parte mais fácil, né cara? Agora a gente escreve o curl. Então vai ser
+
+164
+00:07:11,481 --> 00:07:13,540
+o curl silent, menos x, post.
+
+165
+00:07:13,900 --> 00:07:16,180
+Aí o post vai ser o nosso API. Pô,
+
+166
+00:07:16,200 --> 00:07:18,880
+ele nem pode completar pra nós, mano. API,
+
+167
+00:07:18,881 --> 00:07:21,760
+URL. Aí a gente passa os headers, né cara? Então precisa lá do header.
+
+168
+00:07:22,560 --> 00:07:26,220
+content-type, application, json,
+
+169
+00:07:26,620 --> 00:07:30,760
+outro header, vai precisar do authorization, aí vai ser o better e aí no
+
+170
+00:07:30,761 --> 00:07:33,140
+better a gente tem que passar o mesmo nome que tá na .env aqui
+
+171
+00:07:33,141 --> 00:07:35,100
+né, que a gente vai poder versionar ela e a gente só pega a
+
+172
+00:07:35,101 --> 00:07:38,520
+chave dele aqui, então passa ele aí, acho que vai precisar a fechar as
+
+173
+00:07:38,521 --> 00:07:40,900
+nossas aspas aqui também. Passa mais header,
+
+174
+00:07:41,220 --> 00:07:43,320
+que vai ser o HTTP Referrer,
+
+175
+00:07:43,321 --> 00:07:45,600
+que vai ser o nosso Open, copiado aqui,
+
+176
+00:07:45,700 --> 00:07:48,040
+fica mais fácil. O site URL pra falar da onde que veio né cara.
+
+177
+00:07:48,300 --> 00:07:50,760
+Por fim o título do site, então vai ser o Xtitle,
+
+178
+00:07:51,240 --> 00:07:53,800
+então vai ser o site name e aí a gente passa realmente para entre
+
+179
+00:07:53,801 --> 00:07:56,700
+os dados né cara. Então a gente vai mandar JSON, eu acho que a
+
+180
+00:07:56,701 --> 00:07:58,960
+gente pode até copiar daqui ó, vou copiar esse JSON maluco que a gente
+
+181
+00:07:58,961 --> 00:08:01,280
+tinha aqui e vou colar ele aqui, só que a gente quebra a linha
+
+182
+00:08:01,281 --> 00:08:04,200
+pra ficar bonitinho. Então vai ser ele aqui, tem o módulo,
+
+183
+00:08:04,580 --> 00:08:06,860
+aí tem o messages, se quiser quebrar a linha aqui também,
+
+184
+00:08:07,160 --> 00:08:10,400
+deve ter feito de arquivo também né, mas não vamos, Perder muito tempo não.
+
+185
+00:08:11,120 --> 00:08:14,140
+Então aqui a chave e o arre,
+
+186
+00:08:14,141 --> 00:08:16,720
+é, tava aqui na verdade. Deixa eu ver se dá pra formatar pra ficar
+
+187
+00:08:16,721 --> 00:08:18,820
+bonitinho. É, não ficou não. Mas beleza.
+
+188
+00:08:19,620 --> 00:08:21,880
+Esse cara aqui fica aqui e esse fica aí embaixo.
+
+189
+00:08:22,140 --> 00:08:24,360
+Beleza. Depois de mensagens, cara, o que que a gente precisa passar? A gente
+
+190
+00:08:24,361 --> 00:08:26,800
+pode passar também até, temperatura, lembra da temperatura né,
+
+191
+00:08:26,840 --> 00:08:29,300
+que é aquele lá pra saber o quanto ele pode ser o mais aleatório
+
+192
+00:08:29,301 --> 00:08:31,860
+nas respostas ou o quanto ele pode tentar ser mais determinístico né,
+
+193
+00:08:31,900 --> 00:08:34,940
+pegar os tokens, prever os tokens aí que ele tem mais confiança então eu
+
+194
+00:08:34,941 --> 00:08:37,160
+vou passar 0.3 né, eu quero que ele seja bastante confiante aí,
+
+195
+00:08:37,240 --> 00:08:39,660
+então quanto mais próximo do 0, melhor nesse caso tem uma outra coisa que
+
+196
+00:08:39,661 --> 00:08:42,200
+a gente pode passar aqui, o max tokens Então, a gente pode configurar,
+
+197
+00:08:42,220 --> 00:08:44,220
+por exemplo, quanto token ele pode gastar, né, cara? Então, eu vou colocar aqui
+
+198
+00:08:44,221 --> 00:08:47,700
+mil tokens, no nosso caso. E eu vou falar pra usar aquele JQ também,
+
+199
+00:08:48,060 --> 00:08:49,740
+que eu acho que já vem em padrão nos Linux, né? Acho que não
+
+200
+00:08:49,741 --> 00:08:52,420
+sei se o Windows vai estar também, mas se não tiver, comenta aí. Beleza,
+
+201
+00:08:52,540 --> 00:08:55,280
+então, a gente tem o modelo, tem o NLP modelo aqui, que a gente
+
+202
+00:08:55,281 --> 00:08:58,300
+nem usou, né? Olha eu passando o modelo errado aqui, ó. tem que passar
+
+203
+00:08:58,301 --> 00:09:00,680
+o modelo certo aí para passar ele aqui a gente tem que colocar essas
+
+204
+00:09:00,681 --> 00:09:04,600
+coisas aqui essas aqui essa aqui e essa aqui então a role é user
+
+205
+00:09:04,601 --> 00:09:07,760
+né vai ser o conteúdo eu acho que assim fica bonitinho lá ó e
+
+206
+00:09:07,761 --> 00:09:12,380
+aqui eu faço mais assim aí fica sendo visão aqui por só mais agora
+
+207
+00:09:12,381 --> 00:09:14,580
+agora E aí você pode colocar texto,
+
+208
+00:09:14,600 --> 00:09:16,340
+eu não vou colocar do InBot que a gente já sabe que provavelmente ele
+
+209
+00:09:16,341 --> 00:09:18,440
+vai bloquear a gente, né? Sei lá, vou colocar Olá,
+
+210
+00:09:18,500 --> 00:09:22,980
+me conte uma curiosidade, Curiosidade sobre LLMs Então vou salvar,
+
+211
+00:09:23,160 --> 00:09:25,220
+vou mandar rodar E olha,
+
+212
+00:09:25,240 --> 00:09:27,500
+ele falou que o número Deveria ser número, recebeu string, acho que é o
+
+213
+00:09:27,501 --> 00:09:30,060
+temperature aqui está com 0.3. Salva,
+
+214
+00:09:30,120 --> 00:09:32,760
+manda rodar de novo e vamos ver se vai funcionar agora. Nesse momento ele
+
+215
+00:09:32,761 --> 00:09:35,600
+está batendo no OpenRouter, então ele está usando o servidor do OpenRouter e eu
+
+216
+00:09:35,601 --> 00:09:38,020
+não estou gastando nada, olha que legal, ele tem até os detalhes do custo
+
+217
+00:09:38,021 --> 00:09:40,340
+aqui também, então repara que eu estou usando custo 0, alguém está pagando por
+
+218
+00:09:40,341 --> 00:09:43,500
+isso, né? Mas olha, uma curiosidade fascinante sobre o LLM,
+
+219
+00:09:44,040 --> 00:09:46,500
+que eles não pensam ou não entendem como humanos, apesar de serem capazes,
+
+220
+00:09:46,540 --> 00:09:49,080
+etc. Então, legal demais, cara. Podemos copiar isso aqui,
+
+221
+00:09:49,580 --> 00:09:53,560
+vamos deixar aqui embaixo, pra gente saber como que essa resposta vinha,
+
+222
+00:09:53,660 --> 00:09:55,340
+né? Que aí você já deixa guardado, já sabe qual que é o tipo
+
+223
+00:09:55,341 --> 00:09:57,540
+da assinatura. E com isso você já sabe, cara. Olha que bacana.
+
+224
+00:09:57,580 --> 00:09:59,860
+A gente usou o modelo Gemma, 27 bilhões de parâmetros.
+
+225
+00:10:00,040 --> 00:10:02,240
+Simplesmente com curl. Claro, existem bibliotecas de Javascript,
+
+226
+00:10:02,320 --> 00:10:04,680
+existem monte de outros ferramentas que a gente vai começar a plugar pra conectar
+
+227
+00:10:04,681 --> 00:10:07,140
+com essas APIs, né? Mas repara, o OpenRouter, o Olhama,
+
+228
+00:10:07,320 --> 00:10:11,400
+o OpenAI, todos seguem o mesmo padrão de assinatura de URL assim como a
+
+229
+00:10:11,401 --> 00:10:14,600
+entrada de parâmetros. Então, se eu tivesse colocado esse Temperature e o MaxTokens lá
+
+230
+00:10:14,601 --> 00:10:17,980
+no Olhama, ele provavelmente funcionaria. porque todo mundo tenta seguir a mesma abstração.
+
+231
+00:10:18,300 --> 00:10:20,920
+Beleza? Então, pra usar agora daqui pra frente, se você não quiser ou não
+
+232
+00:10:20,921 --> 00:10:24,320
+tiver poder de processamento, você pode usar e abusar do Open Router para o
+
+233
+00:10:24,321 --> 00:10:26,500
+seu projeto. Lembrando que estou criando source end aqui,
+
+234
+00:10:26,560 --> 00:10:28,600
+porque esse cara aqui não pode ir pro GitHub. Se você subir ele pro
+
+235
+00:10:28,601 --> 00:10:30,620
+GitHub, alguém pode, de repente, usar o seu token,
+
+236
+00:10:30,880 --> 00:10:32,940
+agora tá de graça, não teria problema. problema, mas no momento que de repente
+
+237
+00:10:32,941 --> 00:10:35,000
+você quiser, deixa eu ver se dá pra pagar em algum lugar né, na
+
+238
+00:10:35,001 --> 00:10:37,340
+hora que você começar a adicionar crédito aqui, pode dar problema também. Uma coisa
+
+239
+00:10:37,341 --> 00:10:39,380
+legal que eu esqueci de falar né cara, tem integrações aqui ó,
+
+240
+00:10:39,420 --> 00:10:41,820
+tem padrão chamado bring your key né, então o que você pode fazer,
+
+241
+00:10:41,880 --> 00:10:44,200
+você poderia pegar a sua chave da Antropic, da OpenAI que já existe,
+
+242
+00:10:44,440 --> 00:10:46,900
+colocar aqui também e sair plugando com os outros que você tem.
+
+243
+00:10:46,960 --> 00:10:49,680
+Então cara, pra mim, isso aqui é fenomenal para a gente poder trabalhar nas
+
+244
+00:10:49,681 --> 00:10:52,920
+nossas aplicações. Tem várias coisas que é legal você dar uma navegada e entender
+
+245
+00:10:52,921 --> 00:10:55,520
+como funciona. Claro, OpenRouter é exemplo, mas tem monte de outros por aí que
+
+246
+00:10:55,521 --> 00:10:57,660
+você pode usar também. Mas não existe desculpa, né cara?
+
+247
+00:10:57,760 --> 00:10:59,960
+Tem de graça, tem sempre de graça para você rodar as suas aplicações.
+
+248
+00:11:00,040 --> 00:11:02,420
+Seja no seu próprio editor de código, seja no seu terminal,
+
+249
+00:11:02,520 --> 00:11:04,820
+nas suas aplicações de JavaScript. e assim por diante. É, na hora de criar
+
+250
+00:11:04,821 --> 00:11:07,680
+projetos reais, o melhor é que você use sempre orquestrador pra ter a liberdade
+
+251
+00:11:07,681 --> 00:11:10,280
+de testar e trocar rápido, sem muita alteração no projeto. Como eu disse,
+
+252
+00:11:10,440 --> 00:11:12,900
+Open Router é exemplo, tem uma pancada de outros orquestradores por aí,
+
+253
+00:11:13,000 --> 00:11:15,360
+e você é livre pra testar o que mais se adapta pra você.
+
+254
+00:11:15,500 --> 00:11:18,380
+Mas pra mim, o melhor é poder usar esses modelos que funcionam razoavelmente bem,
+
+255
+00:11:18,540 --> 00:11:20,340
+sem ter que comprar colocar o cartão de crédito. E por hoje é tudo
+
+256
+00:11:20,341 --> 00:11:22,520
+isso, espero que essa aula tenha superado as suas expectativas,
+
+257
+00:11:22,820 --> 00:11:24,360
+eu sou o Erick Wendel e te vejo no próximo vídeo.

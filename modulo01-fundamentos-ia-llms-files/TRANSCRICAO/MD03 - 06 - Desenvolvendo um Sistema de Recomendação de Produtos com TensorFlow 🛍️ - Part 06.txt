@@ -1,0 +1,1007 @@
+1
+00:00:10,440 --> 00:00:12,560
+Bom, tamo quase lá já. O que a gente vai fazer agora? A gente
+
+2
+00:00:12,561 --> 00:00:15,740
+só precisa falar aí como a gente vai treinar usuários ou reconhecer usuários que
+
+3
+00:00:15,741 --> 00:00:18,040
+não são tem nenhuma compra. Então, bora pro código. Terminando isso,
+
+4
+00:00:18,100 --> 00:00:20,080
+a gente já faz a recomendação e vê se tá funcionando. Bora que bora.
+
+5
+00:00:20,200 --> 00:00:23,220
+Bom, voltando pro nosso código, a gente precisa mexer no nosso encode user.
+
+6
+00:00:23,260 --> 00:00:26,260
+E eu vou fazer bem rapidinho agora, mano. Vou dar um return tf concat
+
+7
+00:00:26,261 --> 00:00:28,360
+1d. Vou abrir um arrayzão, que tem que lembrar que é sempre um array.
+
+8
+00:00:28,700 --> 00:00:30,980
+E ó, eu vou passar tf zeros. Então,
+
+9
+00:00:31,060 --> 00:00:33,540
+ele não vai mandar o sinal para o nosso preço, então eu vou colocar
+
+10
+00:00:33,541 --> 00:00:36,500
+aqui ó, preço é ignorado, aí a idade é o único dado que a
+
+11
+00:00:36,501 --> 00:00:38,740
+gente tem para usuários que não tem compras né, então a gente pode usar
+
+12
+00:00:38,741 --> 00:00:41,940
+eles, então a gente vai usar o tensor flow vai ser o nosso tensor
+
+13
+00:00:41,941 --> 00:00:45,360
+1D, a gente vai passar aquele normalize bonitão para a gente ver lá as
+
+14
+00:00:45,361 --> 00:00:47,860
+idades né, a gente transformar entre o 0 e 1, então vai ser o
+
+15
+00:00:47,861 --> 00:00:52,700
+compra, e o context.minAge e o context.maxAge E aí tem que lembrar que
+
+16
+00:00:52,701 --> 00:00:54,880
+a gente tem que multiplicar ele pelo peso, né? Então,
+
+17
+00:00:55,180 --> 00:00:57,720
+vezes o age, pra ele ficar aí sempre mais próximo de quem tem a
+
+18
+00:00:57,721 --> 00:00:59,580
+mesma idade Porque a gente não tem informação nenhuma dele, então essa é a
+
+19
+00:00:59,581 --> 00:01:02,200
+informação que a gente vai usar Quer mais? A gente vai usar também o
+
+20
+00:01:02,201 --> 00:01:04,860
+tf.zeros pelo número de caras categorias que existe,
+
+21
+00:01:05,300 --> 00:01:08,560
+então a gente vai ignorar também, então não vai ter nem peso, categoria ignorada
+
+22
+00:01:08,561 --> 00:01:10,820
+e a gente vai fazer a mesma coisa para o colors,
+
+23
+00:01:11,260 --> 00:01:15,500
+então color ignorar, aí a gente vai e faz o reshape de novo,
+
+24
+00:01:15,720 --> 00:01:18,320
+a gente fala que vai ser 1 e as dimensões aí que a gente
+
+25
+00:01:18,321 --> 00:01:20,620
+tem aí do nosso objeto Só isso?
+
+26
+00:01:20,740 --> 00:01:24,060
+Só isso, mano. Bom, agora que a gente já tem o nosso usuário encodado
+
+27
+00:01:24,061 --> 00:01:26,080
+aqui, também a gente pode usar essa função pra recomendar.
+
+28
+00:01:26,180 --> 00:01:28,700
+Então, você pode reparar que o nosso recommend, ó, vou até colocar um debugger
+
+29
+00:01:28,701 --> 00:01:31,620
+nele lá, bonitão. Na verdade, é, vamos colocar um debugger bonitão nele.
+
+30
+00:01:32,040 --> 00:01:34,060
+Então, ó, lá no recommend, eu vou dar um debugger nele pra gente ver
+
+31
+00:01:34,061 --> 00:01:36,320
+que ele tá sendo disparado. Então, ó, ele vai treinar. Aí,
+
+32
+00:01:36,440 --> 00:01:38,920
+como estava treinando antes, normal, não tive nenhuma alteração, a gente não está enviando
+
+33
+00:01:38,921 --> 00:01:41,580
+nenhum dado para o treinamento com o usuário vazio, mas quando a gente troca
+
+34
+00:01:41,581 --> 00:01:44,020
+de usuário aqui, vou colocar a Ana Lima, a gente vê que cai lá
+
+35
+00:01:44,021 --> 00:01:46,380
+no debugger e a gente recebe a informação dela. Então, ela tem compras e
+
+36
+00:01:46,381 --> 00:01:48,760
+assim por diante. Então, beleza, vamos voltar para o nosso código.
+
+37
+00:01:48,960 --> 00:01:50,940
+E agora você já até entendeu a lógica, né? A gente tem que transformar
+
+38
+00:01:50,941 --> 00:01:53,660
+ele num vetor e mandar para o para o nosso treinamento,
+
+39
+00:01:53,760 --> 00:01:55,820
+para o nosso modelo. Então vai ser user vector,
+
+40
+00:01:56,200 --> 00:01:59,520
+ou user tensor, talvez seja melhor chamar. Vai ser encode user.
+
+41
+00:01:59,900 --> 00:02:02,120
+Vai ser o quê? Vai ser o nosso user e o context. E a
+
+42
+00:02:02,121 --> 00:02:05,340
+gente já, Aqui o context não existe, tem que ser o global context.
+
+43
+00:02:05,520 --> 00:02:07,980
+E o data sync. Vamos colocar um debug aí para ver se ele,
+
+44
+00:02:08,000 --> 00:02:09,980
+E aí eu quero passar um usuário que não tem compras, vamos ver se
+
+45
+00:02:09,981 --> 00:02:12,120
+ele vai funcionar para essa alteração que a gente fez. Então eu vou salvar,
+
+46
+00:02:12,720 --> 00:02:15,540
+vamos colocar lá, o debugger continuou, eu vou, depois que ele terminar o treinamento
+
+47
+00:02:15,541 --> 00:02:17,640
+é claro, eu vou clicar aqui e vou selecionar o usuário que não tem
+
+48
+00:02:17,641 --> 00:02:20,040
+compras. E ó, agora a gente tem o TimeStore dele lá bonitão.
+
+49
+00:02:20,300 --> 00:02:22,340
+A única coisa que a gente tem dado aqui é a idade dele que
+
+50
+00:02:22,341 --> 00:02:25,020
+a gente quer aí que ele compare com quem tiver a idade. Beleza? Mas,
+
+51
+00:02:25,220 --> 00:02:27,480
+vou dar um play, se eu selecionar a AnaLima, a gente vê que o
+
+52
+00:02:27,481 --> 00:02:30,100
+tensor dela agora tá diferente, ó. Ela tem outros pesos aqui que a gente
+
+53
+00:02:30,101 --> 00:02:32,700
+trabalha, né? Você pode ver que tem vários em zero, porque é a cor
+
+54
+00:02:32,701 --> 00:02:34,760
+e outros parâmetros que a gente tá usando. Perfeito!
+
+55
+00:02:34,860 --> 00:02:36,620
+Então, o que que eu vou fazer? Eu vou comentar a explicação aqui pra
+
+56
+00:02:36,621 --> 00:02:39,180
+você lembrar o que que a gente tá fazendo. Então, ó, vai converter o
+
+57
+00:02:39,181 --> 00:02:41,620
+usuário aí pra, features que a gente quer né, então vai normalizar,
+
+58
+00:02:41,820 --> 00:02:44,260
+na verdade aqui ó, o preço não vai normalizar né, preço é ignorado,
+
+59
+00:02:44,740 --> 00:02:47,800
+idade normalizada e categorias aí ignoradas,
+
+60
+00:02:48,220 --> 00:02:52,000
+perfeito? Transforma as informações do usuário numérico pra teinar o modelo.
+
+61
+00:02:52,260 --> 00:02:55,020
+Que que a gente pode fazer agora? Agora a gente começa aí o pós-processamento
+
+62
+00:02:55,021 --> 00:02:58,320
+né, então const input, que que a gente vai mandar aí pra nossa predição,
+
+63
+00:02:58,440 --> 00:03:01,940
+né. Primeiro, eu vou fazer o seguinte, se esse, se o nosso módulo,
+
+64
+00:03:01,941 --> 00:03:03,660
+deixa eu ver se a gente tá acertando ele como nu quando inicializa, eu
+
+65
+00:03:03,661 --> 00:03:05,840
+vou acertar ele como nu, certo? Se ele tiver nu,
+
+66
+00:03:05,920 --> 00:03:08,460
+a gente ignora ele. Então, se não tiver ele, a gente dá um return
+
+67
+00:03:08,461 --> 00:03:10,360
+aí, que a gente não quer nem que ele tente treinar nada aí, porque
+
+68
+00:03:10,361 --> 00:03:12,780
+não tem como treinar, não tem modelo pronto, né. Então, se o modelo estiver
+
+69
+00:03:12,781 --> 00:03:15,440
+pronto, aí a gente vai fazer o que? A gente vai pegar o nosso
+
+70
+00:03:15,441 --> 00:03:19,000
+context, então const context vai ser igual ao global context,
+
+71
+00:03:19,200 --> 00:03:21,340
+e a gente vai fazer o seguinte, vamos trocar aqui para context, e o
+
+72
+00:03:21,341 --> 00:03:24,280
+input primeiro, a gente precisa ir lá no context, em todos os produtos,
+
+73
+00:03:24,380 --> 00:03:27,620
+então products.map, e a gente vai pegar os vetores,
+
+74
+00:03:27,840 --> 00:03:30,560
+olha os vetores. Então vai ser os Vectors, tá em Vector ou Vectors,
+
+75
+00:03:30,620 --> 00:03:32,940
+agora não lembra, hein? Vector, vamos ver se tá, acho que é Vectors,
+
+76
+00:03:33,000 --> 00:03:35,060
+hein? Product Vectors, não,
+
+77
+00:03:35,140 --> 00:03:37,140
+não, não, é aqui ó, Vector, é esse cara que a gente quer, o
+
+78
+00:03:37,141 --> 00:03:39,680
+vetor deste produto, né, o tensor deste produto.
+
+79
+00:03:39,780 --> 00:03:42,420
+Então vamos voltar pra onde a gente tá, então a gente vai capturar somente
+
+80
+00:03:42,421 --> 00:03:45,280
+o vetor dele, e aqui a gente vai que vai dar um return e
+
+81
+00:03:45,281 --> 00:03:47,980
+vamos retornar quem? A gente vai trazer o usuário, então vai ser o user
+
+82
+00:03:47,981 --> 00:03:50,940
+tensor. Vamos chamar ele de vector, só pra ele não ficar errando a nomenclatura,
+
+83
+00:03:51,040 --> 00:03:52,340
+né? Pra não chamar de duas coisas diferentes, porque no fim é a mesma
+
+84
+00:03:52,341 --> 00:03:55,600
+coisa, né? Vector. Então vai ser ele e vai ser também o nosso vector.
+
+85
+00:03:55,840 --> 00:03:57,940
+Ou seja, o que a gente tá fazendo? A gente tá comparando esse usuário
+
+86
+00:03:57,941 --> 00:03:59,980
+com todos os produtos, assim a rede vai falar pra gente.
+
+87
+00:04:00,000 --> 00:04:02,440
+Olha, a probabilidade de esse usuário comprar este produto é tanto,
+
+88
+00:04:02,520 --> 00:04:04,720
+esse outro produto é tanto, esse outro produto é tanto também.
+
+89
+00:04:04,960 --> 00:04:07,300
+Então, vou colocar o comentário também, bonitão.
+
+90
+00:04:07,680 --> 00:04:09,760
+Gerado, o comentário gerado pelo nosso GodGPT,
+
+91
+00:04:09,780 --> 00:04:12,060
+né, cara? Colocando aqui pra gente lembrar, porque eu sei que é bastante informação
+
+92
+00:04:12,061 --> 00:04:14,540
+e pode confundir você. Então, ó, ele vai criar as páginas de entrada pra
+
+93
+00:04:14,541 --> 00:04:18,020
+cada produto com catênico usuário. E aí o modelo vai prever o score de
+
+94
+00:04:18,021 --> 00:04:20,940
+compatibilidade daquela pessoa, vai comparar o perfil dela com o produto.
+
+95
+00:04:21,180 --> 00:04:24,440
+Aí a gente faz o que? A gente transforma isso em tensor. Então const
+
+96
+00:04:24,441 --> 00:04:26,500
+input tensor vai ser quem?
+
+97
+00:04:26,760 --> 00:04:28,920
+TF tensor 2D, né?
+
+98
+00:04:28,940 --> 00:04:31,000
+Porque 2D é uma array de arrays, né mano? E aí a gente passa
+
+99
+00:04:31,001 --> 00:04:33,520
+o input. Vamos chamar ele de Inputs, que eu acho que fica melhor,
+
+100
+00:04:33,580 --> 00:04:35,880
+porque são várias entradas, né? Perfeito, coloca um debugger aí só pra ver se
+
+101
+00:04:35,881 --> 00:04:38,220
+não deu erro nenhum, vamos ver lá. Então vamos ver,
+
+102
+00:04:38,260 --> 00:04:40,660
+na hora que a gente selecionar, a gente quer que bata lá e execute
+
+103
+00:04:40,661 --> 00:04:43,440
+o usuário, ó. Aparentemente não aconteceu nada, né? Se a gente olhar o model,
+
+104
+00:04:43,580 --> 00:04:45,780
+cara, a gente esqueceu de dar um return aqui, né? Então lá no configure
+
+105
+00:04:45,781 --> 00:04:47,800
+neural net, depois que a gente cria a rede,
+
+106
+00:04:47,880 --> 00:04:50,020
+ó. A gente tem que dar um return em módulo. Vamos ver se ele
+
+107
+00:04:50,021 --> 00:04:53,940
+vai bater lá agora. Então, beleza. Selecionei Analima. E agora deu um erro.
+
+108
+00:04:54,080 --> 00:04:56,500
+Vamos ver que erro que é esse. Então, lá no nosso recommend,
+
+109
+00:04:56,620 --> 00:04:58,720
+ao invés de products, é o products vector,
+
+110
+00:04:58,820 --> 00:05:00,720
+né? Que a gente colocou lá no contexto, que é o cara que tem
+
+111
+00:05:00,721 --> 00:05:03,520
+o vetor, né? Não é no products, é no products vectors. Beleza.
+
+112
+00:05:03,620 --> 00:05:05,800
+Vou dar um salto. Vamos ver se ele vai conseguir transformar.
+
+113
+00:05:05,920 --> 00:05:08,420
+Então, rodei, vou selecionar alguém. Agora sim,
+
+114
+00:05:08,680 --> 00:05:10,840
+agora viu o input tensor. Não tem erro nenhum,
+
+115
+00:05:10,960 --> 00:05:13,360
+significa que avançamos. Então, beleza, já temos os vetores.
+
+116
+00:05:13,500 --> 00:05:16,160
+Eu vou até adicionar um comentário aqui, para a gente se ligar dessa parte.
+
+117
+00:05:16,580 --> 00:05:18,700
+Vou colocar aqui, vou colocar em cima para ficar mais fácil.
+
+118
+00:05:18,840 --> 00:05:21,700
+Então, qual que é a explicação? Esses vetores não é ideal a gente deixar
+
+119
+00:05:21,701 --> 00:05:24,240
+em memória, né? Imagina, a gente tá fazendo uma comparação entre todos os usuários
+
+120
+00:05:24,241 --> 00:05:26,500
+da base, com todos os produtos. Se a gente tem muitos usuários e muitos
+
+121
+00:05:26,501 --> 00:05:28,820
+produtos, a gente tem um problema de processamento grande aqui. Então,
+
+122
+00:05:28,880 --> 00:05:31,820
+o que a gente geralmente faz? Geralmente, a gente armazena esses produtos aí num
+
+123
+00:05:31,821 --> 00:05:34,360
+banco de vetores. Então, pode ser o Postgres com extensão de vetores,
+
+124
+00:05:34,620 --> 00:05:37,140
+o Neo4j, o Pinecone, o Chrome, etc. E aí o que a gente poderia
+
+125
+00:05:37,141 --> 00:05:40,680
+fazer? Bater nele e perguntar, cara, me traz 200 produtos mais próximos do vetor
+
+126
+00:05:40,681 --> 00:05:44,140
+desse usuário. E aí com ele a gente usaria o módulo predict pra validar
+
+127
+00:05:44,141 --> 00:05:46,400
+aí o score de cada um desses. Pra gente saber qual que é a
+
+128
+00:05:46,401 --> 00:05:50,120
+aproximação a partir do nosso modelo, beleza? Beleza?
+
+129
+00:05:50,200 --> 00:05:52,380
+Então isso aqui é bem importante porque a produção,
+
+130
+00:05:52,540 --> 00:05:54,960
+a gente porta um monte de dados aqui e pode realmente dar problema.
+
+131
+00:05:55,180 --> 00:05:57,940
+Perfeito, perfeito. Então agora a gente já tem os produtos,
+
+132
+00:05:58,040 --> 00:06:00,100
+já tem o vetor dos produtos e a gente já tá fazendo o vetor
+
+133
+00:06:00,101 --> 00:06:02,200
+da pessoa que a gente tá querendo recomendar os produtos também.
+
+134
+00:06:02,300 --> 00:06:04,920
+Então o que a gente falta agora? Executar o modelo. Vamos executar esse modelo
+
+135
+00:06:04,921 --> 00:06:07,660
+então. Então como é que a gente faz? Vou colocar aqui, const predictions,
+
+136
+00:06:07,880 --> 00:06:11,760
+vai lá. e aí se igual a underline model.predict e aí a gente passa
+
+137
+00:06:11,761 --> 00:06:15,640
+quem? o input tensor e aí pra gente ver os scores vai ser quem?
+
+138
+00:06:15,880 --> 00:06:19,780
+vai ser o nosso predictions.datasync e aí a gente pode atar um debugger aqui
+
+139
+00:06:19,781 --> 00:06:22,020
+pra gente ver se ele está funcionando se a gente não teve nenhum erro
+
+140
+00:06:22,021 --> 00:06:24,140
+então ele vai treinar o modelo treinou o modelo, geralmente a gente Vamos ficar
+
+141
+00:06:24,141 --> 00:06:26,720
+treinando o modelo sempre, que é só um exemplo pra gente. Ana Lima veio
+
+142
+00:06:26,721 --> 00:06:29,040
+lá e ele trouxe os scores pra ela, só que pô mano,
+
+143
+00:06:29,080 --> 00:06:31,240
+trouxe os scores aqui nos números bem estranhos,
+
+144
+00:06:31,280 --> 00:06:33,220
+né. O que que a gente faz aqui no nosso caso? Agora a gente
+
+145
+00:06:33,221 --> 00:06:35,420
+vai fazer o depara, né. Ele vai trazer na ordem que a gente passou
+
+146
+00:06:35,421 --> 00:06:37,280
+os produtos. E aí por isso que a gente teve que manter aí os
+
+147
+00:06:37,281 --> 00:06:39,980
+metadados do produto pra gente exibir aí o nome desses produtos.
+
+148
+00:06:40,000 --> 00:06:43,700
+Então bora lá, vamos só adicionar alguns comentários né mano,
+
+149
+00:06:43,820 --> 00:06:46,020
+então ó, vou colocar aqui ó, o nosso tensor 2D,
+
+150
+00:06:46,220 --> 00:06:48,240
+então pra ele converter os pares de produto em único tensor,
+
+151
+00:06:48,480 --> 00:06:51,180
+depois ele vai rodar o modelo pra fazer a predição,
+
+152
+00:06:51,400 --> 00:06:53,800
+então ó, roda a rede neural, traz a pontuação,
+
+153
+00:06:53,880 --> 00:06:55,980
+quanto maior o valor, maior a probabilidade dele queira aquele produto.
+
+154
+00:06:56,000 --> 00:07:00,520
+depois a gente extrai em formato de javascript e converte do tensor para
+
+155
+00:07:00,521 --> 00:07:02,460
+o javascript que a gente quer e agora chegou a hora de a gente
+
+156
+00:07:02,461 --> 00:07:04,680
+fazer um mapeamento das recomendações mesmo então,
+
+157
+00:07:04,980 --> 00:07:09,960
+cont recommendations vai ser igual ao nosso context product vectors.map
+
+158
+00:07:09,961 --> 00:07:12,580
+então aqui a gente tem a entry e o index A entry é o
+
+159
+00:07:12,581 --> 00:07:14,900
+item, né? Então, vou colocar aqui item, pra ficar melhor. Então, a gente vai
+
+160
+00:07:14,901 --> 00:07:17,360
+manter o nosso entry ponto, Pera aí, vou retornar um JSON.
+
+161
+00:07:17,740 --> 00:07:20,260
+Aí, a gente mantém todos os dados do entry ponto meta, porque é onde
+
+162
+00:07:20,261 --> 00:07:23,400
+estão, do nosso item ponto meta, porque é onde estão os dados aí do
+
+163
+00:07:23,401 --> 00:07:25,820
+próprio cliente, do próprio produto, né? Aí, a gente vai colocar o name,
+
+164
+00:07:25,980 --> 00:07:29,080
+que vai ser o entry, Opa, vai ser o item ponto .name e a
+
+165
+00:07:29,081 --> 00:07:30,800
+gente vai ter também o score, e aí o score a gente vai fazer
+
+166
+00:07:30,801 --> 00:07:33,180
+a partir do índice, então é os scores que a gente já retornou,
+
+167
+00:07:33,240 --> 00:07:36,180
+na posição do índex, então vou até comentar aqui também,
+
+168
+00:07:36,340 --> 00:07:38,840
+aqui que está a previsão do modelo para este produto,
+
+169
+00:07:39,120 --> 00:07:41,300
+e aí o que a gente pode fazer, vamos ordenar eles pelo score,
+
+170
+00:07:41,480 --> 00:07:43,580
+então order sorted items,
+
+171
+00:07:44,000 --> 00:07:46,300
+Vai ser quem? Vai ser o recommendations.sort.
+
+172
+00:07:46,700 --> 00:07:49,060
+Aí vai ser o a, b, b.score,
+
+173
+00:07:49,280 --> 00:07:52,840
+menos o a.score. Vou até quebrar a linha aqui pra ficar mais bonitinho.
+
+174
+00:07:53,140 --> 00:07:54,920
+E aí o que a gente faz? Cara, agora a gente só precisa disparar,
+
+175
+00:07:55,020 --> 00:07:58,220
+né? Então, ó, pra disparar a gente tinha aqui, ó, o progressUpdate e tem
+
+176
+00:07:58,221 --> 00:07:59,960
+até um evento, que eu acho que nem tá mapeado aqui, ó, que é
+
+177
+00:07:59,961 --> 00:08:02,300
+o recommendations recommend, ou seja, na hora que a gente terminar a gente só
+
+178
+00:08:02,301 --> 00:08:05,060
+dispara neste canal. Caraca, será que já vão terminar?
+
+179
+00:08:05,280 --> 00:08:07,800
+Vamos ver então, vamos ver se vai funcionar, se vai fazer sentido todo esse
+
+180
+00:08:07,801 --> 00:08:10,020
+trabalho. Então agora que a gente tem o sort de itens,
+
+181
+00:08:10,460 --> 00:08:13,360
+eu vou chamar o postMessage, o que a gente vai postar nesse postMessage aí?
+
+182
+00:08:13,480 --> 00:08:15,980
+A gente vai postar o recommend, a gente pode passar também o user.
+
+183
+00:08:16,000 --> 00:08:19,920
+e o Recommendations vai ser o nosso Sorted Items.
+
+184
+00:08:20,300 --> 00:08:23,180
+E agora, vamos ver se vai funcionar. Agora é a hora da verdade.
+
+185
+00:08:23,320 --> 00:08:26,260
+Então, salvei. Ele vai treinar o modelo. Vou deixar esse aqui menorzinho pra gente
+
+186
+00:08:26,261 --> 00:08:29,160
+ver como vai funcionar. Perfeito. Então, o que a gente quer ver é esses
+
+187
+00:08:29,161 --> 00:08:31,240
+caras aqui sendo ordenados de acordo com o que a gente altera os usuários.
+
+188
+00:08:31,340 --> 00:08:33,420
+Então, eu vou trocar O Zezinho. Opa!
+
+189
+00:08:33,700 --> 00:08:37,020
+Vou até minimizar isso aqui, mano. Então, ó. O Zezinho tem 30 anos e
+
+190
+00:08:37,021 --> 00:08:39,620
+aqui o nosso algoritmo respondeu que a calça jeans é o melhor pra ele.
+
+191
+00:08:39,700 --> 00:08:42,740
+Então, vamos ver lá na nossa base de dados de compra se alguém que
+
+192
+00:08:42,741 --> 00:08:45,300
+comprou esse item chega perto dos 30 anos mesmo.
+
+193
+00:08:45,400 --> 00:08:47,980
+Então, ó. Calça jeans. Opa! Camila, exatamente 30 anos.
+
+194
+00:08:48,000 --> 00:08:50,600
+A Eduarda, 28, então também tem calçadinha,
+
+195
+00:08:50,680 --> 00:08:52,940
+então a probabilidade é bem alta, os dois teve esse. O que mais que
+
+196
+00:08:52,941 --> 00:08:54,960
+ele recomendou? Tênis esportivo. Vamos dar uma olhada.
+
+197
+00:08:55,380 --> 00:08:57,420
+Tênis esportivo. Duas pessoas compraram,
+
+198
+00:08:57,500 --> 00:08:59,960
+então a primeira, 28, Eduarda, e a segunda foi o Diego.
+
+199
+00:09:00,080 --> 00:09:03,060
+O Diego tá próximo também, tem 22 de idade,
+
+200
+00:09:03,100 --> 00:09:06,400
+e ele também comprou. o tênis esportivo. Então, acredito que está próximo também.
+
+201
+00:09:06,760 --> 00:09:09,000
+E o que que aconteceria se a gente comprasse, por exemplo, um eletrônico?
+
+202
+00:09:09,060 --> 00:09:11,500
+Vamos comprar, sei lá, vou comprar dois fones de ouvido. E eu vou clicar
+
+203
+00:09:11,501 --> 00:09:14,140
+nesse Run Recommendation aqui, ó. Cliquei nele, ele já reordena,
+
+204
+00:09:14,240 --> 00:09:16,280
+porque o nosso modelo já está treinado, já está executado.
+
+205
+00:09:16,540 --> 00:09:18,640
+E aí, ó, o que que aconteceu, cara? Ele ordenou aqui por eletrônicos,
+
+206
+00:09:18,740 --> 00:09:21,260
+ó. Olha que da hora. Então, Bom, se eu comprei dois fones de ouvido,
+
+207
+00:09:21,320 --> 00:09:23,740
+primeiro eu tenho uma grande probabilidade de comprar um outro fone de ouvido e
+
+208
+00:09:23,741 --> 00:09:26,000
+eu posso ser que eu queira uma caixa de som bluetooth pra escutar ela
+
+209
+00:09:26,001 --> 00:09:28,520
+no fone de ouvido, pode ser que eu queira um relógio inteligente pra dar
+
+210
+00:09:28,521 --> 00:09:31,260
+play pause na música e pode ser que eu queira um tênis esportivo pra
+
+211
+00:09:31,261 --> 00:09:33,760
+andar por aí, né? Bom, o que que a gente pode fazer mais?
+
+212
+00:09:33,840 --> 00:09:35,980
+A gente pode trocar os usuários, ó. Vou lá na Ana Lima, ó. Olha
+
+213
+00:09:35,981 --> 00:09:38,400
+como como já mudou aqui a ordenação dela. Vou trocar aqui,
+
+214
+00:09:38,440 --> 00:09:40,800
+por exemplo, pro Bruno. Fone de ouvido, caixa de som, eletrônico.
+
+215
+00:09:40,880 --> 00:09:42,780
+Por quê? Porque ele já comprou um fone de ouvido e ele já comprou
+
+216
+00:09:42,781 --> 00:09:45,200
+uma caixa de som Bluetooth. Vamos ver alguém que tem uma idade diferente?
+
+217
+00:09:45,680 --> 00:09:48,920
+Ó, o Diego tem 22 anos. Ele comprou eletrônicos e tênis.
+
+218
+00:09:49,180 --> 00:09:52,600
+Então apareceu eletrônicos, apareceu vestuário. Se eu remover todo o todos os itens dele
+
+219
+00:09:52,601 --> 00:09:55,440
+aqui, vamos ver o que que acontece, então agora o que que aconteceu,
+
+220
+00:09:55,700 --> 00:09:58,780
+ele trocou a ordenação, mas lembra que ele já foi treinado na nossa base
+
+221
+00:09:58,781 --> 00:10:01,440
+de dados, né, então ele foi treinado, ele vai procurar aí quem tinha exatamente
+
+222
+00:10:01,441 --> 00:10:04,540
+a idade dele, provavelmente quem tinha o tênis esportivo aí vai aparecer também,
+
+223
+00:10:04,860 --> 00:10:07,780
+muito legal né, se você quiser usuário vazio que não foi usado aqui na
+
+224
+00:10:07,781 --> 00:10:10,020
+nossa base de de treinamento, você pode fazer vários testes aí, mano. Então,
+
+225
+00:10:10,060 --> 00:10:12,500
+sei lá, vamos comprar um óculos de sol e vamos mandar ele rodar a
+
+226
+00:10:12,501 --> 00:10:15,380
+recomendação. Então ó, óculos de sol, veio calça jeans,
+
+227
+00:10:15,660 --> 00:10:17,440
+não sei porque calça jeans, vamos olhar na nossa base de dados, ó, vou
+
+228
+00:10:17,441 --> 00:10:19,600
+dar um CTRL F, vou colocar calça jeans aí. Então,
+
+229
+00:10:19,760 --> 00:10:22,940
+ele tinha óculos de sol, vamos ver, ó, essa pessoa aqui é a Eduarda,
+
+230
+00:10:23,040 --> 00:10:25,520
+qual é a idade dele, ó, a idade dele é 30, Bom, a Camila
+
+231
+00:10:25,521 --> 00:10:28,720
+tem 30, comprou essa calça jeans, e a outra pessoa é a Eduarda,
+
+232
+00:10:28,800 --> 00:10:31,440
+que comprou tanto a calça jeans quanto o tênis esportivo,
+
+233
+00:10:31,480 --> 00:10:34,640
+né, então óculos de sol aparentemente nem caiu aqui pra execução dele,
+
+234
+00:10:34,680 --> 00:10:37,400
+né. Claro que a gente tem que lembrar que não é porque uma pessoa
+
+235
+00:10:37,401 --> 00:10:39,980
+comprou que ele exatamente vai ter ela, às vezes ele faz a distribuição e
+
+236
+00:10:39,981 --> 00:10:41,520
+não do que que é a média, né, do que que ele tá entendendo,
+
+237
+00:10:41,580 --> 00:10:44,940
+e claro, a gente não tem base de dados suficiente pra criar um supersistema
+
+238
+00:10:44,941 --> 00:10:48,080
+de recomendação aqui, mas você vê que já tá funcionando lindo e tá funcionando
+
+239
+00:10:48,081 --> 00:10:51,020
+no navegador. Quão incrível é isso aqui funcionando direto no navegador.
+
+240
+00:10:51,100 --> 00:10:53,840
+Então, agora, eu quero que você volte lá pro seu código,
+
+241
+00:10:53,960 --> 00:10:57,040
+vou adicionar o último comentário aqui pra gente. Adicionei o último comentário,
+
+242
+00:10:57,340 --> 00:11:00,620
+e eu quero que você agora volte a esse código e revise cada linha.
+
+243
+00:11:00,780 --> 00:11:03,500
+Abre o chat IPT, abre o Google e sai perguntando qualquer outra dúvida que
+
+244
+00:11:03,501 --> 00:11:05,940
+você tem mais específica do código e faz perguntas, pô, e se tivesse uma
+
+245
+00:11:05,941 --> 00:11:08,520
+categoria, por exemplo, de estado, de cidade que essa pessoa muda,
+
+246
+00:11:08,580 --> 00:11:11,160
+o que esse código mudaria? Claro, você pode usar aqui a aba de comentários,
+
+247
+00:11:11,460 --> 00:11:13,700
+você pode usar a nossa comunidade. do Discord pra fazer essas perguntas, mas assim
+
+248
+00:11:13,701 --> 00:11:15,740
+é legal que a gente vai aprendendo. Então, pô, eu fiz aqui um sistema
+
+249
+00:11:15,741 --> 00:11:18,680
+de recomendação de produtos pra usuários. Mas se eu quisesse fazer de filmes,
+
+250
+00:11:18,760 --> 00:11:21,980
+o que esse código mudaria? Pô, copia e cola esses códigos aí nessas reais
+
+251
+00:11:21,981 --> 00:11:24,140
+que você já vem trabalhando, porque dessa forma é que você vai aprendendo,
+
+252
+00:11:24,260 --> 00:11:25,980
+tirando dúvidas e melhorando o seu código.

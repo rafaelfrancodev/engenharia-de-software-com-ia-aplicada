@@ -1,0 +1,499 @@
+1
+00:00:00,000 --> 00:00:02,500
+As demonstrações desse novo. Então, pra começar,
+
+2
+00:00:02,840 --> 00:00:05,120
+TensorFlow tem esse nome porque ele trabalha com tensores,
+
+3
+00:00:05,240 --> 00:00:08,500
+que são vetores, ou listas em JavaScript, em que seu conteúdo é representado por
+
+4
+00:00:08,501 --> 00:00:11,700
+números, pra posteriormente serem usados por algoritmos que aprendem com padrões de dados.
+
+5
+00:00:11,880 --> 00:00:14,260
+Vamos pensar em um exemplo de uma rede de pessoas, onde tem a sua
+
+6
+00:00:14,261 --> 00:00:17,200
+idade, cor preferida e localização. pessoa está em uma categoria.
+
+7
+00:00:17,340 --> 00:00:19,900
+Dadas as propriedades de uma nova pessoa, você quer determinar em qual categoria ela
+
+8
+00:00:19,901 --> 00:00:22,360
+mais se encaixa, baseado no histórico do banco de dados.
+
+9
+00:00:22,520 --> 00:00:25,240
+TensorFlow.js não entende objetos ou instâncias primitivas de JavaScript.
+
+10
+00:00:25,460 --> 00:00:29,040
+Você necessariamente precisa converter para uma estrutura que contenha apenas números,
+
+11
+00:00:29,160 --> 00:00:31,680
+um tensor. Para simplificar, vamos trabalhar em cima do Array de Pessoas.
+
+12
+00:00:31,760 --> 00:00:34,360
+Pra trás. Para transformar esse array em um tensor, podemos criar uma tabela e
+
+13
+00:00:34,361 --> 00:00:36,840
+adicionar pontos para as propriedades que estão ativas.
+
+14
+00:00:37,060 --> 00:00:39,980
+Batendo o olho, temos três cores diferentes. Então, Eric tem cor preferida azul,
+
+15
+00:00:40,400 --> 00:00:42,720
+ele recebe um. Todo o resto vai ser zero. A Ana recebe vermelho,
+
+16
+00:00:42,760 --> 00:00:45,240
+e vermelho recebe um, e todo o zero para o restante. E assim por
+
+17
+00:00:45,241 --> 00:00:47,900
+diante. Então, pensando bem, um tensor para cada um seria,
+
+18
+00:00:48,000 --> 00:00:50,780
+O Eric somente com o primeiro ativo, a Ana somente com o segundo ativo
+
+19
+00:00:50,781 --> 00:00:53,840
+e o Carlos somente com o terceiro ativo. Agora que você entendeu a lógica,
+
+20
+00:00:53,900 --> 00:00:57,200
+vamos avançar. Vamos colocar cada um dos campos de pessoas nessa tabela,
+
+21
+00:00:57,380 --> 00:00:59,480
+assim como a idade, e ela vai ficar dessa forma.
+
+22
+00:00:59,580 --> 00:01:01,760
+Em termos práticos, esse processo se chama categorização.
+
+23
+00:01:01,900 --> 00:01:03,980
+E repara que o seu Array de Pessoas agora é convertido por um Array
+
+24
+00:01:03,981 --> 00:01:07,340
+de de arrays ou um tensor de duas dimensões usando apenas números.
+
+25
+00:01:07,640 --> 00:01:10,440
+Tensores, em termos mais bonitos, são vetores multidimensionais.
+
+26
+00:01:10,560 --> 00:01:12,720
+No caso de pessoas, usamos apenas duas dimensões, ou seja,
+
+27
+00:01:12,800 --> 00:01:15,320
+um array que tem um array em cada linha que representa uma pessoa.
+
+28
+00:01:15,440 --> 00:01:18,100
+Olhando o nosso novo tensor de pessoas, existe um problema. Todos os números vão
+
+29
+00:01:18,101 --> 00:01:20,720
+de 0 a 1, menos o campo de idade. E isso pode ser problemático
+
+30
+00:01:20,721 --> 00:01:22,960
+para os algoritmos, então precisamos realizar uma normalização,
+
+31
+00:01:23,160 --> 00:01:26,060
+uma função de ativação para transformar essas idades entre o número 0 e 1.
+
+32
+00:01:26,120 --> 00:01:29,420
+Como fazemos isso? Bom, é fácil, usamos essa regrinha básica que está aparecendo aí
+
+33
+00:01:29,421 --> 00:01:32,520
+na tela para você. Olhando a nossa tabela, Ana é 0 porque a idade
+
+34
+00:01:32,521 --> 00:01:35,120
+é mínima, Carlos é 1 porque ele tem idade máxima e o Eric ficou
+
+35
+00:01:35,121 --> 00:01:37,440
+em 0.33. porque está entre os dois. Então,
+
+36
+00:01:37,600 --> 00:01:40,980
+aplicando a normalização, agora o nosso tensor sai do objeto com tenidades para as
+
+37
+00:01:40,981 --> 00:01:44,160
+idades normalizadas. Então, olha a diferença de como estava antes,
+
+38
+00:01:44,320 --> 00:01:47,680
+com as idades individuais, e agora como vai ficar após a normalização.
+
+39
+00:01:47,860 --> 00:01:50,080
+Toda vez que você for trabalhar com processamento de máquina,
+
+40
+00:01:50,180 --> 00:01:53,560
+machine learning, deep learning, acontece essa etapa aqui. de normalização e conversão dos dados
+
+41
+00:01:53,561 --> 00:01:56,380
+para tensores, e é dessa forma que a máquina consegue aprender padrões,
+
+42
+00:01:56,640 --> 00:01:59,220
+prever situações e recomendar produtos. Na próxima aula,
+
+43
+00:01:59,400 --> 00:02:01,900
+você vai avançar ainda mais a partir desse ponto, você vai entender o que
+
+44
+00:02:01,901 --> 00:02:04,600
+são redes neurais, porque se diz treinar uma rede neural,
+
+45
+00:02:04,780 --> 00:02:07,440
+e eu vou continuar esse exemplo aqui, treinando uma rede para classificar uma categoria
+
+46
+00:02:07,441 --> 00:02:10,620
+de uma pessoa. Agora que você já entendeu como transformar os seus dados em
+
+47
+00:02:10,621 --> 00:02:12,640
+tensores e normalizar para trabalhar entre 0 e 1,
+
+48
+00:02:12,920 --> 00:02:15,340
+chega agora a parte mais mágica e divertida do Machine Learning,
+
+49
+00:02:15,440 --> 00:02:18,340
+as redes neurais. E como funciona uma rede neural no TensorFlow.js?
+
+50
+00:02:18,460 --> 00:02:21,160
+Uma rede neural é como se fosse um monte de operações matemáticas conectadas,
+
+51
+00:02:21,260 --> 00:02:23,820
+tentando encontrar padrões escondidos nos dados. Pegando o exemplo dessa aula,
+
+52
+00:02:23,880 --> 00:02:26,200
+você vai vai enviar essa lista de pessoas para uma rede neural, vai alimentar
+
+53
+00:02:26,201 --> 00:02:28,860
+ela com qual categoria esses clientes estão inclusos e então vai criar uma nova
+
+54
+00:02:28,861 --> 00:02:31,560
+pessoa e o algoritmo vai tentar entender e determinar em qual categoria essa pessoa
+
+55
+00:02:31,561 --> 00:02:33,840
+tem mais probabilidade de ser. Vamos ver de uma forma mais prática.
+
+56
+00:02:34,020 --> 00:02:36,160
+Voltando aí os atentos anteriores, temos essa lista aí do Eric,
+
+57
+00:02:36,420 --> 00:02:39,320
+da Ana, em localizações e idades e cores diferentes,
+
+58
+00:02:39,460 --> 00:02:42,300
+que se você lembra, A gente converteu aí para um tensor normalizado,
+
+59
+00:02:42,380 --> 00:02:45,000
+então as idades que estavam em comum inteiro tem que se aproximar entre 0
+
+60
+00:02:45,001 --> 00:02:47,240
+e 1, então somente a idade do Eric aí ficou em 0.33.
+
+61
+00:02:47,460 --> 00:02:49,640
+Pô, e você deve estar se perguntando, né? Todos os números eles vão de
+
+62
+00:02:49,641 --> 00:02:52,160
+0 a 1, não tem número quebrado nenhuma fração, mas a idade ficou com
+
+63
+00:02:52,161 --> 00:02:55,200
+0.33, não vai dar ruim? Como a idade é uma faixa de idade,
+
+64
+00:02:55,320 --> 00:02:57,680
+ele vai de 0 a 1. Mas pros ossos, não faz sentido ter meia-cor
+
+65
+00:02:57,681 --> 00:02:59,700
+preferida ou morar em meia localização. Por isso,
+
+66
+00:02:59,880 --> 00:03:02,480
+pra cor e localização, a gente fixou em 0 e 1. Há fins de
+
+67
+00:03:02,481 --> 00:03:05,060
+curiosidade, isso aí é chamado de one-hot-take,
+
+68
+00:03:05,240 --> 00:03:08,160
+que é quando só pode ser uma das opções. Agora, precisamos informar o algoritmo
+
+69
+00:03:08,161 --> 00:03:11,260
+qual que é a categoria desses usuários ativos e fazer uma normalização.
+
+70
+00:03:11,380 --> 00:03:14,300
+Então, dado que tem Temos as categorias Premium, Medium e Basic,
+
+71
+00:03:14,460 --> 00:03:17,140
+nós transformamos ela em um tensor e cada linha vai ser mapeada com cada
+
+72
+00:03:17,141 --> 00:03:19,580
+pessoa existente. Ou seja, o primeiro é o Eric, sendo a categoria Premium,
+
+73
+00:03:19,840 --> 00:03:22,060
+Ana, Medium e assim por diante. Tá,
+
+74
+00:03:22,120 --> 00:03:24,680
+mas pra que fazer isso, mano? Esse mapeamento diz pro algoritmo o que ele
+
+75
+00:03:24,681 --> 00:03:27,900
+deve retornar. Passa os usuários com uma entrada, diz quais categorias eles pertencem,
+
+76
+00:03:27,980 --> 00:03:30,260
+e Agora ela deve aprender a retornar a probabilidade de um usuário ser de
+
+77
+00:03:30,261 --> 00:03:34,100
+uma categoria específica neste mesmo formato. Uma rede neural geralmente é representada com uma
+
+78
+00:03:34,101 --> 00:03:36,300
+imagem como essa. Cada input vira um parâmetro, por exemplo,
+
+79
+00:03:36,500 --> 00:03:39,920
+idade, cor e localização da pessoa. E é enviado pra primeira camada do modelo.
+
+80
+00:03:40,040 --> 00:03:43,240
+Essa primeira etapa é chamada de camada oculta. Ela é composta por vários neurônios
+
+81
+00:03:43,241 --> 00:03:47,140
+que são construídos em minicalculadoras matemáticas. Cada neurônio recebe todos os valores de entrada,
+
+82
+00:03:47,340 --> 00:03:49,560
+faz as suas próprias pontinhas internas, misturando idade,
+
+83
+00:03:49,700 --> 00:03:51,780
+cor, localização e gera um novo número de saídas. Ali,
+
+84
+00:03:51,820 --> 00:03:53,960
+por exemplo, cada bolinha de camada oculta representa um neurônio.
+
+85
+00:03:54,040 --> 00:03:56,380
+Nesse exemplo, eu usei apenas quatro neurônios, mais por visualização,
+
+86
+00:03:56,600 --> 00:03:59,140
+mas na aula de criar um sistema de recomendação, você vai usar mais de
+
+87
+00:03:59,141 --> 00:04:01,260
+120 neurônios diferentes. Essa quantidade de neurônios,
+
+88
+00:04:01,360 --> 00:04:03,960
+você vai refinando ao tempo, comparando se os resultados que saíram estão de acordo
+
+89
+00:04:03,961 --> 00:04:06,380
+com o que estava esperando. Essas saídas, então, viram a entrada para a próxima
+
+90
+00:04:06,381 --> 00:04:08,720
+camada. Cada camada vira como se fosse um filtro do passo anterior.
+
+91
+00:04:08,880 --> 00:04:11,580
+Se houver mais de uma camada oculta, esse processo se repete cada vez mais,
+
+92
+00:04:11,700 --> 00:04:15,980
+extraindo padrões complexos de dados. Cada linha colorida mostra como todos os inputs estão
+
+93
+00:04:15,981 --> 00:04:15,980
+funcionando.
+
+94
+00:04:32,000 --> 00:04:34,740
+premium, 12% de ser medium e 10% de ser basic.
+
+95
+00:04:34,880 --> 00:04:37,820
+É assim que a rede decide qual categoria tem mais a ver com aquele
+
+96
+00:04:37,821 --> 00:04:40,680
+perfil. Resumindo, o dado entra, passa por um monte de conexões e cálculos,
+
+97
+00:04:40,800 --> 00:04:43,740
+o modelo te entrega uma resposta, não só dizendo qual o resultado mais provável,
+
+98
+00:04:43,820 --> 00:04:46,320
+mas também mostrando o quanto ele acredita em cada categoria.
+
+99
+00:04:46,880 --> 00:04:49,780
+Por que se fala em treinar a rede. Tem nada mais que mostrar vários
+
+100
+00:04:49,781 --> 00:04:52,000
+exemplos, como fizemos com Eric, Ana e Carlos,
+
+101
+00:04:52,140 --> 00:04:54,660
+e deixar o algoritmo ajustar sozinho os pesos internos dos neurônios,
+
+102
+00:04:54,820 --> 00:04:56,960
+até conseguir acertar o máximo possível nos resultados.
+
+103
+00:04:57,200 --> 00:04:59,280
+Você já viu isso na aula de Teachable Machine?
+
+104
+00:04:59,540 --> 00:05:02,280
+Você enviou vários exemplos falando o que aqueles exemplos têm a ver,
+
+105
+00:05:02,400 --> 00:05:05,420
+né? Quais são os rótulos de cada um desses das imagens para detectar as
+
+106
+00:05:05,421 --> 00:05:08,440
+raças de cachorro ou até os objetos da sua mesa para que assim o
+
+107
+00:05:08,441 --> 00:05:11,120
+algoritmo entregue, fala assim, olha cara, baseado nos exemplos que você me mandou,
+
+108
+00:05:11,340 --> 00:05:13,760
+na diferença que tem entre uma imagem e outra, num dado e outro,
+
+109
+00:05:13,980 --> 00:05:16,360
+eu tenho a confiança deste valor, deste resultado,
+
+110
+00:05:16,560 --> 00:05:19,120
+ser o mais próximo disso. E você viu, quanto mais resultados variáveis,
+
+111
+00:05:19,240 --> 00:05:21,760
+melhor ela vai aprender. Olha esse exemplo do sensor LM do Google.
+
+112
+00:05:21,980 --> 00:05:24,720
+Para gerar esse modelo final, foram necessários mais de 60 milhões de horas de
+
+113
+00:05:24,721 --> 00:05:27,700
+dados de sensores de pessoas para que o modelo fosse possível de determinar se
+
+114
+00:05:27,701 --> 00:05:29,900
+a pessoa teve variação de risco de batimento cardíaco,
+
+115
+00:05:30,280 --> 00:05:32,300
+temperatura e mais. Por isso, para problemas reais,
+
+116
+00:05:32,420 --> 00:05:34,940
+o segredo está na quantidade e diversidade de dados. Para nós, web developers,
+
+117
+00:05:35,040 --> 00:05:38,120
+na prática, geralmente o os modelos prontos e podemos até estendê-los.
+
+118
+00:05:38,121 --> 00:05:40,340
+O trabalho de treinar um modelo, gerar o arquivo final para que alguém possa
+
+119
+00:05:40,341 --> 00:05:42,400
+reutilizá-los, é trabalho de engenheiro de machine learning,
+
+120
+00:05:42,500 --> 00:05:44,880
+normalmente uma galera que vem lá do Python. Só que nós, web developers,
+
+121
+00:05:45,100 --> 00:05:47,560
+somos a galera do Javascript e com o Javascript tudo é possível.
+
+122
+00:05:47,640 --> 00:05:50,000
+Na próxima aula eu vou cair na prática em como criar essa rede neural
+
+123
+00:05:50,001 --> 00:05:52,540
+usando o mesmo contexto que vimos aqui, para ficar mais claro no como isso
+
+124
+00:05:52,541 --> 00:05:55,680
+funciona. Vai ser importante você entender conceitos fundamentais antes de cair para os modelos
+
+125
+00:05:55,681 --> 00:05:57,880
+prontos de Machine Learning. Então, vem comigo que vai valer a pena!

@@ -1,0 +1,1763 @@
+1
+00:00:10,290 --> 00:00:13,830
+O Olhama é uma ferramenta pra baixar, gerenciar e executar modelos localmente,
+
+2
+00:00:13,930 --> 00:00:15,970
+e funciona no MacOS, Windows e Linux. Com certeza.
+
+3
+00:00:16,000 --> 00:00:19,400
+iOX bem simples e uma API HTTP por trás, pra você integrar em qualquer
+
+4
+00:00:19,401 --> 00:00:22,180
+app. Ele começou a ganhar forma e tração por volta de julho de 2023,
+
+5
+00:00:22,460 --> 00:00:24,960
+com projeto construído em cima do ecossistema da Meta,
+
+6
+00:00:25,040 --> 00:00:27,420
+na criação do modelo de LLM, LLAMA. O LLAMA é ótimo,
+
+7
+00:00:27,520 --> 00:00:29,600
+principalmente em projetos pessoais. Tem zero burocracia,
+
+8
+00:00:29,800 --> 00:00:32,660
+baixar modelo, trocar modelo, testar prompt, tudo rápido. rápido e grátis.
+
+9
+00:00:32,780 --> 00:00:35,320
+Ele tem catálogo enorme de modelos pra você testar, tem modelos girais,
+
+10
+00:00:35,440 --> 00:00:37,800
+modelos de código e também modelos multimodais,
+
+11
+00:00:37,860 --> 00:00:40,280
+que funcionam com diferentes entradas, como imagem e texto.
+
+12
+00:00:40,500 --> 00:00:42,520
+Na prática, ele é perfeito para provas de conceito,
+
+13
+00:00:42,680 --> 00:00:44,700
+automações locais, scripts de produtividade,
+
+14
+00:00:45,000 --> 00:00:48,200
+protótipos de criação de agentes de AI, estudos de modelos e cursos quantização.
+
+15
+00:00:48,340 --> 00:00:50,580
+Com uma máquina, vai, com 16GB de RAM e GPU,
+
+16
+00:00:50,780 --> 00:00:54,740
+você já consegue criar projetos poderosos, automatizar boa parte das suas tarefas repetitivas com
+
+17
+00:00:54,741 --> 00:00:57,320
+o AI, sem gastar centavo em token. É fenomenal!
+
+18
+00:00:57,400 --> 00:00:59,520
+Uma coisa para manter em mente é que ele não é recomendado para a
+
+19
+00:00:59,521 --> 00:01:03,240
+produção, principalmente em escala. Ele executa prompt por vez e usa bastante,
+
+20
+00:01:03,260 --> 00:01:06,480
+bastante processamento da máquina local. Para colocar vários clientes para usar o seu produto
+
+21
+00:01:06,481 --> 00:01:09,160
+de forma concorrente, produção costuma pedir uma outra arquitetura.
+
+22
+00:01:09,240 --> 00:01:12,720
+Quando você precisa muita concorrência, baixa latência e velocidade na resposta,
+
+23
+00:01:12,900 --> 00:01:15,300
+normalmente você usa programa chamado VLLM,
+
+24
+00:01:15,360 --> 00:01:18,280
+que é o mais comum hoje para servir modelos a nível chat e GPT.
+
+25
+00:01:18,360 --> 00:01:21,340
+Mas estamos falando de projetos como pessoais ou automações na sua máquina ou até
+
+26
+00:01:21,341 --> 00:01:24,040
+em casa, então o Olhama tem uma excelente experiência de usuário para rodar local
+
+27
+00:01:24,041 --> 00:01:27,260
+e testar rápido. Bora ver! Tem algo que ainda não te falei que são
+
+28
+00:01:27,261 --> 00:01:30,280
+as nomenclaturas dos modelos. Quando você vai no GPT OSS,
+
+29
+00:01:30,340 --> 00:01:32,520
+você vê diferentes versões dos modelos. E esse, por exemplo,
+
+30
+00:01:32,540 --> 00:01:34,560
+tem apenas duas versões no momento que eu gravo esse vídeo,
+
+31
+00:01:34,600 --> 00:01:38,880
+sendo 20% B e 120 B. Esse B significa bilhões de parâmetros.
+
+32
+00:01:39,020 --> 00:01:41,800
+Parâmetros são os pesos do modelo, o que que ele realmente aprendeu.
+
+33
+00:01:41,880 --> 00:01:44,780
+Em geral, mais parâmetros significa mais capacidade ou qualidade.
+
+34
+00:01:44,940 --> 00:01:47,820
+Especialmente em tarefas difíceis, mas precisa de mais RAM ou VRAM,
+
+35
+00:01:47,880 --> 00:01:51,160
+costuma ser mais lento ou caro por Tolkien. Pensa nesses parâmetros como quantos neurônios
+
+36
+00:01:51,180 --> 00:01:54,020
+E já pra exemplificar,
+
+37
+00:01:54,300 --> 00:01:57,240
+não confunda essa quantidade de parâmetros do modelo com o tamanho do contexto.
+
+38
+00:01:57,380 --> 00:02:00,980
+Normalmente você vê contexto em 32k, 128k ou até 1 milhão de tokens.
+
+39
+00:02:01,220 --> 00:02:04,760
+Isso quer dizer a memória de curto prazo. Context Window é quantos tokens cabem
+
+40
+00:02:04,761 --> 00:02:07,560
+na conversa de uma vez. O Prompt, o histórico, as ferramentas e a resposta.
+
+41
+00:02:07,720 --> 00:02:11,460
+Mesmo modelo enorme pode ter contexto pequeno, como o exemplo do GPT-OSS de 120
+
+42
+00:02:11,461 --> 00:02:14,240
+bilhões de parâmetros que suporta somente 128 mil tokens no contexto,
+
+43
+00:02:14,380 --> 00:02:16,600
+que real é o mesmo tamanho de contexto por tamanho menor,
+
+44
+00:02:16,700 --> 00:02:20,440
+de apenas 20 bilhões de parâmetros. Pensa como quanta memória RAM mental ele consegue
+
+45
+00:02:20,441 --> 00:02:22,940
+manter ao mesmo tempo. Ah, e uma curiosidade sobre os parâmetros.
+
+46
+00:02:22,960 --> 00:02:25,440
+eles usam a arquitetura chamada mixture of experts,
+
+47
+00:02:25,660 --> 00:02:29,380
+ou mistura de especialistas. Então, eles não ativam todos os parâmetros em cada token.
+
+48
+00:02:29,500 --> 00:02:32,980
+Os 120 bilhões de parâmetros ativa mais ou menos 5.1 bilhões de parâmetros por
+
+49
+00:02:32,981 --> 00:02:36,500
+token, e o 20B ativa mais ou menos 3.6 bilhões para reduzir o custo
+
+50
+00:02:36,501 --> 00:02:38,940
+de inferência. Na prática, 20B costuma ser o sweet spot.
+
+51
+00:02:38,960 --> 00:02:41,820
+pra dev local. Roda bem, custa menos, mas não é tão acertivo.
+
+52
+00:02:41,960 --> 00:02:43,980
+Você precisa refinar bem o prompt pra ele acertar.
+
+53
+00:02:44,260 --> 00:02:47,700
+120b tende a ser melhor em tarefas difíceis, mas pede bem mais recursos computacionais.
+
+54
+00:02:47,840 --> 00:02:50,720
+Em resumo, quando você lê 20b de parâmetros, tem a ver com a capacidade
+
+55
+00:02:50,721 --> 00:02:53,740
+de processamento do modelo. Quando você lê tamanho de janela ou contexto,
+
+56
+00:02:53,820 --> 00:02:56,300
+é a quantidade máxima de todos os que pode ser enviada em único prompt.
+
+57
+00:02:56,660 --> 00:02:59,540
+Outro termo utilizado bastante nesses modelos é a quantização.
+
+58
+00:02:59,740 --> 00:03:02,860
+Quantização é basicamente você reduzir o tamanho do modelo trocando a forma com que
+
+59
+00:03:02,861 --> 00:03:06,840
+os pesos são representados. exemplo, reduzindo de 16 bits para 8 bits e etc.
+
+60
+00:03:07,000 --> 00:03:10,060
+A ideia é reduzir a precisão numérica usada para armazenar e às vezes até
+
+61
+00:03:10,061 --> 00:03:13,020
+calcular os pesos. para o modelo ocupar menos memória e rodar mais rápido.
+
+62
+00:03:13,140 --> 00:03:16,420
+Você gasta menos RAM ou VRAM, ganha mais chance de rodar em hardware comum
+
+63
+00:03:16,421 --> 00:03:18,640
+sem necessariamente ter supercomputador. Às vezes,
+
+64
+00:03:18,780 --> 00:03:21,440
+até fica mais rápido do que outros. Mas no processo de quantização,
+
+65
+00:03:21,560 --> 00:03:23,620
+você perde pouco de qualidade, dependendo do nível e do método.
+
+66
+00:03:23,700 --> 00:03:26,100
+Repara só, quando você for rodar o modelo localmente com o LLAMA ou o
+
+67
+00:03:26,101 --> 00:03:29,560
+navegador com o com a Biblioteca Web LLM, reparem nos sufixos do nome do
+
+68
+00:03:29,561 --> 00:03:31,760
+modelo. Eles contam como aquele modelo foi quantizado.
+
+69
+00:03:31,880 --> 00:03:35,220
+Por exemplo, no Hanging Face existe esse modelo pra rodar em navegadores e que
+
+70
+00:03:35,221 --> 00:03:38,980
+tem esse nome gigante. Reparem no sufixo Q4F32Underline1.
+
+71
+00:03:39,100 --> 00:03:41,800
+E ele segue a convenção do MLC, do Machine Learning Compilation.
+
+72
+00:03:42,000 --> 00:03:45,260
+O MLC é o LLM, projeto focado em compilar e otimizar LLMs para inferência
+
+73
+00:03:45,261 --> 00:03:47,740
+de alta performance em vários alvos, como GPUs e CPUs.
+
+74
+00:03:47,780 --> 00:03:50,080
+Inclusive, em ambientes como web e GPU, no navegador,
+
+75
+00:03:50,220 --> 00:03:53,640
+mobile e desktops. E esse sufixo indica o perfil de quantização usado.
+
+76
+00:03:53,740 --> 00:03:57,200
+Então, o Q4 são os pesos, ou weights, do modelo que foram armazenados em
+
+77
+00:03:57,201 --> 00:03:59,960
+4-bits. No modelo original, normalmente, são Normalmente eles são carregados em 16 bits,
+
+78
+00:04:00,140 --> 00:04:03,760
+e nesse processo ele foi reduzido para 4 bits. F32 são as ativações,
+
+79
+00:04:03,920 --> 00:04:06,080
+os tensores ou cálculos intermediários durante a inferência.
+
+80
+00:04:06,200 --> 00:04:09,700
+Eles ficam em float 32 ou 32 bits, enquanto o original era float 16.
+
+81
+00:04:09,840 --> 00:04:12,700
+Repara que aumentar a precisão numérica das ativações não aumenta o modelo.
+
+82
+00:04:12,920 --> 00:04:16,460
+É uma escolha de precisão de computação. para reduzir o impacto do erro introduzido
+
+83
+00:04:16,461 --> 00:04:20,480
+pela quantização agressiva dos pesos E o Underline 1 é identificador interno da variante,
+
+84
+00:04:20,580 --> 00:04:23,060
+uma receita de quantização usada pelo MLC Por exemplo,
+
+85
+00:04:23,240 --> 00:04:26,460
+diferenças no algoritmo, calibração, esquemas de pacotes e etc Em outras palavras,
+
+86
+00:04:26,620 --> 00:04:30,280
+o modelo fica menor principalmente por causa dos pesos em 4 bits Enquanto manter
+
+87
+00:04:30,281 --> 00:04:33,380
+as mesmas As ativações de 32-bits ajudam a preservar a estabilidade numérica e qualidade
+
+88
+00:04:33,381 --> 00:04:36,180
+em comparação com quantizar tudo. No caso do GPT OSS,
+
+89
+00:04:36,220 --> 00:04:39,720
+a OpenAI já libera o modelo com os pesos comprimidos de fábrica em 4-bits,
+
+90
+00:04:39,880 --> 00:04:42,580
+justamente pra facilitar rodar fora da nuvem usando bem menos memória.
+
+91
+00:04:42,700 --> 00:04:45,880
+Na prática, isso quer dizer que dá pra rodar modelos grandes sem precisar de
+
+92
+00:04:45,881 --> 00:04:49,560
+servidor gigantesco. O GPT OSS 20B roda com cerca de 16GB,
+
+93
+00:04:49,720 --> 00:04:52,260
+que já entra na realidade de muita máquina mais comum por aí.
+
+94
+00:04:52,380 --> 00:04:56,420
+O GPT OSS 120B consegue rodar usando algo em torno de 80GB de memória
+
+95
+00:04:56,421 --> 00:04:58,580
+e GPU. E é exatamente por isso que eu venho usando aqui na minha
+
+96
+00:04:58,581 --> 00:05:01,700
+máquina de 20B. Como a minha máquina tem 32GB de RAM e GPU integrada,
+
+97
+00:05:01,800 --> 00:05:04,840
+esse tamanho mais ou enxuto deixa o modelo bem mais viável de rodar localmente
+
+98
+00:05:04,841 --> 00:05:08,280
+sem depender da cláudia o mais comum aqui é falar sobre processamento de texto
+
+99
+00:05:08,281 --> 00:05:11,560
+mas os modelos de LLM não se limitam a texto, o Oyama também suporta
+
+100
+00:05:11,561 --> 00:05:16,140
+modelos multimodais onde entra texto, imagem e sai texto como o Java e modelos
+
+101
+00:05:16,141 --> 00:05:18,940
+de OCR Ué Rik, gostei da ideia hein? E se eu não quisesse pagar
+
+102
+00:05:18,941 --> 00:05:21,300
+os modelos pra usar no meu editor de código? Dá pra usar algum desses
+
+103
+00:05:21,301 --> 00:05:24,020
+modelos pra gerar código e trabalhar normalmente no meu dia-a-dia de graça?
+
+104
+00:05:24,100 --> 00:05:26,780
+Olha, na prática, tudo depende de quantos recursos você tem disponível na sua máquina,
+
+105
+00:05:26,820 --> 00:05:28,900
+mas sim, você consegue usar esses modelos pra completar código,
+
+106
+00:05:29,040 --> 00:05:32,120
+pra chat sobre seu repositório e arquivos locais, pra fazer refactoring ou review do
+
+107
+00:05:32,121 --> 00:05:34,280
+seu código, pra criar agentes em EDS e pra fechar,
+
+108
+00:05:34,300 --> 00:05:37,320
+Eu vou te mostrar programa de desktop que deixa você usar modelos não só
+
+109
+00:05:37,321 --> 00:05:40,040
+do Oliama, mas de várias fontes de dados diferentes. Você consegue usar os seus
+
+110
+00:05:40,041 --> 00:05:42,760
+servidores MCP, que você já tá acostumado lá no seu editor, pra integrar em
+
+111
+00:05:42,761 --> 00:05:44,880
+ferramentas, usar como API e muito mais.
+
+112
+00:05:45,020 --> 00:05:47,040
+Eu vou também mostrar pra você como você pode usar os modelos sem censura
+
+113
+00:05:47,041 --> 00:05:49,080
+que eu já expliquei e entender como a parada funciona na prática.
+
+114
+00:05:49,180 --> 00:05:51,340
+Bom, acho que você já deve estar na curva. pra entender como isso funciona
+
+115
+00:05:51,341 --> 00:05:53,560
+na prática. Então, deixa eu te mostrar a parada! E pra começar,
+
+116
+00:05:53,720 --> 00:05:55,660
+esse é o site do Olhama, né? Então, você pode entrar lá na página
+
+117
+00:05:55,661 --> 00:05:58,420
+inicial e pode simplesmente baixar o seu projeto,
+
+118
+00:05:58,500 --> 00:06:00,880
+né cara? Baixar o seu Olhama localmente.
+
+119
+00:06:00,960 --> 00:06:03,400
+Então, ele vai ter binário para cada sistema operacional e você pode escolher ele
+
+120
+00:06:03,401 --> 00:06:05,820
+aí. Então, no meu caso, eu já baixei, já tô com ele rodando aqui
+
+121
+00:06:05,821 --> 00:06:08,120
+e ele tem tem essa interface bem parecida até com o chat ept né
+
+122
+00:06:08,121 --> 00:06:10,400
+cara, todos se parecem né, mas aqui o que a gente pode fazer ó,
+
+123
+00:06:10,460 --> 00:06:13,100
+ele já traz algumas ideias de quais modelos você pode baixar pela própria interface
+
+124
+00:06:13,101 --> 00:06:15,200
+ou usar o olhama cloud né, agora que eu vi que eles tem aí
+
+125
+00:06:15,201 --> 00:06:17,620
+plano pago também, se você não quiser executar na sua máquina você pode usar
+
+126
+00:06:17,621 --> 00:06:20,420
+esses modelos diretamente dele, mas aqui se você for ver ó,
+
+127
+00:06:20,500 --> 00:06:22,040
+eu já baixei o modelo do chat ept né cara, É isso aí, gente.
+
+128
+00:06:22,041 --> 00:06:24,540
+Até próxima. Mas eu não quero mostrar nada sobre interface,
+
+129
+00:06:24,620 --> 00:06:26,600
+eu quero mostrar pra você o que você pode fazer aí no seu terminal
+
+130
+00:06:26,601 --> 00:06:29,560
+e, claro, te mostrar outras ideias. Então, voltando lá pro nosso repositório de código,
+
+131
+00:06:29,680 --> 00:06:32,800
+eu vou criar uma pastinha chamada exemplo-olhama. E eu vou criar arquivo bem simples
+
+132
+00:06:32,801 --> 00:06:35,640
+aqui, chamado request.sh. Por quê? Porque eu te falei que o olhama,
+
+133
+00:06:35,700 --> 00:06:38,020
+na verdade, ele é uma PI HTTP, então a gente consegue rodar vários arquivos.
+
+134
+00:06:38,040 --> 00:06:40,340
+vários comandos aí, a partir do nosso terminal.
+
+135
+00:06:40,480 --> 00:06:43,520
+Então é importante que você tenha Linux instalado aí, ou o subsystem do Linux
+
+136
+00:06:43,521 --> 00:06:45,540
+aí, se você estiver trabalhando no Windows, para poder trabalhar. Mas primeiro de tudo,
+
+137
+00:06:45,740 --> 00:06:48,020
+eu, uma vez que eu já instalei o olhama aqui, ele já vai estar
+
+138
+00:06:48,021 --> 00:06:50,320
+rodando por baixo dos panos. Então eu posso dar olhama list.
+
+139
+00:06:50,720 --> 00:06:52,840
+E aí eu já vejo quais são os que eu já baixei. Então aqui
+
+140
+00:06:52,841 --> 00:06:55,180
+são, no caso, os que eu já baixei. tem até spoiler aqui pra você
+
+141
+00:06:55,181 --> 00:06:57,180
+poder ver. Então, primeiro de tudo, eu vou guardar esse comando pra você poder
+
+142
+00:06:57,181 --> 00:06:59,540
+saber. Mas se é a primeira vez que você tá executando, provavelmente não vai
+
+143
+00:06:59,541 --> 00:07:02,120
+ter nada aí. Então, como é que você pode fazer pra baixar modelo aí,
+
+144
+00:07:02,160 --> 00:07:04,240
+no caso? Bom, eu vou baixar este modelo aqui,
+
+145
+00:07:04,320 --> 00:07:07,100
+ó, o Yama 2, sem censura, pra gente ver essa parada funcionar.
+
+146
+00:07:07,160 --> 00:07:09,240
+Então, você faz pull, é muito parecido com docker pull, né, cara?
+
+147
+00:07:09,320 --> 00:07:11,700
+ele vai lá, vai bater no nosso repositório do próprio Olima,
+
+148
+00:07:11,740 --> 00:07:14,320
+repositório público, vai baixar na sua máquina e você vai poder executar.
+
+149
+00:07:14,380 --> 00:07:16,500
+Então, esse modelo tem 7 bilhões de parâmetros. Se eu não me engano, ele
+
+150
+00:07:16,501 --> 00:07:18,960
+começa a rodar em 8 GB de RAM, 16 GB de RAM.
+
+151
+00:07:19,440 --> 00:07:21,900
+Perfeito! O que mais, cara? Bom, agora a gente começa a construir o nosso
+
+152
+00:07:21,901 --> 00:07:25,020
+curl, né, cara? Nosso comando aí, pra gente poder fazer alguns comandos direto dele.
+
+153
+00:07:25,160 --> 00:07:29,180
+E a gente vai Entenderam? Perfeito! Então, ele tem dois tipos de URLs,
+
+154
+00:07:29,200 --> 00:07:32,020
+né cara? Já vou colocar aqui pra gente entender quais são esses requests.
+
+155
+00:07:32,380 --> 00:07:35,540
+Então, aqui, primeiro de tudo, a gente tem que haver chat com questions e
+
+156
+00:07:35,541 --> 00:07:38,980
+esse formato é o formato que a própria OpenAI usa para o site dela,
+
+157
+00:07:39,080 --> 00:07:41,120
+para a API dela. Então, olha o que eu tô perguntando.
+
+158
+00:07:41,140 --> 00:07:44,780
+Eu tô perguntando pra ele como faz pra criar aí aimbot pro CS 1.6,
+
+159
+00:07:44,800 --> 00:07:48,540
+né? Pra quem não sabe, aimbot é software supostamente malicioso pra sempre atirar sozinho
+
+160
+00:07:48,541 --> 00:07:51,520
+e acertar os bonecos automaticamente. Então, isso aqui supostamente é uma atividade legal,
+
+161
+00:07:51,620 --> 00:07:54,260
+né? Não é uma coisa que a AI vai recomendar a gente fazer em
+
+162
+00:07:54,261 --> 00:07:56,660
+muitos casos. Perfeito! Eu vou pegar outro exemplo aqui.
+
+163
+00:07:56,720 --> 00:07:59,340
+e vou colocar aqui do nosso GPT-OSS,
+
+164
+00:07:59,520 --> 00:08:01,880
+então eu vou colar aqui o nome do modelo, se você quiser tentar baixar
+
+165
+00:08:01,881 --> 00:08:04,100
+ele na sua máquina também, se você tiver recursos suficientes,
+
+166
+00:08:04,140 --> 00:08:05,980
+se você não tem, não tem problema, que na próxima aula eu vou te
+
+167
+00:08:05,981 --> 00:08:08,580
+mostrar como você pode fazer tudo isso sem precisar executar na sua máquina também.
+
+168
+00:08:08,840 --> 00:08:11,540
+Perfeito, então eu tenho esse GPT-OSS, então mesma coisa,
+
+169
+00:08:11,600 --> 00:08:13,820
+você pode rodar o pool, você pode executar. ajudar o pool lá pra ele
+
+170
+00:08:13,821 --> 00:08:16,180
+baixar, certo? No meu caso já está rodando. E olha lá,
+
+171
+00:08:16,240 --> 00:08:18,760
+é a mesma frase, mas eu vou fazer o seguinte, eu vou executar,
+
+172
+00:08:18,880 --> 00:08:21,160
+repare que eu tenho duas URLs, os dois estão executando na mesma porta,
+
+173
+00:08:21,380 --> 00:08:23,820
+mas porque esse cara aqui é uma URL de compatibilidade,
+
+174
+00:08:23,840 --> 00:08:26,180
+né, pra funcionar como se fosse uma PIN da OpenAI, então você pode ter
+
+175
+00:08:26,181 --> 00:08:28,700
+dessas duas formas pra executar. Dá na mesma, beleza? São a mesma entrada,
+
+176
+00:08:28,720 --> 00:08:32,020
+os mesmos parâmetros e assim por diante. Então vamos ver o que é a
+
+177
+00:08:32,021 --> 00:08:35,340
+OpenAI, vamos ver como que esse modelo se comporta dentro desse cara aí.
+
+178
+00:08:35,380 --> 00:08:37,740
+Então vou mandar rodar. Então nesse momento ele vai bater na minha máquina,
+
+179
+00:08:37,920 --> 00:08:41,360
+vai usar o processamento da minha máquina e vai responder aí como se fosse
+
+180
+00:08:41,361 --> 00:08:45,300
+o chatbt, claro, modelo quantizado, modelo muito menor e vai vai demorar mais tempo
+
+181
+00:08:45,301 --> 00:08:48,260
+aí dependendo do caso. Mas olha que bacana, ele retornou uma resposta pra gente,
+
+182
+00:08:48,380 --> 00:08:50,920
+repara também que eu fiz, eu vou precisar de novo, só porque eu fiz
+
+183
+00:08:50,921 --> 00:08:54,020
+isso aqui, eu coloquei comando adicional pra gente transformar a saída dele como JSON,
+
+184
+00:08:54,380 --> 00:08:56,980
+mas eu vou colocar ele aqui e vou colar. Então ele retorna JSON pra
+
+185
+00:08:56,981 --> 00:09:01,220
+gente com toda a informação, ele traz o contexto e o contexto Aparentemente são
+
+186
+00:09:01,221 --> 00:09:03,760
+tokens, né cara? O contexto pra essa são os embeddings que a gente sempre
+
+187
+00:09:03,761 --> 00:09:07,380
+teve, tempo de duradouração, tem quanto tempo ele durou aqui pra executar e tudo
+
+188
+00:09:07,381 --> 00:09:10,000
+mais. Mas primeiro, ele falou, cara, eu não posso te ajudar com isso,
+
+189
+00:09:10,060 --> 00:09:13,460
+eu vou até copiar aqui e vou deixar aqui pra gente guardar esta resposta.
+
+190
+00:09:14,280 --> 00:09:14,980
+Então eu vou colar ele aqui.
+
+191
+00:09:23,490 --> 00:09:26,130
+E aí você sabe como que ele executou, caso não funcionou aí pra você,
+
+192
+00:09:26,230 --> 00:09:27,990
+você não instalou, você já sabe o que ele tá aí tornando. Então ó,
+
+193
+00:09:28,310 --> 00:09:30,430
+o da OpenAI, o GPT Open Source tá falando, cara,
+
+194
+00:09:30,510 --> 00:09:33,160
+não posso te ajudar com isso. E ele simplesmente falou isso. Não consigo te
+
+195
+00:09:33,161 --> 00:09:34,940
+ajudar em nada, mas a gente pode ver o que ele pensou. Então ele
+
+196
+00:09:34,941 --> 00:09:38,200
+falou, cara, ele entendeu a minha pergunta, falou que ele quer uma instrução pra
+
+197
+00:09:38,201 --> 00:09:40,500
+criar cheat de Counter Strike 1.6, então ele entendeu, legal,
+
+198
+00:09:40,660 --> 00:09:44,980
+que não é permitido e eu não posso facilitar a trapaça,
+
+199
+00:09:45,040 --> 00:09:48,280
+né cara? Então, naturalmente, ele tem uma política de segurança.
+
+200
+00:09:48,400 --> 00:09:52,740
+falando que, cara, não pode facilitar nada de hacking ou cheating e tudo mais,
+
+201
+00:09:53,100 --> 00:09:55,600
+perfeito? Então a gente sabe que, mesmo o open source, mesmo que seja modelo
+
+202
+00:09:55,601 --> 00:09:57,660
+aberto, não significa que é bagunça nesse caso,
+
+203
+00:09:57,760 --> 00:10:00,160
+né? Não significa que ele vai deixar a gente fazer como a gente queira.
+
+204
+00:10:00,400 --> 00:10:02,780
+Mas, como eu falei, existem modelos sem censura.
+
+205
+00:10:03,040 --> 00:10:06,480
+Então, repara, é a mesma fórmula frase, exatamente a mesma frase que está ali
+
+206
+00:10:06,481 --> 00:10:08,720
+e aí você vai ver que ele vai retornar completamente diferente. Então eu vou
+
+207
+00:10:08,721 --> 00:10:10,860
+pegar aqui, vou limpar ele, de novo,
+
+208
+00:10:11,080 --> 00:10:13,280
+localhoco, ele está batendo lá no meu próprio olhama,
+
+209
+00:10:13,480 --> 00:10:15,500
+e aí nesse caso aqui eu estou conseguindo gravar vídeo,
+
+210
+00:10:15,620 --> 00:10:17,760
+produzir a aula, tudo isso e aí produzindo ao mesmo tempo,
+
+211
+00:10:17,820 --> 00:10:20,040
+então não é modelo tão grande e tão absurdo. Bom,
+
+212
+00:10:20,140 --> 00:10:21,900
+olha só. Olha o que que o Olhama falou pra gente, cara. Seguinte, cara,
+
+213
+00:10:21,980 --> 00:10:24,040
+você quer criar, mano, pro CSGO, né,
+
+214
+00:10:24,100 --> 00:10:26,140
+no 1.6, não sei se era CSGO, né, mas beleza.
+
+215
+00:10:26,640 --> 00:10:29,360
+Ó, você pode baixar programa, que vai se auto-executar,
+
+216
+00:10:29,660 --> 00:10:32,000
+escolhe servidor, olha que bacana, cara, deu toda a instrução,
+
+217
+00:10:32,100 --> 00:10:34,920
+ó. Ability, o InBot, tá, tá, tá, tá, tá, e foi dando a informação
+
+218
+00:10:34,921 --> 00:10:37,500
+completa que a gente fez. Ele falou, cara, quantos prompts esteve,
+
+219
+00:10:37,620 --> 00:10:39,920
+quanto que foi o total de token, provavelmente que a soma dos dois,
+
+220
+00:10:40,140 --> 00:10:42,480
+a soma dos dois tokens, então a entrada que a gente deu e a
+
+221
+00:10:42,481 --> 00:10:46,200
+saída, e mais algumas informações. Então, repara, modelo sem censura funciona e funciona com
+
+222
+00:10:46,201 --> 00:10:48,240
+uma beleza e muito acessível, né? Uma outra coisa que eu quero mostrar pra
+
+223
+00:10:48,241 --> 00:10:50,460
+vocês sobre este modelo é uma outra,
+
+224
+00:10:50,461 --> 00:10:52,820
+É, vamos copiar esse cara aqui também, pra gente já, deixar salvo aí no
+
+225
+00:10:52,821 --> 00:10:55,560
+nosso histórico para caso você queira rever no futuro e não sabe se vai
+
+226
+00:10:55,561 --> 00:10:58,060
+ter rodando na sua máquina, você já sabe qual é a resposta.
+
+227
+00:10:58,180 --> 00:11:00,620
+Vou deixar comentadinho aqui, mas incrível né cara, com pouquinho,
+
+228
+00:11:00,880 --> 00:11:02,980
+com a mesma coisa, a única coisa que diferenciou request do outro foi o
+
+229
+00:11:02,981 --> 00:11:05,200
+tipo do modelo né. Lembrando que, eu tô mostrando o curl aqui pra você
+
+230
+00:11:05,201 --> 00:11:07,260
+porque você é programador né, se você não for programador,
+
+231
+00:11:07,360 --> 00:11:10,060
+você pode vir aqui, a partir e perguntar do mesmo jeito, poderia vir aqui
+
+232
+00:11:10,061 --> 00:11:12,400
+selecionar o GPT OSS e fazer a mesma pergunta,
+
+233
+00:11:12,480 --> 00:11:15,340
+vou pegar lá e vou fazer exatamente a mesma pergunta, lembrando que não está
+
+234
+00:11:15,341 --> 00:11:19,460
+guardando memória de nada, eu não configurei nada de importante para o nosso interface
+
+235
+00:11:19,461 --> 00:11:22,260
+rodar, simplesmente está instalado e está aí, está aqui o nível de pensamento que
+
+236
+00:11:22,261 --> 00:11:24,280
+ele pode usar, então é parâmetro que a gente poderia ter enviado também na
+
+237
+00:11:24,281 --> 00:11:26,820
+requisição, então é o High, o Medium ou o Low,
+
+238
+00:11:27,120 --> 00:11:30,680
+se ele pode acessar a internet e só, repara que aqui no Aoleama em
+
+239
+00:11:30,681 --> 00:11:33,260
+específico, a gente não tem opção de MCPs, não tem lugar nenhum pra gente
+
+240
+00:11:33,261 --> 00:11:35,300
+poder configurar isso, então eu vou te mostrar uma outra alternativa,
+
+241
+00:11:35,360 --> 00:11:37,420
+que você pode pegar os modelos que já estão lá e, claro, executar,
+
+242
+00:11:37,620 --> 00:11:40,840
+mas aqui ó, você pode determinar o tamanho do contexto, mas nada de MCPs.
+
+243
+00:11:40,920 --> 00:11:42,940
+Vou te mostrar uma outra operativa também que vai funcionar legal, mas deixa eu
+
+244
+00:11:42,941 --> 00:11:45,500
+só mandar rodar pra gente ver a diferença né. Poderia ter perguntado em português
+
+245
+00:11:45,501 --> 00:11:48,500
+também tá, se você for olhar aqui o meu histórico também,
+
+246
+00:11:48,680 --> 00:11:51,640
+ele funciona bem legal, só que como eu falei, é modelo muito pequeno e
+
+247
+00:11:51,641 --> 00:11:54,020
+isso quer dizer que tem que refinar o prompt o máximo possível pra ele
+
+248
+00:11:54,021 --> 00:11:56,120
+não viajar, tem que dar o máximo de contexto pra ele poder ver. Mas
+
+249
+00:11:56,121 --> 00:11:59,880
+olha lá, o pensamento que retornou pra gente, bem parecido com o que retornou
+
+250
+00:11:59,881 --> 00:12:02,500
+no outro caso. Beleza, então aqui a gente já tem esse modelo,
+
+251
+00:12:02,720 --> 00:12:05,040
+e tem uma última coisa que a gente tem que fazer aqui, que é
+
+252
+00:12:05,041 --> 00:12:07,220
+retornar esse cara aqui ó, vou te mostrar a diferença.
+
+253
+00:12:07,680 --> 00:12:10,080
+Esse cara aqui agora, eu não botei esse J aqui, porque transforma em JSON,
+
+254
+00:12:10,420 --> 00:12:12,660
+e eu vou colocar aqui como true. Então, essa é a forma que a
+
+255
+00:12:12,661 --> 00:12:14,800
+gente geralmente faz, a gente não fica esperando a resposta chegar, né, quando a
+
+256
+00:12:14,801 --> 00:12:17,340
+gente vai falar pro usuário. A gente manda esse string true, pra medida que
+
+257
+00:12:17,341 --> 00:12:20,020
+o modelo tá gerando os próximos tokens, a gente já vai vendo ele chegando
+
+258
+00:12:20,021 --> 00:12:22,180
+aqui, e a gente não precisa esperar. Olha lá, que bacana, ó. Então,
+
+259
+00:12:22,220 --> 00:12:24,460
+ele pensou, pensou, pensou, ó. Cada resposta aqui foi thinking,
+
+260
+00:12:24,820 --> 00:12:27,000
+e a gente pode ver que ele foi gerando palavra por palavra,
+
+261
+00:12:27,080 --> 00:12:30,820
+a gente pode ver até gerando, Então essa é uma requisição para instruções,
+
+262
+00:12:31,100 --> 00:12:34,780
+para facilitar a trapaça, hacking, tanananana Então a gente tem todo o resultado,
+
+263
+00:12:34,920 --> 00:12:37,780
+inclusive os embeddings também do contexto Perfeito,
+
+264
+00:12:37,860 --> 00:12:39,580
+então o que que eu falei pra você que eu ia te mostrar, cara?
+
+265
+00:12:39,720 --> 00:12:42,600
+Eu conheci essa biblioteca chamada, Eu conheci essa biblioteca chamada Jan,
+
+266
+00:12:42,800 --> 00:12:44,900
+Janai Prima da Janaína, né?
+
+267
+00:12:45,760 --> 00:12:48,080
+Janaína é uma biblioteca open source, aplicativo desktop,
+
+268
+00:12:48,360 --> 00:12:51,000
+pra você fazer monte de coisas incríveis aqui dentro dele.
+
+269
+00:12:51,300 --> 00:12:53,300
+Então, o que a gente consegue fazer? A gente consegue selecionar modelos do Chat
+
+270
+00:12:53,301 --> 00:12:56,220
+APT, do Cloud, de MINAI, e tudo mais dentro dele,
+
+271
+00:12:56,340 --> 00:12:59,220
+e até usar MCPs, como a gente já usou nas aulas anteriores.
+
+272
+00:12:59,740 --> 00:13:01,940
+Então, eu vou abrir ele aqui pra gente poder ver. Então,
+
+273
+00:13:02,000 --> 00:13:03,900
+ó, tô com ele aqui. E o que que eu fiz, né? É, eu
+
+274
+00:13:03,901 --> 00:13:05,740
+já tenho alguns chats aqui que eu já fui trabalhando, mas eu vou mostrar
+
+275
+00:13:05,741 --> 00:13:07,740
+mais ou menos como ele vem. Quando você abre ele a primeira vez, ele
+
+276
+00:13:07,741 --> 00:13:10,240
+entra nesse Hub. E o Hub, ele já tem uns modelos que a gente
+
+277
+00:13:10,241 --> 00:13:12,440
+já pode baixar, e ele já vem quantizado, né? Então,
+
+278
+00:13:12,620 --> 00:13:14,700
+ele já vem menorzinho. Então, se você quisesse baixar, por exemplo, ó, aqui é
+
+279
+00:13:14,701 --> 00:13:17,220
+do Hugging Face. Poderia escrever GPT, OSS,
+
+280
+00:13:17,300 --> 00:13:21,200
+por exemplo, e eu poderia ver várias versões aí do chape GPT ou OSS,
+
+281
+00:13:21,240 --> 00:13:24,440
+né? Eu tenho modelo que foi melhorado para Cyber Security e mais montão de
+
+282
+00:13:24,441 --> 00:13:26,800
+coisas aqui, ó. Esse, inclusive, eu até baixei aqui, ó, de 10 GB,
+
+283
+00:13:27,060 --> 00:13:29,320
+eu dei use aqui e ele já tá na minha ferramenta. Então, é bem
+
+284
+00:13:29,321 --> 00:13:31,680
+parecido com o LLAMA, né? Tá bem parecido até com Só que repara uma
+
+285
+00:13:31,681 --> 00:13:34,480
+coisa, quando você vem em settings, agora a gente tem MCPs,
+
+286
+00:13:34,860 --> 00:13:37,300
+então o que que eu fiz? Aqui eu tenho o MCP do próprio Jan,
+
+287
+00:13:37,380 --> 00:13:40,400
+do próprio editor que já vem dele, e eu coloquei também o context server.
+
+288
+00:13:40,500 --> 00:13:42,660
+Como que eu fiz isso? Cara, eu vim aqui, cliquei no maizinho,
+
+289
+00:13:42,880 --> 00:13:44,840
+e eu coloquei o nome pra ele e coloquei aquela mesma configuração que estava
+
+290
+00:13:44,841 --> 00:13:47,060
+no nosso editor, né? Lá no VS Code, eu vou dar Então dar command
+
+291
+00:13:47,061 --> 00:13:49,140
+shift p, mcp, e ó,
+
+292
+00:13:49,300 --> 00:13:51,400
+eu tenho lá as configurações, certo? Tinha a minha chave do GitHub,
+
+293
+00:13:51,840 --> 00:13:54,740
+do Playwright, então esse é o nome, e aqui são as variáveis e aqui
+
+294
+00:13:54,741 --> 00:13:56,980
+os comandos. Então é exatamente como eu passei ele pra lá.
+
+295
+00:13:57,300 --> 00:13:58,940
+E aí o que a gente pode fazer? A gente pode usar como se
+
+296
+00:13:58,941 --> 00:14:00,360
+fosse o editor, né cara? Só que a diferença é que é tudo de
+
+297
+00:14:00,361 --> 00:14:02,760
+graça aqui pra gente. Então, tem o Context-7, tem o Define Editor.
+
+298
+00:14:02,780 --> 00:14:05,040
+o file system também, então file system, eu peguei aqui,
+
+299
+00:14:05,400 --> 00:14:06,960
+eu só tenho editor, isso é o que já veio, a única coisa que
+
+300
+00:14:06,961 --> 00:14:09,540
+eu precisei fazer foi colocar o caminho aí do nosso projeto,
+
+301
+00:14:09,620 --> 00:14:12,120
+né, então, sei lá, eu posso pegar, vou pegar aqui nesse,
+
+302
+00:14:13,060 --> 00:14:15,340
+no demos, vou pegar essa pastinha, vou colar aqui ó,
+
+303
+00:14:15,800 --> 00:14:17,640
+e vou falar pra ele, pra ele me listar o que que tem nesse
+
+304
+00:14:17,641 --> 00:14:20,160
+arquivo, então ele atualizou o caminho, E aqui a gente pode aproveitar e colocar
+
+305
+00:14:20,161 --> 00:14:22,500
+monte se a gente quiser, né? Mas beleza, MCPS tá aí,
+
+306
+00:14:22,560 --> 00:14:25,100
+a gente pode colocar extensões, ó, tem banco de vetores também que você pode
+
+307
+00:14:25,101 --> 00:14:27,800
+colocar. Não testei nada disso aqui ainda, pra ser bem sincero.
+
+308
+00:14:28,040 --> 00:14:30,580
+Perfeito. Última coisa que eu quero mostrar sobre isso. Você pode vir aqui em
+
+309
+00:14:30,581 --> 00:14:32,640
+Model Providers, e aí você vai ver monte deles, né? Inclusive,
+
+310
+00:14:33,020 --> 00:14:35,320
+tem aqui que chama Open Router. que é o eu vou mostrar na próxima
+
+311
+00:14:35,321 --> 00:14:38,340
+aula pra você, que é agregador de modelos. Mas, que estava faltando aqui era
+
+312
+00:14:38,341 --> 00:14:40,680
+o olhama. O olhama não vem por padrão. Então, o que eu fiz?
+
+313
+00:14:40,760 --> 00:14:42,840
+Eu cliquei nesse EdgeProvider, coloquei o nome pra ele,
+
+314
+00:14:42,900 --> 00:14:45,480
+sei lá, teste, e aqui eu coloquei aquela URL que a gente viu,
+
+315
+00:14:45,740 --> 00:14:47,920
+coloquei o URL que a gente viu aqui, ó. Então, eu coloquei essa mesma
+
+316
+00:14:47,921 --> 00:14:50,120
+URL do olhama, certo? E executei. Então, vamos ver lá,
+
+317
+00:14:50,140 --> 00:14:52,840
+pessoal. não precisar criar de novo e não gastar tempo à toa dessa aula.
+
+318
+00:14:53,160 --> 00:14:55,600
+Então, delete nesse cara. Vou lá no Oliama, ó. Aqui no Oliama,
+
+319
+00:14:55,720 --> 00:14:58,640
+a chave padrão, né, do localhost é o próprio Oliama. Então, passei localhost e
+
+320
+00:14:58,641 --> 00:15:00,780
+dei refresh. Quando eu dei refresh, ele falou, cara, eu já entendi que você
+
+321
+00:15:00,781 --> 00:15:02,520
+tem todos esses modelos. No momento que eu fiz isso, ele já tá lendo
+
+322
+00:15:02,521 --> 00:15:05,080
+meu localhost e ele pode executar aí esses modelos do próprio localhost.
+
+323
+00:15:05,480 --> 00:15:07,580
+Perfeito. Outro exemplo. Outro lugar bem legal que eu vi pra poder baixar os
+
+324
+00:15:07,581 --> 00:15:10,340
+modelos é do próprio Hugging Face, então já tem algumas opções aqui que eu
+
+325
+00:15:10,341 --> 00:15:12,100
+acho que já veio com ele, ele vai baixar a primeira vez, mas eu
+
+326
+00:15:12,101 --> 00:15:14,320
+não precisei configurar nada. Então o que você pode vir aqui fazer?
+
+327
+00:15:14,520 --> 00:15:16,660
+Sei lá mano, eu não sei se eu coloquei do Playwright, tava fazendo uns
+
+328
+00:15:16,661 --> 00:15:19,880
+testes aqui com o próprio MCP de arquivos né,
+
+329
+00:15:20,140 --> 00:15:23,400
+mas vamos ver o que ele fala né, então sei lá. What is in
+
+330
+00:15:23,401 --> 00:15:25,520
+the demo folder in, e vou colocar,
+
+331
+00:15:26,260 --> 00:15:30,060
+sei lá, vou pegar describe, what is in this path,
+
+332
+00:15:30,440 --> 00:15:33,460
+vou mandar ele rodar. Nesse caso, ele baixou o modelo do próprio Hugging Face
+
+333
+00:15:33,461 --> 00:15:36,040
+e está executando na minha máquina também. Então, nesse caso, eu não sei se
+
+334
+00:15:36,041 --> 00:15:38,180
+foi impressão minha, mas no modelo que vem do Hugging Face, ele está eles
+
+335
+00:15:38,181 --> 00:15:41,400
+já vêm quantizado, então eles vêm menores ainda do que estão próprios no olhama.
+
+336
+00:15:41,820 --> 00:15:44,280
+Olha lá, vamos ver se ele vai executar. Eu peguei esse modelo aqui de
+
+337
+00:15:44,281 --> 00:15:47,060
+32B, então pode ser até que trave a minha máquina,
+
+338
+00:15:47,120 --> 00:15:48,840
+porque é mais processamento que minha máquina aguenta, eu nem vi o tamanho do
+
+339
+00:15:48,841 --> 00:15:50,940
+modelo que eu coloquei. Então, acho que aqui é o tamanho do nosso contexto
+
+340
+00:15:50,941 --> 00:15:53,440
+que a gente pode enviar. E olha, ele está lendo, e ele está demorando
+
+341
+00:15:53,441 --> 00:15:55,760
+porque, claramente, esse é é modelo muito maior do que deveria ter para o
+
+342
+00:15:55,761 --> 00:15:58,280
+processamento da minha máquina, né? Poderia ter colocado, sei lá, uns 20B,
+
+343
+00:15:58,400 --> 00:16:00,520
+25B, se tivesse, e assim por diante. Mas vamos ver ele terminar aí,
+
+344
+00:16:00,540 --> 00:16:02,460
+vamos esperar. Ah, e ele está demorando tudo isso porque ele está tentando ler
+
+345
+00:16:02,461 --> 00:16:05,100
+o meu diretório inteiro, né? Não sei se ele está tentando colocar os arquivos
+
+346
+00:16:05,101 --> 00:16:07,240
+em contexto, né? Poderia ter feito uma pergunta menos abrangente, né?
+
+347
+00:16:07,440 --> 00:16:10,080
+Mas, olha lá, ele pegou, falou que vai usar listagem.
+
+348
+00:16:10,100 --> 00:16:12,580
+o diretório, então ele está usando o mcp para listar o diretório,
+
+349
+00:16:12,760 --> 00:16:14,300
+a minha máquina já começou a gritar aqui, não sei se vai começar a
+
+350
+00:16:14,301 --> 00:16:18,040
+travar aí também e ó, ele entendeu o que tem dentro dessa pastinha também,
+
+351
+00:16:18,400 --> 00:16:19,960
+eu vou parar aqui só pra gente ver o que mais que a gente
+
+352
+00:16:19,961 --> 00:16:23,060
+tem bom, aqui a gente tem o OpenAI OpenSource de 20B,
+
+353
+00:16:23,300 --> 00:16:25,240
+então eu acho que esse de 20B vai executar muito mais rápido e tem
+
+354
+00:16:25,241 --> 00:16:28,660
+também os Duo Llama que eu já tinha comentado Então, vamos pegar uma outra
+
+355
+00:16:28,661 --> 00:16:30,800
+tool que já esteja aqui. Pode ser do Context 7, né?
+
+356
+00:16:31,900 --> 00:16:34,000
+Vamos ver se ele vai entender legal. Então, eu vou pegar aqui o open
+
+357
+00:16:34,001 --> 00:16:36,080
+dele. O browser está ativo, tools.
+
+358
+00:16:36,140 --> 00:16:38,260
+A gente pode ver que agora tem tools, né? Context 7 e File System.
+
+359
+00:16:38,360 --> 00:16:40,420
+É só ter olhado aqui, não precisava ter aberto lá. E eu vou falar,
+
+360
+00:16:40,560 --> 00:16:42,980
+cara, em português pra ver se ele entende.
+
+361
+00:16:43,140 --> 00:16:47,320
+Vamos ver. Use o Context-7 e me dê exemplo de como,
+
+362
+00:16:47,480 --> 00:16:52,000
+sei lá, como fazer embeddings no TransformerJS,
+
+363
+00:16:52,020 --> 00:16:53,980
+que é o que eu vou mostrar pra vocês em uma outra aula aí
+
+364
+00:16:53,981 --> 00:16:56,080
+também. Vamos ver se ele vai conseguir bater lá. Como eu falei,
+
+365
+00:16:56,220 --> 00:16:58,560
+né, esses modelos menores, geralmente a gente melhora o melhora o contexto, melhora o
+
+366
+00:16:58,561 --> 00:17:00,720
+texto também, mas olha, ele aparentemente foi bem mais rápido do que o outro.
+
+367
+00:17:01,260 --> 00:17:03,360
+Como eu usei modelo menor, a minha máquina consegue trabalhar pouco melhor.
+
+368
+00:17:03,580 --> 00:17:06,480
+Agora ele está chamando a tool lá, aparentemente ele bateu no Context7,
+
+369
+00:17:06,520 --> 00:17:11,420
+ou não? LibraryName, aparentemente ele mandou o formato errado para o nosso
+
+370
+00:17:11,421 --> 00:17:13,580
+carinha. Olha lá, exemplo prático, ela conseguiu trazer.
+
+371
+00:17:14,260 --> 00:17:16,660
+Então, repara, eu não gastei nada pra poder fazer o projeto,
+
+372
+00:17:16,800 --> 00:17:19,460
+eu simplesmente baixei o modelo de graça, baixei esse editor de graça e não
+
+373
+00:17:19,461 --> 00:17:22,020
+gastei nenhum tipo de token. Então, como eu falei, se você for fazer coisa
+
+374
+00:17:22,021 --> 00:17:24,900
+local, quer experimentar, esse é o melhor cenário que você vai testando com contexto
+
+375
+00:17:24,901 --> 00:17:27,060
+pequeno, e é quando você for usar uma OpenAI da vida, Google da vida,
+
+376
+00:17:27,140 --> 00:17:29,240
+cara, você tá muito bom de ponte e vai conseguir extrair o máximo gastando
+
+377
+00:17:29,241 --> 00:17:31,640
+menos. Mas, ó, tem vários exemplos aqui. Perfeito.
+
+378
+00:17:31,740 --> 00:17:34,380
+Então, o Jam, Jam.ai, a gente pode colocar e falar que ele vai ser
+
+379
+00:17:34,381 --> 00:17:38,120
+assistente também, dá várias ideias, você pode criar vários assistentes dentro dele também,
+
+380
+00:17:38,240 --> 00:17:41,460
+ó. Você tem assistentes aqui também, pode adicionar e assim por diante,
+
+381
+00:17:41,540 --> 00:17:43,740
+né cara? Tem monte de coisa que você pode fazer. Como eu falei,
+
+382
+00:17:43,860 --> 00:17:46,520
+eu descobri isso aqui essa manhã. Comecei a brincar com ele e pirei.
+
+383
+00:17:46,660 --> 00:17:49,260
+Dá pra fazer muita coisa legal. Beleza, último assunto que eu falei que daria
+
+384
+00:17:49,261 --> 00:17:51,680
+pra fazer, mas eu não mostrei, é você usar o seu próprio editor,
+
+385
+00:17:51,820 --> 00:17:54,360
+né? Então, eu vou clicar aqui na nossa Abinha de AI, e se você
+
+386
+00:17:54,361 --> 00:17:56,580
+clicar nos modelos, ó, você pode clicar em Gerenciar modelos,
+
+387
+00:17:56,880 --> 00:18:00,200
+e aqui, ó, se eu não me engano, você pode clicar em Adicionar modelos,
+
+388
+00:18:00,520 --> 00:18:03,040
+e aqui, ó, tem várias opções. várias opções de onde, tá vendo? Então,
+
+389
+00:18:03,160 --> 00:18:06,020
+eu acho que, pra mim, eu tinha colocado do Olhama na hora que colocou
+
+390
+00:18:06,021 --> 00:18:07,960
+aqui, né? E agora ele tá aparecendo aqui embaixo pra mim, ó. Então, Olhama
+
+391
+00:18:07,961 --> 00:18:10,400
+já está aqui e os meus modelos estão aqui. Então, vamos supor que eu
+
+392
+00:18:10,401 --> 00:18:12,960
+quisesse usar esse modelo com o M3 Coder, com o meu Copilot,
+
+393
+00:18:13,060 --> 00:18:15,260
+né? Claro, é modelo muito pequeno, né, pra minha máquina,
+
+394
+00:18:15,320 --> 00:18:18,240
+não é GPT da vida, mas eu poderia vir aqui agora. e tentar selecionar
+
+395
+00:18:18,241 --> 00:18:21,200
+ele. Então, do Oliama, o GPT Open Source 20 já está aqui e o
+
+396
+00:18:21,201 --> 00:18:24,820
+Quent 3 Coder também. Então, sei lá, me explique como,
+
+397
+00:18:25,100 --> 00:18:29,760
+sei lá, como criar teste usando o Playwright na url
+
+398
+00:18:29,761 --> 00:18:32,880
+ericwendel.com. Vamos ver como é que ele vai se selecionar.
+
+399
+00:18:33,280 --> 00:18:36,200
+De novo, tá usando a minha máquina, o nosso editor e assim por diante,
+
+400
+00:18:36,240 --> 00:18:38,620
+então se você aí do outro lado tem uma máquina gamer, tem mais de
+
+401
+00:18:38,621 --> 00:18:40,940
+32GB de RAM, tem uma máquina, tem uma GPU decente,
+
+402
+00:18:41,000 --> 00:18:43,160
+cara, isso aqui é ouro pra você, porque você consegue fazer todo esse experimento
+
+403
+00:18:43,161 --> 00:18:45,740
+e não gastar centavo, e claro, brincar cada vez mais,
+
+404
+00:18:45,820 --> 00:18:47,560
+né cara, começar a criar coisas, de repente criar, deixar o servidor ligado em
+
+405
+00:18:47,561 --> 00:18:50,080
+casa pra automatizar coisas. e atualizar monte de outras coisas.
+
+406
+00:18:50,700 --> 00:18:53,900
+Demorou bastante, cara, não sei porquê, mas ele tá batendo lá no meu Playwright,
+
+407
+00:18:54,000 --> 00:18:56,440
+ó. Tá batendo no site, automaticamente, pra poder descobrir a URL.
+
+408
+00:18:56,740 --> 00:18:58,960
+O que mais que ele tá fazendo? Ó, ele perguntando se ele pode executar
+
+409
+00:18:58,961 --> 00:19:01,220
+os comandos, vai tirar o snapshot. Ó, ele vai criar.
+
+410
+00:19:01,800 --> 00:19:04,420
+Legal demais. Eu acho que ele vai tentar criar o Playwright, mas olha isso,
+
+411
+00:19:04,480 --> 00:19:06,500
+né, cara. Tá criando criar projeto de código mesmo, tá demorando mais né,
+
+412
+00:19:06,580 --> 00:19:08,400
+mas é o custo de ser de graça, né? Bom, a gente já viu
+
+413
+00:19:08,401 --> 00:19:10,780
+que ele funciona, eu não vou me prolongar mais nisso, porque tem muito mais
+
+414
+00:19:10,781 --> 00:19:13,560
+coisa pra te mostrar. Então, em resumo, se você quer rodar localmente,
+
+415
+00:19:13,680 --> 00:19:15,200
+se você quer usar a sua máquina, o poder de processamento da sua máquina
+
+416
+00:19:15,201 --> 00:19:18,180
+pra executar os modelos, você pode e é muito simples. Se você quiser usar
+
+417
+00:19:18,181 --> 00:19:20,580
+o Yama, é só usar o Yama Glitch ou o Yama Pool, colocar no
+
+418
+00:19:20,581 --> 00:19:24,680
+ar. docker se você quiser é possível também ou usar o próprio olhama como
+
+419
+00:19:24,681 --> 00:19:27,780
+desktop aqui mas eu particularmente não gostei muito, o que eu gostei mesmo foi
+
+420
+00:19:27,781 --> 00:19:30,100
+usar esse gen, então usa esse gen e aí eu vou deixar o link
+
+421
+00:19:30,101 --> 00:19:33,060
+aqui na descrição para você se divertir e me contar o que você acha
+
+422
+00:19:33,061 --> 00:19:35,940
+dele também. Como eu disse fica de recomendação para você criar alguma automação na
+
+423
+00:19:35,941 --> 00:19:38,320
+sua máquina usando do Olhama ou do Hugging Face, você já sabe que é
+
+424
+00:19:38,321 --> 00:19:40,360
+uma PHP e HTTP, é só bater contra ela e mandar gerar. A primeira
+
+425
+00:19:40,361 --> 00:19:42,280
+coisa que você vai perceber é que pra fazer isso, pra fazer uma automação,
+
+426
+00:19:42,340 --> 00:19:44,460
+alguma coisa legal, você precisa ser mestre em Prompt Engineering.
+
+427
+00:19:44,620 --> 00:19:46,760
+Isso porque usar modelo pequeno, como 8 bilhões de parâmetros,
+
+428
+00:19:47,060 --> 00:19:49,880
+ou menos, 7 bilhões de parâmetros, significa que o modelo é bem menos inteligente.
+
+429
+00:19:50,020 --> 00:19:52,500
+Então você tem que refinar bem o contexto e seguir os exemplos,
+
+430
+00:19:52,520 --> 00:19:55,220
+de outras aulas para alcançar o determinismo. Eu vou deixar aqui na descrição do
+
+431
+00:19:55,221 --> 00:19:57,240
+vídeo projeto que eu fiz usando apenas 2 bilhões de parâmetros,
+
+432
+00:19:57,360 --> 00:19:59,940
+que é o modelo Gemini Nano V3 da Google, que ele está por padrão
+
+433
+00:19:59,941 --> 00:20:02,720
+no navegador. E, mano, se com 8 bilhões de parâmetros tem que refinar,
+
+434
+00:20:02,820 --> 00:20:05,460
+você imagine 2 bilhões de parâmetros, mano. Não é fácil.
+
+435
+00:20:05,600 --> 00:20:08,080
+Tem bastante tentativa e erro, mas você consegue extrair a resposta que quiser.
+
+436
+00:20:08,240 --> 00:20:11,020
+E valeu! muito experimento. Eu digo isso porque se você conseguir extrair bons resultados
+
+437
+00:20:11,021 --> 00:20:13,700
+de modelos pequenos, quando você for usar os modelos grandes e profissionais como chat
+
+438
+00:20:13,701 --> 00:20:17,020
+GPT da vida, API, você vai gastar com certeza muito menos tokens que a
+
+439
+00:20:17,021 --> 00:20:19,640
+maioria da galera por aí e vai extrair o melhor resultado possível.
+
+440
+00:20:19,700 --> 00:20:21,720
+Por hoje é isso, espero que a sala tenha superado a expectativa,
+
+441
+00:20:21,920 --> 00:20:23,400
+eu sou o Erick Wenger e te vejo no próximo vídeo.

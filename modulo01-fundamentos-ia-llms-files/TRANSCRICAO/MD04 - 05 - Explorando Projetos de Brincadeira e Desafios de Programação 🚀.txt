@@ -1,0 +1,59 @@
+1
+00:00:07,760 --> 00:00:10,780
+Ah, apesar de ser um projeto de brincadeira, isso abre um mundo de possibilidades,
+
+2
+00:00:10,920 --> 00:00:13,000
+como os próprios projetos do Hugo. Pra você pegar o modelo existente,
+
+3
+00:00:13,060 --> 00:00:15,560
+adicionar mais classe e detectar qualquer tipo de objeto.
+
+4
+00:00:15,640 --> 00:00:17,760
+Fica de leitão, gente! casa, navegar nos links que eu deixei aqui na descrição
+
+5
+00:00:17,761 --> 00:00:20,180
+e de desafio pra você, pra esse modo eu quero que você tente hackear
+
+6
+00:00:20,181 --> 00:00:23,040
+algum outro jogo que funcione no navegador, pra que ele jogue sozinho e zere
+
+7
+00:00:23,041 --> 00:00:25,200
+o game. Assim você vai conseguir entender mais e mais do que eu te
+
+8
+00:00:25,201 --> 00:00:27,880
+ensinei por aqui. Quero também que leia o artigo do Hugo sobre como ele
+
+9
+00:00:27,881 --> 00:00:31,040
+estendeu o modelo do YOLO para identificar prateleiras vazias e tente repetir o processo
+
+10
+00:00:31,041 --> 00:00:33,420
+com algum outro contexto, com objetivos diferentes. sugestos diferentes, ou até repetir o processo
+
+11
+00:00:33,421 --> 00:00:35,500
+que ele mostrou no artigo, porque isso vai abrir a sua mente.
+
+12
+00:00:35,660 --> 00:00:38,420
+Por hoje é tudo isso, parabéns pela conclusão de mais um módulo aqui do
+
+13
+00:00:38,421 --> 00:00:40,680
+curso. Quero que já me diga aqui nos comentários que ideias teve e o
+
+14
+00:00:40,681 --> 00:00:43,420
+que planeja criar de projeto pessoal por aí. Espero que esse módulo tenha superado
+
+15
+00:00:43,421 --> 00:00:45,720
+suas expectativas, eu sou o Henrique Wendel e te vejo no próximo módulo.
