@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentacao - DuckHunt JS com YOLOv5 e TensorFlow.js</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #1c2333;
+            --bg-code: #0d1117;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #bc8cff;
+            --accent-cyan: #39d2c0;
+            --accent-yellow: #e3b341;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 290px;
+            height: 100vh;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        .sidebar h5 {
+            color: var(--text-primary);
+            padding: 0 20px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 5px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.86rem;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: var(--text-primary);
+            background-color: rgba(88, 166, 255, 0.08);
+            border-left-color: var(--accent-blue);
+        }
+
+        .sidebar a.sub {
+            padding-left: 36px;
+            font-size: 0.82rem;
+        }
+
+        .content {
+            margin-left: 290px;
+            max-width: 920px;
+            padding: 40px 50px 80px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--accent-blue);
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--accent-purple);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        a {
+            color: var(--accent-blue);
+        }
+
+        code {
+            background-color: rgba(110, 118, 129, 0.15);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            color: var(--accent-cyan);
+        }
+
+        pre {
+            background-color: var(--bg-code) !important;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        .card-doc {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .card-doc.tip {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .card-doc.warning {
+            border-left: 3px solid var(--accent-orange);
+        }
+
+        .card-doc.info {
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .card-doc.formula {
+            border-left: 3px solid var(--accent-purple);
+            background-color: rgba(188, 140, 255, 0.05);
+        }
+
+        .card-doc h4 {
+            margin-top: 0;
+        }
+
+        .badge-cat {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin: 2px 4px 2px 0;
+        }
+
+        .badge-blue {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .badge-green {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-orange {
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--accent-orange);
+        }
+
+        .badge-purple {
+            background: rgba(188, 140, 255, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .badge-red {
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--accent-red);
+        }
+
+        .badge-cyan {
+            background: rgba(57, 210, 192, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .badge-yellow {
+            background: rgba(227, 179, 65, 0.15);
+            color: var(--accent-yellow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background-color: rgba(88, 166, 255, 0.04);
+        }
+
+        .tree {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .tree .folder {
+            color: var(--accent-blue);
+        }
+
+        .tree .file {
+            color: var(--text-secondary);
+        }
+
+        .tree .desc {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .flow-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .flow-arrow {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+
+        .pipeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin: 12px 0;
+        }
+
+        .step-num {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            color: var(--text-primary);
+        }
+
+        .step-content p {
+            margin: 4px 0 0 0;
+            font-size: 0.9rem;
+        }
+
+        .yolo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .yolo-cell {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .yolo-cell .big {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .yolo-cell .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .yolo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <h5>Navegacao</h5>
+        <a href="#intro">Introducao</a>
+        <a href="#oque-e">O Que e Este Projeto?</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#estrutura">Estrutura de Pastas</a>
+        <a href="#passo-a-passo">Passo a Passo</a>
+        <a href="#passo1" class="sub">1. Inicializacao do Jogo</a>
+        <a href="#passo2" class="sub">2. Carregar Assets</a>
+        <a href="#passo3" class="sub">3. Iniciar ML (Web Worker)</a>
+        <a href="#passo4" class="sub">4. Captura da Tela</a>
+        <a href="#passo5" class="sub">5. Vetorizacao da Imagem</a>
+        <a href="#passo6" class="sub">6. Inferencia YOLO</a>
+        <a href="#passo7" class="sub">7. Processar Predicoes</a>
+        <a href="#passo8" class="sub">8. Atirar Automaticamente</a>
+        <a href="#yolo">O Que e o YOLO?</a>
+        <a href="#yolo-como" class="sub">Como o YOLO Funciona</a>
+        <a href="#yolo-v5n" class="sub">YOLOv5n (nano)</a>
+        <a href="#yolo-kite" class="sub">Por que "kite"?</a>
+        <a href="#vetorizacao">Vetorizacao de Imagens</a>
+        <a href="#tensor-basico">O Basico do Tensor</a>
+        <a href="#formulas">Formulas e Porques</a>
+        <a href="#formulas-normalizacao" class="sub">Normalizacao 0-1</a>
+        <a href="#formulas-resize" class="sub">Redimensionamento</a>
+        <a href="#formulas-bbox" class="sub">Bounding Box</a>
+        <a href="#formulas-confianca" class="sub">Threshold de Confianca</a>
+        <a href="#formulas-euclidiana" class="sub">Distancia Euclidiana</a>
+        <a href="#formulas-nms" class="sub">NMS</a>
+        <a href="#js-metodos">Metodos JavaScript</a>
+        <a href="#tf-metodos">Metodos TensorFlow.js</a>
+        <a href="#yolo-metodos">Metodos YOLO / Pipeline</a>
+        <a href="#arquitetura-jogo">Arquitetura do Jogo</a>
+        <a href="#fluxo">Fluxo Completo</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <!-- =========================================================== -->
+        <h1 id="intro">DuckHunt JS com IA (YOLOv5)</h1>
+        <p class="lead">
+            Documentacao completa do projeto que usa <strong>Visao Computacional</strong> com
+            <strong>YOLOv5</strong> e <strong>TensorFlow.js</strong> para jogar o classico
+            Duck Hunt automaticamente &mdash; a IA detecta os patos na tela e atira neles sem intervencao humana.
+        </p>
+
+        <!-- =========================================================== -->
+        <h2 id="oque-e">O Que e Este Projeto?</h2>
+        <p>
+            Este e o classico jogo <strong>Duck Hunt</strong> (do Nintendo, anos 80) recriado em JavaScript,
+            com um diferencial: uma <strong>inteligencia artificial</strong> joga sozinha. O sistema:
+        </p>
+        <ol style="color: var(--text-secondary);">
+            <li>Captura a tela do jogo a cada 200ms (5 vezes por segundo)</li>
+            <li>Envia a imagem para um <strong>modelo YOLO</strong> rodando no navegador</li>
+            <li>O YOLO detecta objetos na imagem e retorna a posicao dos "patos"</li>
+            <li>A IA move a mira para o centro do pato detectado e atira automaticamente</li>
+        </ol>
+
+        <div class="card-doc info">
+            <h4>O que torna este projeto interessante?</h4>
+            <p>
+                Todo o processamento de <strong>visao computacional</strong> acontece diretamente no navegador,
+                usando TensorFlow.js e Web Workers. Nao precisa de servidor, GPU externa ou Python.
+                O modelo YOLOv5n (versao "nano") e leve o suficiente para rodar em tempo real no browser.
+            </p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="tecnologias">Tecnologias Utilizadas</h2>
+        <table>
+            <tr>
+                <th>Tecnologia</th>
+                <th>Para que serve</th>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-blue">PixiJS 8</span></td>
+                <td>Engine de renderizacao 2D (WebGL) &mdash; desenha todo o jogo</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-green">TensorFlow.js</span></td>
+                <td>Roda o modelo de ML no navegador (inferencia)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-purple">YOLOv5n</span></td>
+                <td>Modelo de deteccao de objetos treinado no dataset COCO (80 classes)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-orange">GSAP</span></td>
+                <td>Biblioteca de animacao (movimentos dos patos e cachorro)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-cyan">Howler.js</span></td>
+                <td>Reproducao de audio (tiros, quack, risadas)</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-red">Web Workers</span></td>
+                <td>Thread separada para a IA nao travar o jogo</td>
+            </tr>
+            <tr>
+                <td><span class="badge-cat badge-yellow">Webpack 5</span></td>
+                <td>Empacota e transpila o codigo para o navegador</td>
+            </tr>
+        </table>
+
+        <!-- =========================================================== -->
+        <h2 id="estrutura">Estrutura de Pastas</h2>
+        <div class="tree">
+            <pre>
+<span class="folder">DuckHunt-JS-parte02/</span>
+ ├── <span class="folder">machine-learning/</span>               <span class="desc"># Codigo da IA</span>
+ │   ├── <span class="file">main.js</span>                      <span class="desc"># Integracao ML &harr; Jogo</span>
+ │   ├── <span class="file">layout.js</span>                    <span class="desc"># HUD para mostrar predicoes</span>
+ │   ├── <span class="file">worker.js</span>                    <span class="desc"># Web Worker com YOLOv5n</span>
+ │   └── <span class="folder">yolov5n_web_model/</span>         <span class="desc"># Modelo YOLO pre-treinado</span>
+ │       ├── <span class="file">model.json</span>               <span class="desc"># Arquitetura da rede</span>
+ │       ├── <span class="file">labels.json</span>              <span class="desc"># 80 classes do COCO</span>
+ │       ├── <span class="file">group1-shard1of2.bin</span>     <span class="desc"># Pesos (parte 1)</span>
+ │       └── <span class="file">group1-shard2of2.bin</span>     <span class="desc"># Pesos (parte 2)</span>
+ ├── <span class="folder">src/</span>
+ │   ├── <span class="folder">modules/</span>                     <span class="desc"># Classes do jogo</span>
+ │   │   ├── <span class="file">Game.js</span>                  <span class="desc"># Gerenciador principal (estado, niveis)</span>
+ │   │   ├── <span class="file">Stage.js</span>                 <span class="desc"># Cenario (patos, cachorro, mira)</span>
+ │   │   ├── <span class="file">Character.js</span>             <span class="desc"># Classe base para sprites animados</span>
+ │   │   ├── <span class="file">Duck.js</span>                  <span class="desc"># Logica do pato (voo, morte)</span>
+ │   │   ├── <span class="file">Dog.js</span>                   <span class="desc"># Logica do cachorro (animacoes)</span>
+ │   │   ├── <span class="file">Aim.js</span>                   <span class="desc"># Sprite da mira</span>
+ │   │   ├── <span class="file">Hud.js</span>                   <span class="desc"># Interface (pontuacao, balas)</span>
+ │   │   └── <span class="file">Sound.js</span>                 <span class="desc"># Gerenciador de audio</span>
+ │   ├── <span class="folder">libs/</span>
+ │   │   └── <span class="file">utils.js</span>                 <span class="desc"># Distancia euclidiana, direcao de voo</span>
+ │   ├── <span class="folder">data/</span>
+ │   │   └── <span class="file">levels.json</span>              <span class="desc"># 6 niveis de dificuldade</span>
+ │   └── <span class="folder">assets/</span>
+ │       ├── <span class="folder">images/</span>                  <span class="desc"># Sprites (patos, cachorro, cenario)</span>
+ │       └── <span class="folder">sounds/</span>                  <span class="desc"># 10 efeitos sonoros (.mp3)</span>
+ ├── <span class="file">main.js</span>                          <span class="desc"># Ponto de entrada da aplicacao</span>
+ ├── <span class="file">webpack.config.js</span>                <span class="desc"># Configuracao do bundler</span>
+ └── <span class="file">package.json</span>                     <span class="desc"># Dependencias e scripts</span></pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="passo-a-passo">Passo a Passo: Como Tudo Funciona</h2>
+
+        <!-- Passo 1 -->
+        <h3 id="passo1">Passo 1 &mdash; Inicializacao do Jogo</h3>
+        <p>Quando a pagina carrega, o <code>main.js</code> cria o jogo e conecta a IA:</p>
+        <pre><code class="language-javascript">// main.js (ponto de entrada)
+import main from './machine-learning/main';
+import Game from './src/modules/Game';
+
+document.addEventListener('DOMContentLoaded', async function () {
+    const game = new Game({ spritesheet: 'sprites.json' });
+    await game.load();    // carrega sprites, audio, cria cenario
+    await main(game);     // conecta a IA ao jogo
+});</code></pre>
+
+        <!-- Passo 2 -->
+        <h3 id="passo2">Passo 2 &mdash; Carregar Assets (Sprites e Audio)</h3>
+        <p>
+            O jogo usa uma <strong>sprite sheet</strong> &mdash; uma unica imagem grande que contem
+            todos os graficos (patos, cachorro, cenario, mira) em posicoes diferentes.
+            O PixiJS carrega essa imagem e "recorta" cada sprite usando um arquivo JSON de metadados.
+        </p>
+        <div class="card-doc tip">
+            <h4>Por que sprite sheet?</h4>
+            <p>
+                Carregar 90 imagens separadas = 90 requests HTTP (lento).
+                Carregar 1 sprite sheet = 1 request (rapido). O navegador tambem renderiza
+                mais rapido quando todas as texturas estao na mesma imagem (menos draw calls na GPU).
+            </p>
+        </div>
+
+        <!-- Passo 3 -->
+        <h3 id="passo3">Passo 3 &mdash; Iniciar o Sistema de ML (Web Worker)</h3>
+        <p>A funcao <code>main(game)</code> do modulo ML faz a ponte entre o jogo e a IA:</p>
+        <pre><code class="language-javascript">// machine-learning/main.js
+export default async function main(game) {
+    const container = buildLayout(game.app);  // HUD da IA
+    const worker = new Worker(
+        new URL('./worker.js', import.meta.url),
+        { type: 'module' }
+    );
+
+    game.stage.aim.visible = false;  // esconde mira manual
+
+    // Quando a IA detecta um pato...
+    worker.onmessage = ({ data }) => {
+        if (data.type === 'prediction') {
+            container.updateHUD(data);           // mostra coordenadas
+            game.stage.aim.setPosition(data.x, data.y);  // move a mira
+            game.handleClick({                   // simula clique
+                global: game.stage.aim.getGlobalPosition()
+            });
+        }
+    };
+
+    // A cada 200ms, captura a tela e envia para a IA
+    setInterval(async () => {
+        const canvas = game.app.renderer.extract.canvas(game.stage);
+        const bitmap = await createImageBitmap(canvas);
+        worker.postMessage({ type: 'predict', image: bitmap }, [bitmap]);
+    }, 200);
+}</code></pre>
+
+        <!-- Passo 4 -->
+        <h3 id="passo4">Passo 4 &mdash; Captura da Tela do Jogo</h3>
+        <p>
+            A cada 200 milissegundos, o sistema "tira uma foto" do estado atual do jogo:
+        </p>
+        <pre><code class="language-javascript">// Extrai os pixels do cenario do PixiJS como um Canvas
+const canvas = game.app.renderer.extract.canvas(game.stage);
+
+// Converte o Canvas para ImageBitmap (formato otimizado
+// que pode ser transferido para o Worker sem copia)
+const bitmap = await createImageBitmap(canvas);
+
+// Envia para o Worker (transferencia, nao copia)
+worker.postMessage({ type: 'predict', image: bitmap }, [bitmap]);</code></pre>
+
+        <div class="card-doc info">
+            <h4>O que e um ImageBitmap?</h4>
+            <p>
+                E uma representacao otimizada de uma imagem que pode ser <strong>transferida</strong>
+                (nao copiada) entre threads. Ao passar <code>[bitmap]</code> como segundo argumento
+                do <code>postMessage</code>, o bitmap e <strong>movido</strong> para o Worker
+                (zero copia, alta performance).
+            </p>
+        </div>
+
+        <!-- Passo 5 -->
+        <h3 id="passo5">Passo 5 &mdash; Vetorizacao da Imagem (Pre-processamento)</h3>
+        <p>
+            O Worker recebe a imagem e precisa converte-la para um formato que o YOLO entende.
+            Este processo se chama <strong>vetorizacao</strong>:
+        </p>
+        <pre><code class="language-javascript">// machine-learning/worker.js
+function preprocessImage(input) {
+    return tf.tidy(() => {
+        // 1. Converter imagem em tensor de pixels [H, W, 3]
+        const image = tf.browser.fromPixels(input)
+
+        // 2. Redimensionar para 640x640 pixels
+        // 3. Normalizar de 0-255 para 0-1
+        // 4. Adicionar dimensao batch [1, 640, 640, 3]
+        return tf.image
+            .resizeBilinear(image, [640, 640])
+            .div(255)
+            .expandDims(0)
+    })
+}</code></pre>
+
+        <p>Visualizando o processo:</p>
+        <div class="card-doc">
+            <pre style="border: none; background: transparent; font-size: 0.85rem; line-height: 1.8;">
+ Imagem do jogo (Canvas HTML)
+ ┌──────────────────────────┐
+ │  Cenario com patos voando │   800 x 600 pixels
+ │  (RGB: 0-255 por canal)  │   3 canais (R, G, B)
+ └────────────┬─────────────┘
+              │
+     tf.browser.fromPixels()
+              │
+              ▼
+ Tensor 3D: [600, 800, 3]
+ Cada pixel e um numero de 0 a 255
+ Ex: pixel[100][200] = [64, 176, 255]  (azul do ceu)
+              │
+     resizeBilinear([640, 640])
+              │
+              ▼
+ Tensor 3D: [640, 640, 3]
+ Imagem redimensionada para o tamanho que o YOLO espera
+              │
+         .div(255)
+              │
+              ▼
+ Tensor 3D: [640, 640, 3]
+ Normalizado: cada valor agora e de 0.0 a 1.0
+ Ex: 255 → 1.0,  128 → 0.502,  0 → 0.0
+              │
+       .expandDims(0)
+              │
+              ▼
+ Tensor 4D: [1, 640, 640, 3]
+ Adicionado "batch" de 1 imagem (formato que o modelo exige)</pre>
+        </div>
+
+        <!-- Passo 6 -->
+        <h3 id="passo6">Passo 6 &mdash; Inferencia YOLO (Deteccao de Objetos)</h3>
+        <p>
+            O tensor pre-processado e passado pelo modelo YOLOv5n. O modelo "olha" a imagem inteira
+            de uma so vez e retorna todas as deteccoes:
+        </p>
+        <pre><code class="language-javascript">async function runInference(tensor) {
+    // Roda o modelo YOLO com o tensor da imagem
+    const output = await _model.executeAsync(tensor)
+    tf.dispose(tensor)  // libera memoria do tensor de entrada
+
+    // O YOLO retorna 3 arrays:
+    const [boxes, scores, classes] = output.slice(0, 3)
+
+    // Extrai os dados para arrays JavaScript normais
+    const [boxesData, scoresData, classesData] = await Promise.all([
+        boxes.data(),    // coordenadas dos retangulos
+        scores.data(),   // confianca de cada deteccao (0 a 1)
+        classes.data(),  // indice da classe detectada
+    ])
+
+    output.forEach(t => t.dispose())  // limpa memoria
+
+    return { boxes: boxesData, scores: scoresData, classes: classesData }
+}</code></pre>
+
+        <div class="card-doc warning">
+            <h4>O que o YOLO retorna?</h4>
+            <p>Para cada objeto detectado na imagem, retorna 3 informacoes:</p>
+            <ul>
+                <li><strong>Box</strong> (caixa): 4 numeros <code>[x1, y1, x2, y2]</code> representando o retangulo ao
+                    redor do objeto</li>
+                <li><strong>Score</strong> (confianca): um numero de 0 a 1 indicando o quao certo o modelo esta (ex:
+                    0.87 = 87%)</li>
+                <li><strong>Class</strong> (classe): um indice que diz QUAL objeto foi detectado (ex: 33 = "kite")</li>
+            </ul>
+        </div>
+
+        <!-- Passo 7 -->
+        <h3 id="passo7">Passo 7 &mdash; Processar e Filtrar Predicoes</h3>
+        <p>
+            Nem toda deteccao e util. A funcao <code>processPrediction</code> filtra apenas
+            as deteccoes que importam:
+        </p>
+        <pre><code class="language-javascript">const CLASS_THRESHOLD = 0.4  // minimo 40% de confianca
+
+function* processPrediction({ boxes, scores, classes }, width, height) {
+    for (let index = 0; index < scores.length; index++) {
+        // Filtro 1: confianca minima de 40%
+        if (scores[index] < CLASS_THRESHOLD) continue
+
+        // Filtro 2: so nos interessa a classe 'kite' (pipa/pato)
+        const label = _labels[classes[index]]
+        if (label !== 'kite') continue
+
+        // Converter coordenadas normalizadas (0-1) para pixels reais
+        let [x1, y1, x2, y2] = boxes.slice(index * 4, (index + 1) * 4)
+        x1 *= width;   x2 *= width    // escala para largura real
+        y1 *= height;  y2 *= height   // escala para altura real
+
+        // Calcular o CENTRO do retangulo (onde atirar!)
+        const centerX = x1 + (x2 - x1) / 2
+        const centerY = y1 + (y2 - y1) / 2
+
+        yield { x: centerX, y: centerY, score: (scores[index] * 100).toFixed(2) }
+    }
+}</code></pre>
+
+        <!-- Passo 8 -->
+        <h3 id="passo8">Passo 8 &mdash; Atirar Automaticamente</h3>
+        <p>
+            Quando uma deteccao valida chega de volta na thread principal, o sistema:
+        </p>
+        <pre><code class="language-javascript">// machine-learning/main.js (callback do Worker)
+worker.onmessage = ({ data }) => {
+    if (data.type === 'prediction') {
+        // 1. Move a mira para a posicao detectada
+        game.stage.aim.setPosition(data.x, data.y);
+
+        // 2. Pega a posicao global da mira (coordenada da tela)
+        const position = game.stage.aim.getGlobalPosition();
+
+        // 3. Simula um clique do jogador nessa posicao
+        game.handleClick({ global: position });
+        // Internamente, o jogo verifica se algum pato
+        // esta dentro do raio de acerto e mata se estiver
+    }
+};</code></pre>
+
+        <div class="flow-diagram">
+            <div class="flow-box">Tela do jogo</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Canvas &rarr; Bitmap</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Worker (YOLO)</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Predicao (x, y)</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">handleClick()</div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box">Pato morto!</div>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="yolo">O Que e o YOLO?</h2>
+        <p>
+            <strong>YOLO</strong> significa <strong>"You Only Look Once"</strong> (Voce So Olha Uma Vez).
+            E um algoritmo de <strong>deteccao de objetos</strong> em imagens que revolucionou
+            a visao computacional por ser extremamente rapido.
+        </p>
+
+        <h3 id="yolo-como">Como o YOLO Funciona</h3>
+        <p>
+            Diferente de abordagens anteriores que escaneavam a imagem pedaco por pedaco,
+            o YOLO processa a <strong>imagem inteira de uma so vez</strong>:
+        </p>
+
+        <div class="card-doc">
+            <pre style="border: none; background: transparent; font-size: 0.85rem; line-height: 1.8;">
+ ┌──────────────────────────────────────────────────────────┐
+ │              COMO O YOLO "VE" A IMAGEM                    │
+ │                                                           │
+ │  A imagem e dividida em uma grade (ex: 20x20 celulas):   │
+ │                                                           │
+ │  ┌──┬──┬──┬──┬──┬──┐                                     │
+ │  │  │  │  │  │  │  │  Cada celula pergunta:              │
+ │  ├──┼──┼──┼──┼──┼──┤  "Tem algo aqui?"                  │
+ │  │  │  │XX│XX│  │  │  Se sim:                            │
+ │  ├──┼──┼──┼──┼──┼──┤  - Qual objeto? (pato, pessoa...)  │
+ │  │  │  │XX│XX│  │  │  - Onde exatamente? (bounding box)  │
+ │  ├──┼──┼──┼──┼──┼──┤  - Qual a confianca? (0 a 100%)   │
+ │  │  │  │  │  │  │  │                                     │
+ │  └──┴──┴──┴──┴──┴──┘                                     │
+ │       XX = celulas que detectaram um pato                 │
+ │                                                           │
+ │  Tudo acontece em UMA passagem pela rede neural!         │
+ └──────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <h3 id="yolo-v5n">YOLOv5n &mdash; A Versao "Nano"</h3>
+        <p>
+            Este projeto usa o <strong>YOLOv5n</strong>, a menor e mais rapida versao do YOLOv5:
+        </p>
+
+        <div class="yolo-grid">
+            <div class="yolo-cell">
+                <div class="big">~2.5 MB</div>
+                <div class="label">Tamanho do modelo</div>
+            </div>
+            <div class="yolo-cell">
+                <div class="big">640x640</div>
+                <div class="label">Resolucao de entrada</div>
+            </div>
+            <div class="yolo-cell">
+                <div class="big">80 classes</div>
+                <div class="label">Objetos que reconhece</div>
+            </div>
+        </div>
+
+        <p>O modelo foi treinado no <strong>dataset COCO</strong> (Common Objects in Context),
+            que contem 80 classes de objetos do dia a dia:</p>
+        <p>
+            <span class="badge-cat badge-blue">person</span>
+            <span class="badge-cat badge-green">bicycle</span>
+            <span class="badge-cat badge-orange">car</span>
+            <span class="badge-cat badge-purple">bird</span>
+            <span class="badge-cat badge-red">cat</span>
+            <span class="badge-cat badge-cyan">dog</span>
+            <span class="badge-cat badge-yellow">kite</span>
+            <span class="badge-cat badge-blue">airplane</span>
+            <span class="badge-cat badge-green">bottle</span>
+            <span class="badge-cat badge-orange">chair</span>
+            ... e mais 70 classes
+        </p>
+
+        <h3 id="yolo-kite">Por Que a Classe "kite" (Pipa)?</h3>
+        <div class="card-doc tip">
+            <h4>O truque da deteccao</h4>
+            <p>
+                O YOLO nao foi treinado para reconhecer "patos de jogo pixel art". Mas os sprites dos patos,
+                quando vistos pelo modelo, se parecem visualmente com <strong>pipas (kites)</strong>:
+                um formato pequeno e colorido voando contra um fundo de ceu azul.
+            </p>
+            <p>
+                Ao filtrar pela classe <code>'kite'</code> (indice 33 no dataset COCO), o modelo
+                consegue detectar os patos do jogo com boa precisao &mdash; uma aplicacao inteligente
+                de <strong>transfer learning</strong> implicito, onde um modelo treinado em fotos reais
+                generaliza para graficos de jogo.
+            </p>
+        </div>
+
+        <h4>Arquitetura do YOLOv5n</h4>
+        <table>
+            <tr>
+                <th>Componente</th>
+                <th>O que faz</th>
+            </tr>
+            <tr>
+                <td><strong>Backbone (CSPDarknet)</strong></td>
+                <td>Extrai features da imagem &mdash; "o que tem nesta imagem?"</td>
+            </tr>
+            <tr>
+                <td><strong>Neck (PAFPN)</strong></td>
+                <td>Combina features de multiplas escalas &mdash; detecta objetos pequenos e grandes</td>
+            </tr>
+            <tr>
+                <td><strong>Head (Detect)</strong></td>
+                <td>Gera as previsoes finais &mdash; boxes, scores e classes</td>
+            </tr>
+        </table>
+
+        <!-- =========================================================== -->
+        <h2 id="vetorizacao">Vetorizacao de Imagens</h2>
+        <p>
+            <strong>Vetorizacao</strong> e o processo de converter uma imagem (pixels visuais)
+            em numeros que a rede neural consegue processar. Neste projeto, a vetorizacao
+            acontece em 4 etapas:
+        </p>
+
+        <div class="pipeline-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <strong>Pixels para Tensor</strong> &mdash; <code>tf.browser.fromPixels()</code>
+                <p>Cada pixel tem 3 valores (R, G, B) de 0 a 255. Uma imagem 800x600 vira um tensor
+                    de forma <code>[600, 800, 3]</code> = 1.440.000 numeros.</p>
+            </div>
+        </div>
+
+        <div class="pipeline-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <strong>Redimensionar</strong> &mdash; <code>resizeBilinear([640, 640])</code>
+                <p>O YOLO espera imagens exatamente 640x640. A interpolacao bilinear calcula
+                    os novos pixels como media ponderada dos vizinhos, suavizando o resultado.</p>
+            </div>
+        </div>
+
+        <div class="pipeline-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <strong>Normalizar</strong> &mdash; <code>.div(255)</code>
+                <p>Divide todos os valores por 255, transformando a escala de 0-255 para 0.0-1.0.
+                    Redes neurais funcionam melhor com numeros pequenos e padronizados.</p>
+            </div>
+        </div>
+
+        <div class="pipeline-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <strong>Adicionar Batch</strong> &mdash; <code>.expandDims(0)</code>
+                <p>Adiciona uma dimensao extra: de <code>[640, 640, 3]</code> para <code>[1, 640, 640, 3]</code>.
+                    O "1" significa "1 imagem no lote". Modelos de ML sempre esperam um lote, mesmo que seja de 1.</p>
+            </div>
+        </div>
+
+        <div class="card-doc formula">
+            <h4>Resumo da vetorizacao</h4>
+            <pre style="text-align:center; border:none; background:transparent; color: var(--accent-cyan); font-size: 1rem;">
+Imagem 800x600 RGB (0-255)
+        ↓
+[600, 800, 3]  tensor de pixels
+        ↓
+[640, 640, 3]  redimensionado
+        ↓
+[640, 640, 3]  normalizado (0.0 - 1.0)
+        ↓
+[1, 640, 640, 3]  com dimensao batch</pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="tensor-basico">O Basico do Tensor</h2>
+        <p>
+            Um <strong>Tensor</strong> e um container de numeros com formato definido.
+            Pense como um "array com superpoderes matematicos":
+        </p>
+
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Dimensoes</th>
+                <th>Exemplo</th>
+                <th>No projeto</th>
+            </tr>
+            <tr>
+                <td><strong>Escalar</strong></td>
+                <td>0D</td>
+                <td><code>0.87</code></td>
+                <td>Score de confianca de uma deteccao</td>
+            </tr>
+            <tr>
+                <td><strong>Vetor</strong></td>
+                <td>1D</td>
+                <td><code>[0.1, 0.3, 0.8, 0.9]</code></td>
+                <td>Coordenadas de um bounding box</td>
+            </tr>
+            <tr>
+                <td><strong>Matriz</strong></td>
+                <td>2D</td>
+                <td><code>[[255, 128, 0], ...]</code></td>
+                <td>Uma linha de pixels da imagem</td>
+            </tr>
+            <tr>
+                <td><strong>Tensor 3D</strong></td>
+                <td>3D</td>
+                <td><code>[H, W, 3]</code></td>
+                <td>Imagem completa (altura x largura x RGB)</td>
+            </tr>
+            <tr>
+                <td><strong>Tensor 4D</strong></td>
+                <td>4D</td>
+                <td><code>[1, 640, 640, 3]</code></td>
+                <td>Batch de imagens (entrada do YOLO)</td>
+            </tr>
+        </table>
+
+        <pre><code class="language-javascript">// Cada pixel da imagem do jogo e um vetor de 3 numeros:
+[64, 176, 255]  // R=64, G=176, B=255 (azul do ceu)
+
+// Uma imagem inteira e uma "pilha" de linhas de pixels:
+// tensor shape: [altura, largura, canais]
+// [600, 800, 3] = 600 linhas x 800 colunas x 3 cores
+
+// Apos normalizar, cada valor fica entre 0 e 1:
+[0.251, 0.690, 1.0]  // o mesmo azul, agora normalizado</code></pre>
+
+        <div class="card-doc tip">
+            <h4>Por que Tensores e nao Arrays comuns?</h4>
+            <p>
+                Processar 1.228.800 numeros (640x640x3) em um loop <code>for</code> e lento.
+                Tensores usam operacoes <strong>vetorizadas</strong> que processam tudo em paralelo
+                na CPU/GPU. A operacao <code>.div(255)</code> divide 1.2 milhoes de numeros
+                instantaneamente &mdash; com um loop, levaria centenas de milissegundos.
+            </p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="formulas">Formulas e Porques</h2>
+
+        <!-- Normalizacao -->
+        <h3 id="formulas-normalizacao">Normalizacao de Pixels (0-1)</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+pixel_normalizado = pixel / 255</pre>
+            <p><strong>O que faz:</strong> Transforma valores de 0-255 para 0.0-1.0.</p>
+            <p><strong>Por que:</strong> Redes neurais tem dificuldade com numeros grandes e variados.
+                Se os pixels vao de 0 a 255, os pesos da rede precisam compensar essa escala,
+                tornando o treinamento mais dificil e a inferencia menos precisa.
+                Com valores entre 0 e 1, os calculos internos sao mais estaveis.</p>
+            <pre><code class="language-javascript">// No codigo:
+tensor.div(255)
+
+// Exemplos:
+255 / 255 = 1.0     // pixel branco → maximo
+128 / 255 = 0.502   // pixel cinza medio → meio
+0   / 255 = 0.0     // pixel preto → minimo</code></pre>
+        </div>
+
+        <!-- Resize -->
+        <h3 id="formulas-resize">Redimensionamento Bilinear</h3>
+        <div class="card-doc formula">
+            <h4>Formula (simplificada)</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+novo_pixel = media_ponderada(4 pixels vizinhos mais proximos)</pre>
+            <p><strong>O que faz:</strong> Redimensiona a imagem de qualquer tamanho para 640x640,
+                calculando o valor de cada novo pixel como uma media dos vizinhos.</p>
+            <p><strong>Por que bilinear?</strong> E o melhor equilibrio entre qualidade e velocidade.
+                Nao produz os "degraus" do redimensionamento por vizinho-mais-proximo, mas e
+                muito mais rapido que metodos bicubicos. Para deteccao de objetos, a suavidade
+                e suficiente.</p>
+            <p><strong>Por que 640x640?</strong> O YOLOv5n foi treinado com imagens desse tamanho.
+                Se enviarmos outro tamanho, as previsoes ficam erradas porque os filtros convolucionais
+                esperam features em posicoes especificas.</p>
+        </div>
+
+        <!-- Bounding Box -->
+        <h3 id="formulas-bbox">Centro do Bounding Box</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+centroX = x1 + (x2 - x1) / 2
+centroY = y1 + (y2 - y1) / 2</pre>
+            <p><strong>O que faz:</strong> Encontra o ponto central do retangulo de deteccao.</p>
+            <p><strong>Por que:</strong> O YOLO retorna as coordenadas dos 4 cantos do retangulo,
+                mas precisamos de um unico ponto para posicionar a mira. O centro do retangulo
+                e o ponto com maior probabilidade de acertar o pato.</p>
+            <pre><code class="language-javascript">// Exemplo: YOLO detectou um pato com box normalizado:
+// [x1=0.3, y1=0.2, x2=0.5, y2=0.4]
+
+// Desnormalizar para pixels reais (tela 800x600):
+x1 = 0.3 * 800 = 240
+y1 = 0.2 * 600 = 120
+x2 = 0.5 * 800 = 400
+y2 = 0.4 * 600 = 240
+
+// Centro:
+centerX = 240 + (400 - 240) / 2 = 320
+centerY = 120 + (240 - 120) / 2 = 180
+
+// A mira vai para o ponto (320, 180) → BANG!</code></pre>
+        </div>
+
+        <!-- Threshold -->
+        <h3 id="formulas-confianca">Threshold de Confianca</h3>
+        <div class="card-doc formula">
+            <h4>Regra</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+aceitar_deteccao = score >= 0.4 (40%)</pre>
+            <p><strong>O que faz:</strong> So aceita deteccoes em que o modelo tem pelo menos 40% de certeza.</p>
+            <p><strong>Por que 40% e nao mais alto?</strong></p>
+            <ul>
+                <li><strong>Muito alto (ex: 90%):</strong> O modelo ignora patos parcialmente escondidos ou em angulos dificeis &rarr; perde muitas deteccoes</li>
+                <li><strong>Muito baixo (ex: 10%):</strong> O modelo detecta "patos" onde nao existem &rarr; atira no vazio</li>
+                <li><strong>40%:</strong> Bom equilibrio &mdash; detecta a maioria dos patos sem muitos falsos positivos, especialmente considerando que os sprites do jogo sao diferentes de fotos reais</li>
+            </ul>
+        </div>
+
+        <!-- Euclidiana -->
+        <h3 id="formulas-euclidiana">Distancia Euclidiana (Hit Detection)</h3>
+        <div class="card-doc formula">
+            <h4>Formula</h4>
+            <pre style="text-align:center; font-size:1.1rem; border:none; background:transparent; color: var(--accent-cyan);">
+distancia = sqrt((x2 - x1)^2 + (y2 - y1)^2)</pre>
+            <p><strong>O que faz:</strong> Calcula a distancia em linha reta entre dois pontos na tela.</p>
+            <p><strong>Onde e usada:</strong> O jogo usa para verificar se o clique (posicao da mira)
+                esta perto o suficiente de um pato. Se <code>distancia &lt; raio</code> (geralmente 60px),
+                o pato e atingido.</p>
+            <pre><code class="language-javascript">// src/libs/utils.js
+function pointDistance(point1, point2) {
+    return Math.sqrt(
+        Math.pow(point1.x - point2.x, 2) +
+        Math.pow(point1.y - point2.y, 2)
+    );
+}
+
+// Exemplo: mira em (320, 180), pato em (330, 175)
+// d = sqrt((320-330)^2 + (180-175)^2)
+// d = sqrt(100 + 25) = sqrt(125) = 11.18 px
+// 11.18 < 60 (raio) → ACERTOU!</code></pre>
+        </div>
+
+        <!-- NMS -->
+        <h3 id="formulas-nms">NMS (Non-Maximum Suppression)</h3>
+        <div class="card-doc formula">
+            <h4>Conceito</h4>
+            <p><strong>O que e:</strong> Quando o YOLO detecta o mesmo objeto varias vezes
+                (com retangulos sobrepostos), o NMS mantem apenas a melhor deteccao e descarta as duplicatas.</p>
+            <p><strong>Como funciona:</strong></p>
+            <ol>
+                <li>Ordena todas as deteccoes por confianca (maior primeiro)</li>
+                <li>Pega a deteccao com maior confianca &rarr; mantem</li>
+                <li>Remove todas as deteccoes que tem muita sobreposicao (IoU alto) com ela</li>
+                <li>Repete para a proxima deteccao restante</li>
+            </ol>
+            <p><strong>Neste projeto:</strong> O NMS ja esta embutido no modelo YOLOv5n convertido
+                para TensorFlow.js, entao o <code>processPrediction</code> recebe resultados ja filtrados.</p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="js-metodos">Principais Metodos JavaScript Utilizados</h2>
+
+        <h3><code>Web Worker + postMessage</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria uma thread separada para rodar codigo pesado sem travar a tela.</p>
+            <pre><code class="language-javascript">// Thread principal: cria o Worker
+const worker = new Worker('./worker.js', { type: 'module' });
+
+// Enviar dados para o Worker (com transferencia de posse)
+worker.postMessage({ type: 'predict', image: bitmap }, [bitmap]);
+
+// Receber resultados do Worker
+worker.onmessage = ({ data }) => {
+    console.log(data.x, data.y);  // posicao do pato
+};
+
+// Dentro do Worker:
+self.onmessage = async ({ data }) => {
+    // processa imagem...
+    postMessage({ type: 'prediction', x: 320, y: 180 });
+};</code></pre>
+            <p><strong>Por que:</strong> A inferencia YOLO leva ~100-200ms. Se rodasse na thread principal,
+                o jogo "engasgaria" 5 vezes por segundo. Com Worker, o jogo roda suave a 60fps
+                enquanto a IA processa em paralelo.</p>
+        </div>
+
+        <h3><code>setInterval()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa uma funcao repetidamente em intervalos fixos.</p>
+            <pre><code class="language-javascript">// A cada 200ms (5x por segundo), captura e envia para a IA
+setInterval(async () => {
+    const canvas = game.app.renderer.extract.canvas(game.stage);
+    const bitmap = await createImageBitmap(canvas);
+    worker.postMessage({ type: 'predict', image: bitmap }, [bitmap]);
+}, 200);</code></pre>
+            <p><strong>Por que 200ms?</strong> E rapido o suficiente para acompanhar os patos
+                (que se movem lentamente) e lento o suficiente para o YOLO processar cada frame.</p>
+        </div>
+
+        <h3><code>createImageBitmap()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Converte um Canvas em um ImageBitmap otimizado e <strong>transferivel</strong>.
+            </p>
+            <pre><code class="language-javascript">const canvas = game.app.renderer.extract.canvas(game.stage);
+const bitmap = await createImageBitmap(canvas);
+// bitmap pode ser "movido" (nao copiado) para o Worker
+// com custo zero de memoria</code></pre>
+        </div>
+
+        <h3><code>function* (Generator)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Funcao especial que pode "pausar" e retornar valores um de cada vez
+                com <code>yield</code>.</p>
+            <pre><code class="language-javascript">// O processPrediction e um generator:
+function* processPrediction(results, width, height) {
+    for (let i = 0; i < scores.length; i++) {
+        if (scores[i] < 0.4) continue;
+        yield { x: centerX, y: centerY };  // retorna uma deteccao
+    }
+}
+
+// Consumido com for...of:
+for (const prediction of processPrediction(results, w, h)) {
+    postMessage({ type: 'prediction', ...prediction });
+}</code></pre>
+            <p><strong>Por que:</strong> Permite processar e enviar cada deteccao imediatamente,
+                sem esperar processar todas. Se houver 5 patos, cada um e enviado assim que calculado.</p>
+        </div>
+
+        <h3><code>Promise.all()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa varias operacoes assincronas em paralelo e espera todas terminarem.</p>
+            <pre><code class="language-javascript">// Extrair dados dos 3 tensores de saida do YOLO em paralelo
+const [boxesData, scoresData, classesData] = await Promise.all([
+    boxes.data(),    // extrair caixas
+    scores.data(),   // extrair scores
+    classes.data(),  // extrair classes
+]);
+// Todas rodam ao mesmo tempo → mais rapido que uma de cada vez</code></pre>
+        </div>
+
+        <h3><code>Array.prototype.slice()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Extrai uma fatia de um array.</p>
+            <pre><code class="language-javascript">// Os bounding boxes vem em um array plano: [x1,y1,x2,y2, x1,y1,x2,y2, ...]
+// Para pegar os 4 valores do box N:
+let [x1, y1, x2, y2] = boxes.slice(index * 4, (index + 1) * 4);
+
+// index=0: boxes.slice(0, 4)  → primeiro box
+// index=1: boxes.slice(4, 8)  → segundo box
+// index=2: boxes.slice(8, 12) → terceiro box</code></pre>
+        </div>
+
+        <h3><code>importScripts()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Carrega scripts externos dentro de um Web Worker.</p>
+            <pre><code class="language-javascript">// No worker.js: carrega o TensorFlow.js via CDN
+importScripts('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest');
+// Agora a variavel global "tf" esta disponivel no Worker</code></pre>
+            <p><strong>Por que:</strong> Workers nao tem acesso ao DOM ou a tags <code>&lt;script&gt;</code>.
+                <code>importScripts</code> e a forma de carregar bibliotecas externas dentro deles.</p>
+        </div>
+
+        <h3><code>Object.defineProperty()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria propriedades customizadas com getter/setter. Usado no HUD do jogo.</p>
+            <pre><code class="language-javascript">// Quando voce faz game.score = 100, o HUD atualiza automaticamente
+// Internamente, o Game.js usa getters/setters:
+get score() { return this._score; }
+set score(val) {
+    this._score = val;
+    this.hud.score = val;  // atualiza o texto na tela
+}</code></pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="tf-metodos">Principais Metodos do TensorFlow.js</h2>
+
+        <h3><code>tf.ready()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Espera o TensorFlow.js inicializar completamente (escolher backend, alocar
+                recursos).</p>
+            <pre><code class="language-javascript">await tf.ready()
+// Agora o TF esta pronto para carregar modelos e processar tensores
+// Detecta automaticamente se usa CPU ou WebGL</code></pre>
+        </div>
+
+        <h3><code>tf.loadGraphModel(url)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Carrega um modelo salvo no formato TensorFlow.js Graph Model.</p>
+            <pre><code class="language-javascript">_model = await tf.loadGraphModel('yolov5n_web_model/model.json')
+// Carrega:
+// - model.json (arquitetura: quais camadas, conexoes)
+// - group1-shard1of2.bin (pesos parte 1)
+// - group1-shard2of2.bin (pesos parte 2)
+// Total: ~2.5MB de pesos pre-treinados</code></pre>
+            <p><strong>Diferenca:</strong> <code>loadGraphModel</code> carrega modelos "congelados" (read-only,
+                otimizados para inferencia). Neste projeto, nao treinamos &mdash; apenas usamos o modelo pronto.</p>
+        </div>
+
+        <h3><code>tf.browser.fromPixels(imagem)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Converte uma imagem (Canvas, ImageBitmap, etc.) em um tensor 3D de pixels.
+            </p>
+            <pre><code class="language-javascript">const image = tf.browser.fromPixels(bitmap)
+// bitmap: ImageBitmap do jogo (800x600 RGB)
+// image: Tensor de forma [600, 800, 3]
+//   600 linhas × 800 colunas × 3 canais (R, G, B)
+//   valores: inteiros de 0 a 255</code></pre>
+        </div>
+
+        <h3><code>tf.image.resizeBilinear(tensor, [H, W])</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Redimensiona a imagem para o tamanho especificado usando interpolacao
+                bilinear.</p>
+            <pre><code class="language-javascript">tf.image.resizeBilinear(image, [640, 640])
+// De [600, 800, 3] para [640, 640, 3]
+// Cada pixel novo e calculado como media ponderada
+// dos 4 pixels vizinhos mais proximos na imagem original</code></pre>
+        </div>
+
+        <h3><code>tensor.div(valor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Divide TODOS os elementos do tensor por um valor.</p>
+            <pre><code class="language-javascript">tensor.div(255)
+// Todos os 1.228.800 valores (640×640×3) sao divididos por 255
+// Operacao vetorizada → instantanea
+// [255, 128, 0] → [1.0, 0.502, 0.0]</code></pre>
+        </div>
+
+        <h3><code>tensor.expandDims(eixo)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Adiciona uma dimensao extra no eixo especificado.</p>
+            <pre><code class="language-javascript">tensor.expandDims(0)
+// De: [640, 640, 3]      → "uma imagem"
+// Para: [1, 640, 640, 3]  → "um lote de 1 imagem"
+
+// Por que: modelos de ML sempre esperam um "batch" (lote)
+// Mesmo com 1 imagem, o formato deve ser [batch, H, W, canais]</code></pre>
+        </div>
+
+        <h3><code>model.executeAsync(tensor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa o modelo (forward pass) com os dados de entrada e retorna as
+                previsoes.</p>
+            <pre><code class="language-javascript">const output = await _model.executeAsync(inputTensor)
+// Entrada: tensor [1, 640, 640, 3] (imagem preprocessada)
+// Saida: array de tensores:
+//   output[0] → boxes:   coordenadas dos retangulos [N, 4]
+//   output[1] → scores:  confianca de cada deteccao [N]
+//   output[2] → classes: indice da classe detectada [N]
+
+// "executeAsync" é usado em vez de "predict" porque
+// o modelo tem operacoes de controle de fluxo (NMS interno)</code></pre>
+        </div>
+
+        <h3><code>tensor.data()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Extrai os dados do tensor para um TypedArray JavaScript (versao async).</p>
+            <pre><code class="language-javascript">const scoresData = await scores.data()
+// De: Tensor GPU/WebGL
+// Para: Float32Array [0.92, 0.87, 0.03, 0.45, ...]
+// Necessario para usar os valores em JavaScript puro
+
+// Diferenca de dataSync():
+// .data()     → async (nao bloqueia)  ← usado aqui
+// .dataSync() → sync (bloqueia a thread)</code></pre>
+        </div>
+
+        <h3><code>tf.tidy(fn)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa uma funcao e descarta automaticamente todos os tensores
+                intermediarios criados dentro dela.</p>
+            <pre><code class="language-javascript">function preprocessImage(input) {
+    return tf.tidy(() => {
+        const image = tf.browser.fromPixels(input)  // tensor temporario
+        return tf.image
+            .resizeBilinear(image, [640, 640])  // tensor temporario
+            .div(255)                            // tensor temporario
+            .expandDims(0)                       // tensor RETORNADO (preservado)
+    })
+    // "image" e os intermediarios sao descartados automaticamente
+    // Apenas o resultado final sobrevive
+}</code></pre>
+            <p><strong>Por que:</strong> Tensores moram na memoria da GPU. Se nao forem descartados,
+                causam <strong>memory leak</strong> (vazamento de memoria). <code>tf.tidy</code>
+                e um "garbage collector" para tensores &mdash; essencial em loops de inferencia.</p>
+        </div>
+
+        <h3><code>tf.dispose(tensor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Libera manualmente a memoria de um tensor.</p>
+            <pre><code class="language-javascript">// Descarta o tensor de entrada apos a inferencia
+tf.dispose(tensor)
+
+// Descarta todos os tensores de saida apos extrair os dados
+output.forEach(t => t.dispose())
+
+// Usado fora de tf.tidy() quando voce precisa de controle manual</code></pre>
+        </div>
+
+        <h3><code>tf.ones(shape)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Cria um tensor preenchido com 1s. Usado aqui para o <strong>warmup</strong>.
+            </p>
+            <pre><code class="language-javascript">// Warmup: primeira inferencia e sempre lenta (compilacao JIT)
+const dummyInput = tf.ones(_model.inputs[0].shape)
+// Cria tensor de 1s no formato que o modelo espera: [1, 640, 640, 3]
+
+await _model.executeAsync(dummyInput)
+// Roda uma inferencia "fake" para aquecer o modelo
+// A segunda inferencia em diante sera muito mais rapida
+
+tf.dispose(dummyInput)  // limpa o tensor de teste</code></pre>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="yolo-metodos">Pipeline YOLO: Funcoes do Worker</h2>
+
+        <h3><code>loadModelAndLabels()</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Inicializa tudo: TensorFlow, labels e modelo. Roda uma vez ao criar o Worker.
+            </p>
+            <pre><code class="language-javascript">async function loadModelAndLabels() {
+    await tf.ready()                                    // 1. TF pronto
+    _labels = await (await fetch(LABELS_PATH)).json()   // 2. 80 classes COCO
+    _model = await tf.loadGraphModel(MODEL_PATH)        // 3. Modelo YOLOv5n
+
+    // 4. Warmup (primeira inferencia e lenta)
+    const dummyInput = tf.ones(_model.inputs[0].shape)
+    await _model.executeAsync(dummyInput)
+    tf.dispose(dummyInput)
+
+    postMessage({ type: 'model-loaded' })               // 5. Avisa: "pronto!"
+}</code></pre>
+        </div>
+
+        <h3><code>preprocessImage(input)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Converte ImageBitmap em tensor no formato YOLO.</p>
+            <p><strong>Pipeline:</strong> fromPixels &rarr; resize 640x640 &rarr; normalizar 0-1 &rarr; batch</p>
+        </div>
+
+        <h3><code>runInference(tensor)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Executa o modelo e extrai boxes, scores e classes como arrays JS.</p>
+            <p><strong>Cuidados de memoria:</strong> Descarta tensor de entrada e tensores de saida apos extrair
+                dados.</p>
+        </div>
+
+        <h3><code>processPrediction(results, width, height)</code></h3>
+        <div class="card-doc">
+            <p><strong>O que faz:</strong> Filtra deteccoes uteis e converte coordenadas.</p>
+            <p><strong>Filtros:</strong> score &ge; 0.4 + classe = "kite"</p>
+            <p><strong>Saida:</strong> centro (x, y) em pixels reais da tela do jogo</p>
+        </div>
+
+        <!-- =========================================================== -->
+        <h2 id="arquitetura-jogo">Arquitetura do Jogo</h2>
+        <p>O jogo segue uma arquitetura orientada a objetos com heranca:</p>
+
+        <table>
+            <tr>
+                <th>Classe</th>
+                <th>Responsabilidade</th>
+            </tr>
+            <tr>
+                <td><code>Game</code></td>
+                <td>Gerenciador principal: niveis, waves, pontuacao, estado, game loop</td>
+            </tr>
+            <tr>
+                <td><code>Stage</code></td>
+                <td>Container do cenario: gerencia patos, cachorro, mira, deteccao de cliques</td>
+            </tr>
+            <tr>
+                <td><code>Character</code></td>
+                <td>Classe base: sprites animados com estados e timeline (GSAP)</td>
+            </tr>
+            <tr>
+                <td><code>Duck</code></td>
+                <td>Herda Character: voo aleatorio, morte, velocidade variavel</td>
+            </tr>
+            <tr>
+                <td><code>Dog</code></td>
+                <td>Herda Character: farejar, pular, rir, buscar patos mortos</td>
+            </tr>
+            <tr>
+                <td><code>Aim</code></td>
+                <td>Sprite da mira: posicionamento, normalizacao de coordenadas</td>
+            </tr>
+            <tr>
+                <td><code>Hud</code></td>
+                <td>Interface: textos dinamicos, contadores com sprites</td>
+            </tr>
+            <tr>
+                <td><code>Sound</code></td>
+                <td>Wrapper do Howler.js para audio sprite</td>
+            </tr>
+        </table>
+
+        <h3>Mecanica de Hit Detection</h3>
+        <pre><code class="language-javascript">// Stage.js - verifica se o tiro acertou algum pato
+shotsFired(clickPoint, radius) {
+    // Para cada pato ativo na tela:
+    for (const duck of this.ducks) {
+        // Calcula distancia entre mira e pato
+        const distance = pointDistance(clickPoint, duck.position);
+
+        // Se a distancia e menor que o raio de acerto:
+        if (distance < radius) {
+            duck.shot();         // pato morre com animacao
+            dog.retrieve();      // cachorro busca
+            ducksShot++;
+        }
+    }
+}</code></pre>
+
+        <h3>Niveis do Jogo</h3>
+        <table>
+            <tr>
+                <th>Nivel</th>
+                <th>Waves</th>
+                <th>Patos</th>
+                <th>Velocidade</th>
+                <th>Balas</th>
+                <th>Tempo (s)</th>
+            </tr>
+            <tr>
+                <td>1</td><td>3</td><td>2</td><td>5</td><td>3</td><td>13</td>
+            </tr>
+            <tr>
+                <td>2</td><td>5</td><td>3</td><td>6</td><td>4</td><td>10</td>
+            </tr>
+            <tr>
+                <td>3</td><td>6</td><td>3</td><td>7</td><td>4</td><td>10</td>
+            </tr>
+            <tr>
+                <td>4</td><td>3</td><td>10</td><td>7</td><td>11</td><td>18</td>
+            </tr>
+            <tr>
+                <td>5</td><td>5</td><td>2</td><td>8</td><td>3</td><td>13</td>
+            </tr>
+            <tr>
+                <td>6</td><td>1</td><td>15</td><td>8</td><td>15</td><td>25</td>
+            </tr>
+        </table>
+        <p>Criterio de vitoria: acertar <strong>&gt;60%</strong> dos patos em cada nivel.</p>
+
+        <!-- =========================================================== -->
+        <h2 id="fluxo">Fluxo Completo dos Dados</h2>
+
+        <div class="card-doc">
+            <pre style="border: none; background: transparent; font-size: 0.82rem; line-height: 1.8;">
+ ┌─────────────────────────────────────────────────────────────────────┐
+ │                    THREAD PRINCIPAL (JOGO)                           │
+ │                                                                      │
+ │  DOMContentLoaded                                                    │
+ │      ↓                                                               │
+ │  new Game() → game.load() → carrega sprites, audio, cria Stage     │
+ │      ↓                                                               │
+ │  main(game) → cria Worker, inicia loop de captura                   │
+ │      ↓                                                               │
+ │  game.startLevel() → game.startWave() → patos voam aleatoriamente  │
+ │                                                                      │
+ │  ┌─────── LOOP A CADA 200ms ──────────────────────────────────┐     │
+ │  │                                                              │     │
+ │  │  1. renderer.extract.canvas(stage) → captura pixels         │     │
+ │  │  2. createImageBitmap(canvas) → formato otimizado           │     │
+ │  │  3. worker.postMessage({image}) → envia para Worker         │     │
+ │  │                                                              │     │
+ │  └──────────────────────────────┬───────────────────────────────┘     │
+ │                                 │                                     │
+ └─────────────────────────────────│─────────────────────────────────────┘
+                                   │
+                          postMessage(image)
+                                   │
+                                   ▼
+ ┌─────────────────────────────────────────────────────────────────────┐
+ │                     WEB WORKER (IA / YOLO)                           │
+ │                                                                      │
+ │  Na inicializacao:                                                   │
+ │    tf.ready() → carregar labels.json → carregar model.json → warmup │
+ │                                                                      │
+ │  A cada mensagem recebida:                                           │
+ │                                                                      │
+ │    ImageBitmap                                                       │
+ │        ↓                                                             │
+ │    tf.browser.fromPixels()  → tensor [H, W, 3]                     │
+ │        ↓                                                             │
+ │    resizeBilinear([640,640]) → tensor [640, 640, 3]                 │
+ │        ↓                                                             │
+ │    .div(255)                → tensor [640, 640, 3]  (0.0 - 1.0)    │
+ │        ↓                                                             │
+ │    .expandDims(0)           → tensor [1, 640, 640, 3]               │
+ │        ↓                                                             │
+ │    model.executeAsync()     → [boxes, scores, classes]               │
+ │        ↓                                                             │
+ │    Filtrar: score >= 0.4 E classe = 'kite'                          │
+ │        ↓                                                             │
+ │    Desnormalizar: coordenadas 0-1 → pixels reais                    │
+ │        ↓                                                             │
+ │    Calcular centro do bounding box: (centerX, centerY)              │
+ │                                                                      │
+ └──────────────────────────────┬──────────────────────────────────────┘
+                                │
+                      postMessage({x, y, score})
+                                │
+                                ▼
+ ┌─────────────────────────────────────────────────────────────────────┐
+ │                    DE VOLTA NA THREAD PRINCIPAL                      │
+ │                                                                      │
+ │  worker.onmessage:                                                   │
+ │    1. aim.setPosition(x, y)       → move mira para o pato          │
+ │    2. aim.getGlobalPosition()     → coordenada global               │
+ │    3. game.handleClick(posicao)   → simula clique do jogador        │
+ │        ↓                                                             │
+ │    stage.shotsFired():                                               │
+ │      - Flash branco (60ms)                                          │
+ │      - Para cada pato:                                              │
+ │          distancia = sqrt((miraX-patoX)^2 + (miraY-patoY)^2)      │
+ │          Se distancia < raio:                                       │
+ │            → pato.shot() (animacao de morte)                        │
+ │            → cachorro.retrieve() (busca o pato)                     │
+ │            → score += pontos                                        │
+ │                                                                      │
+ └─────────────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <br><br>
+        <hr style="border-color: var(--border-color);">
+        <p style="text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+            Documentacao gerada para o projeto <strong>DuckHunt JS com YOLOv5 e TensorFlow.js</strong>
+            &mdash; Modulo 01: Fundamentos de IA e LLMs para Programadores
+        </p>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

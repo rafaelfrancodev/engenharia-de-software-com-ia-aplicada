@@ -4,6 +4,21 @@ export class TranslationService {
         this.languageDetector = null;
     }
 
+    async checkAvailability() {
+        const translatorAvailability = await Translator.availability({
+            sourceLanguage: 'en',
+            targetLanguage: 'pt'
+        });
+        console.log('Translator Availability:', translatorAvailability);
+
+        const detectorAvailability = ('LanguageDetector' in self)
+            ? await LanguageDetector.availability()
+            : 'unavailable';
+        console.log('LanguageDetector Availability:', detectorAvailability);
+
+        return { translatorAvailability, detectorAvailability };
+    }
+
     async initialize() {
         try {
             this.translator = await Translator.create({
@@ -18,7 +33,14 @@ export class TranslationService {
             });
             console.log('Translator initialized');
 
-            this.languageDetector = await LanguageDetector.create();
+            this.languageDetector = await LanguageDetector.create({
+                monitor(m) {
+                    m.addEventListener('downloadprogress', (e) => {
+                        const percent = ((e.loaded / e.total) * 100).toFixed(0);
+                        console.log(`LanguageDetector downloaded ${percent}%`);
+                    });
+                }
+            });
             console.log('Language Detector initialized');
 
             return true;

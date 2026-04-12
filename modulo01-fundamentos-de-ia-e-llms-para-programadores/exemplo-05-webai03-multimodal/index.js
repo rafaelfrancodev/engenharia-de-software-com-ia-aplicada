@@ -19,6 +19,32 @@ import { FormController } from './controllers/formController.js';
         return;
     }
 
+    // Check translation availability before initializing
+    const { translatorAvailability, detectorAvailability } = await translationService.checkAvailability();
+    const needsDownload = translatorAvailability === 'downloadable' || detectorAvailability === 'downloadable';
+
+    if (needsDownload) {
+        const msgs = ['⚠️ Os modelos de tradução precisam ser baixados.', 'Clique no botão abaixo para iniciar o download.'];
+        view.showError(msgs);
+        const downloadBtn = document.createElement('button');
+        downloadBtn.textContent = 'Baixar Modelos de Tradução';
+        downloadBtn.style.cssText = 'margin-top:10px;padding:8px 16px;cursor:pointer;';
+        downloadBtn.addEventListener('click', async () => {
+            downloadBtn.disabled = true;
+            downloadBtn.textContent = 'Baixando...';
+            try {
+                await translationService.initialize();
+                location.reload();
+            } catch (error) {
+                console.error('Error downloading translation models:', error);
+                downloadBtn.textContent = 'Erro ao baixar. Tente novamente.';
+                downloadBtn.disabled = false;
+            }
+        });
+        view.elements.output.appendChild(downloadBtn);
+        return;
+    }
+
     // Initialize translation services
     try {
         await translationService.initialize();
